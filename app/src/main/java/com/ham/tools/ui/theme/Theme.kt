@@ -17,18 +17,26 @@ enum class ThemeMode {
 }
 
 /**
- * 应用主题。
+ * 应用主题 —— Material 3 Expressive 风格。
  *
- * 自定义主题色走 MD3 的完整流程：种子色 → HCT → 色调调色板 → 颜色角色
- * （见 [m3ColorScheme]），因此任意取色都能得到官方一致的、满足对比度要求的配色。
- * 开启动态取色时由系统壁纸决定，此时忽略自定义种子色。
+ * Expressive 的视觉语言由四部分共同构成，这里全部落地：
+ * 1. 配色：默认变体为 EXPRESSIVE（鲜明），由种子色经 HCT 派生完整角色；
+ * 2. 排版：[AppTypography] 加粗标题、收紧字距，形成强对比层级；
+ * 3. 形状：[AppShapes] 采用更大的圆角与药丸形，控件更圆润有触感；
+ * 4. 动效：组件层统一用 Motion.kt 的弹簧曲线，按压回弹更活泼。
+ *
+ * 说明：Compose Material3 1.4.0 将官方 MaterialExpressiveTheme 标记为 internal，
+ * 因此这里用公开的 [MaterialTheme] 注入上面四套 Expressive 设计 token，
+ * 由自定义共享组件负责形变与弹性反馈，效果一致且不依赖内部 API。
+ *
+ * 开启动态取色时由系统壁纸决定配色，此时忽略自定义种子色与变体。
  */
 @Composable
 fun HamToolsTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     dynamicColor: Boolean = true,
     accentSeed: Int = DEFAULT_ACCENT_SEED,
-    accentVariant: M3Variant = M3Variant.TONAL_SPOT,
+    accentVariant: M3Variant = M3Variant.EXPRESSIVE,
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {

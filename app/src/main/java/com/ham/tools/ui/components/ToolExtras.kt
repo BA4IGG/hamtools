@@ -1,11 +1,14 @@
 package com.ham.tools.ui.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -13,6 +16,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -23,6 +27,7 @@ import com.ham.tools.ui.theme.AppShapes
  *
  * 这两组工具的界面形态与计算页（输入 → 结果）、查询页（筛选 → 长列表）都不同：
  * 参数以滑块为主、状态提示频繁，因此抽出一组轻量组件，避免 9 个页面重复堆 Row/Surface。
+ * 全部组件采用 Material 3 Expressive 的大圆角与弹性反馈。
  */
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,10 +47,10 @@ fun SettingSlider(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = label, style = MaterialTheme.typography.bodyMedium)
+            Text(text = label, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = valueLabel,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.primary
             )
         }
@@ -68,17 +73,18 @@ fun StatusBanner(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = AppShapes.medium,
+        shape = AppShapes.large,
         color = if (warning) {
             MaterialTheme.colorScheme.errorContainer
         } else {
             MaterialTheme.colorScheme.secondaryContainer
-        }
+        },
+        tonalElevation = 1.dp
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
-            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+            style = MaterialTheme.typography.bodyMedium,
             color = if (warning) {
                 MaterialTheme.colorScheme.onErrorContainer
             } else {
@@ -97,17 +103,18 @@ fun InfoSurface(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = AppShapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        shape = AppShapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        tonalElevation = 2.dp
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             title?.let {
                 Text(
                     text = it,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
             }
@@ -126,18 +133,18 @@ fun KeyValueRow(label: String, value: String, modifier: Modifier = Modifier) {
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Text(
             text = value,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
 
-/** 主操作按钮，tonal=true 时用次级色调。 */
+/** 主操作按钮，tonal=true 时用次级色调。按下时圆角向药丸形变、带回弹。 */
 @Composable
 fun ActionButton(
     text: String,
@@ -146,13 +153,38 @@ fun ActionButton(
     enabled: Boolean = true,
     tonal: Boolean = false
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val shape = expressiveMorphShape(interactionSource, resting = 20.dp, active = 36.dp)
+    val colors = if (tonal) {
+        ButtonDefaults.filledTonalButtonColors()
+    } else {
+        ButtonDefaults.buttonColors()
+    }
+    val buttonModifier = modifier
+        .height(52.dp)
+        .expressivePress(interactionSource, pressedScale = 0.97f)
+
     if (tonal) {
-        FilledTonalButton(onClick = onClick, modifier = modifier, enabled = enabled) {
-            Text(text = text)
+        FilledTonalButton(
+            onClick = onClick,
+            modifier = buttonModifier,
+            enabled = enabled,
+            shape = shape,
+            colors = colors,
+            interactionSource = interactionSource
+        ) {
+            Text(text = text, style = MaterialTheme.typography.labelLarge)
         }
     } else {
-        Button(onClick = onClick, modifier = modifier, enabled = enabled) {
-            Text(text = text)
+        Button(
+            onClick = onClick,
+            modifier = buttonModifier,
+            enabled = enabled,
+            shape = shape,
+            colors = colors,
+            interactionSource = interactionSource
+        ) {
+            Text(text = text, style = MaterialTheme.typography.labelLarge)
         }
     }
 }

@@ -41,7 +41,7 @@ fun HamTopBar(
         } else {
             MaterialTheme.colorScheme.surface
         },
-        animationSpec = Motion.standard(220),
+        animationSpec = Motion.expressive(),
         label = "topBarContainer"
     )
     // 滚动后不把副标题直接抹掉，只降低存在感，信息仍然可读

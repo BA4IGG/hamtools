@@ -1,6 +1,7 @@
 package com.ham.tools.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -88,7 +89,7 @@ fun HamDock(
             .fillMaxWidth()
             .windowInsetsPadding(NavigationBarDefaults.windowInsets)
             .padding(horizontal = 12.dp, vertical = 8.dp),
-        shape = RoundedCornerShape(28.dp),
+        shape = RoundedCornerShape(32.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         tonalElevation = 3.dp
     ) {
@@ -104,7 +105,7 @@ fun HamDock(
                         .offsetPx(indicatorXPx)
                         .widthPx(with(density) { itemWidthPx.toDp() })
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(22.dp))
+                        .clip(RoundedCornerShape(26.dp))
                         .background(MaterialTheme.colorScheme.secondaryContainer)
                 )
             }
@@ -149,7 +150,11 @@ private fun DockItem(
     val unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant
     val selectedColor = MaterialTheme.colorScheme.onSecondaryContainer
     val tint = lerp(unselectedColor, selectedColor, progress)
-    val iconScale = 1f + 0.14f * progress
+    val iconScale by animateFloatAsState(
+        targetValue = 1f + 0.14f * progress,
+        animationSpec = Motion.expressive(),
+        label = "dockIconScale"
+    )
     // 中央按钮的配色在选中/未选中之间是硬阈值，用颜色动画抹掉临界点的突变
     val centerBackground by animateColorAsState(
         targetValue = if (progress > 0.5f) {
@@ -157,7 +162,7 @@ private fun DockItem(
         } else {
             MaterialTheme.colorScheme.primaryContainer
         },
-        animationSpec = Motion.standard(180),
+        animationSpec = Motion.expressive(),
         label = "dockCenterBackground"
     )
     val centerIconTint by animateColorAsState(
@@ -166,14 +171,20 @@ private fun DockItem(
         } else {
             MaterialTheme.colorScheme.onPrimaryContainer
         },
-        animationSpec = Motion.standard(180),
+        animationSpec = Motion.expressive(),
         label = "dockCenterIconTint"
+    )
+    // 中央按钮选中时用弹性放大，呈现「跳出来」的 Expressive 手感
+    val centerScale by animateFloatAsState(
+        targetValue = 1f + 0.1f * progress,
+        animationSpec = Motion.expressive(),
+        label = "dockCenterScale"
     )
 
     Box(
         modifier = modifier
             .fillMaxHeight()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(26.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -183,8 +194,12 @@ private fun DockItem(
         ) {
             Box(
                 modifier = Modifier
-                    .size(if (isCenter) 36.dp else 26.dp)
-                    .offset(y = if (isCenter) (-1).dp else 0.dp)
+                    .size(if (isCenter) 40.dp else 28.dp)
+                    .offset(y = if (isCenter) (-2).dp else 0.dp)
+                    .graphicsLayer {
+                        scaleX = if (isCenter) centerScale else 1f
+                        scaleY = if (isCenter) centerScale else 1f
+                    }
                     .clip(CircleShape)
                     .background(if (isCenter) centerBackground else Color.Transparent),
                 contentAlignment = Alignment.Center

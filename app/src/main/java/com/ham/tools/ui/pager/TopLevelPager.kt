@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import com.ham.tools.R
 import com.ham.tools.data.exam.ExamLock
+import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.remote.UserSession
 import com.ham.tools.ui.about.AboutScreen
 import com.ham.tools.ui.components.HamDock
@@ -65,12 +66,15 @@ fun TopLevelPager(
     session: UserSession?,
     onToolClick: (String) -> Unit,
     onSettingsClick: () -> Unit,
+    onAuthorClick: () -> Unit,
     onLoginClick: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
     openQsl: Boolean = false,
     onOpenQslConsumed: () -> Unit = {},
     qslBadge: Int = 0,
+    qslPrefill: QsoRecord? = null,
+    onQslPrefillConsumed: () -> Unit = {},
     pagerState: PagerState = rememberPagerState(pageCount = { TOP_LEVEL_PAGE_COUNT })
 ) {
     val scope = rememberCoroutineScope()
@@ -182,13 +186,16 @@ fun TopLevelPager(
                 )
                 PAGE_ABOUT -> AboutScreen(
                     onSettingsClick = onSettingsClick,
+                    onAuthorClick = onAuthorClick,
                     modifier = pageModifier
                 )
                 PAGE_QSL -> QslScreen(
                     session = session,
                     onLoginClick = onLoginClick,
                     active = pagerState.currentPage == page,
-                    modifier = pageModifier
+                    modifier = pageModifier,
+                    qslPrefill = qslPrefill,
+                    onQslPrefillConsumed = onQslPrefillConsumed
                 )
             }
         }

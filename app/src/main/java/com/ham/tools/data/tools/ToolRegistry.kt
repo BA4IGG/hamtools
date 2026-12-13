@@ -3,6 +3,7 @@ package com.ham.tools.data.tools
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Cable
+import androidx.compose.material.icons.filled.Contacts
 import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.Explore
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.LeakAdd
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Public
@@ -121,6 +123,14 @@ object ToolRegistry {
             implemented = true,
             icon = Icons.Filled.SatelliteAlt
         ),
+        ToolMeta(
+            id = ToolIds.DMR_ID,
+            name = "DMR ID 查询",
+            description = "按 7 位 ID 或呼号查询 RadioID.net 登记资料",
+            category = ToolCategory.REFERENCE,
+            implemented = true,
+            icon = Icons.Filled.Contacts
+        ),
 
         ToolMeta(
             id = ToolIds.CW_KEYER,
@@ -202,6 +212,15 @@ object ToolRegistry {
             category = ToolCategory.NETWORK,
             implemented = true,
             icon = Icons.Filled.Badge
+        ),
+
+        ToolMeta(
+            id = ToolIds.LOG_BOOK,
+            name = "通联日志",
+            description = "记录 QSO，ADIF / CSV 导入导出与波段统计，登录后云同步",
+            category = ToolCategory.LOG,
+            implemented = true,
+            icon = Icons.AutoMirrored.Filled.MenuBook
         )
     )
 
@@ -226,6 +245,7 @@ object ToolIds {
     const val QCODE = "qcode"
     const val MORSE_CODE = "morse_code"
     const val SAT_REPEATER = "sat_repeater"
+    const val DMR_ID = "dmr_id"
 
     const val CW_KEYER = "cw_keyer"
     const val CW_TRAINER = "cw_trainer"
@@ -237,4 +257,5 @@ object ToolIds {
     const val DX_CLUSTER = "dx_cluster"
     const val GRID_SQUARE = "grid_square"
     const val CALLSIGN_LOOKUP = "callsign_lookup"
+    const val LOG_BOOK = "log_book"
 }

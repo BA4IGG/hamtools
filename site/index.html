@@ -3,22 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#006C5B">
-<title>HAM 工具合集 · 业余无线电随身工具箱</title>
-<meta name="description" content="HAM 工具合集是面向业余无线电爱好者的 Android 原生工具箱：频率波长、天线长度、驻波比、馈线损耗、链路预算，以及频段划分、呼号前缀、Q 简语、摩尔斯、卫星中继。离线优先、Material 3、MIT 开源。">
+<meta name="theme-color" content="#0B5C96">
+<title>HAM 工具合集 v2.1 · 业余无线电随身工具箱</title>
+<meta name="description" content="HAM 工具合集 v2.1：23 个离线工具、1375 题考试练习、通联日志与 ADIF / CSV、DMR ID 双向查询、QSL 卡片交换、SSTV / FT8 编解码与 GitHub 双通道检测更新。Android 原生、Material 3 Expressive、开源免费，作者 BA4IGG。">
 <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/modern.css">
 <script>
-/* 提前确定主题，避免首屏闪烁；无存储时跟随系统 */
-(function(){var d=document.documentElement;d.classList.add('js');var t=null;
-try{t=localStorage.getItem('ham-theme')}catch(e){}
+/* 提前确定主题，避免首屏闪烁；与法务页共用 ham-theme */
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ham-theme')}catch(e){}
 if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
 d.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body data-page="home">
 
-<!-- 图标精灵 -->
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4.5-4.5M12 14l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0-5.5-5.5M19 12l-5.5 5.5"/></symbol>
@@ -41,405 +39,721 @@ d.setAttribute('data-theme',t)})();
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-wave" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13m13-13a9 9 0 0 1 0 13"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-antenna" viewBox="0 0 24 24"><path d="M12 3v9M12 12 5 21m7-9 7 9M8 6a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8M4 3a12 12 0 0 0 0 12m16-12a12 12 0 0 1 0 12"/></symbol>
+  <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-qsl" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 14h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6M20 5v6h-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 17v-5m4 5V8m4 9v-7"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Zm13-1a6 6 0 0 1 0 8m2.5-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-math" viewBox="0 0 24 24"><path d="M4 6h6M7 3v6M14 7h6M14 17h6M17 14v6M4 18l5-5M9 13l-5 5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/></symbol>
 </defs></svg>
 
-<!-- 顶栏 -->
-<header class="app-bar">
-  <div class="container app-bar__inner">
+<header class="m-bar">
+  <div class="wrap m-bar__inner">
     <a class="brand" href="index.html" aria-label="HAM 工具合集首页">
-      <img class="brand__logo" src="assets/img/logo.svg" alt="" width="38" height="38">
-      <span class="brand__name">HAM 工具合集<small>HAM TOOLS · BA4IGG</small></span>
+      <img src="assets/img/logo.svg" alt="" width="34" height="34">
+      <span><b>HAM 工具合集</b><small>HAM TOOLS · BA4IGG</small></span>
     </a>
-
-    <nav class="nav" id="primary-nav" aria-label="主导航">
-      <a href="index.html#features" data-nav="home">功能亮点</a>
-      <a href="index.html#tools">全部工具</a>
-      <a href="index.html#video">宣传片</a>
-      <a href="index.html#roadmap">路线图</a>
-      <a href="index.html#download">下载</a>
-      <span class="nav__legal">
-        <a href="terms.html">用户协议</a>
-        <a href="privacy.html">隐私政策</a>
-      </span>
+    <nav class="m-nav" aria-label="主导航">
+      <a href="#features">亮点</a>
+      <a href="#tools">23 个工具</a>
+      <a href="#exam">考试练习</a>
+      <a href="#qsl">QSL 交换</a>
+      <a href="#codec">编解码</a>
+      <a href="#tech">技术</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#video">宣传片</a>
+      <a href="#download">下载</a>
     </nav>
-
-    <div class="app-bar__actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
-        <svg class="icon"><use href="#i-moon"></use></svg>
-      </button>
-      <a class="icon-btn" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库">
-        <svg class="icon"><use href="#i-code"></use></svg>
-      </a>
-      <a class="btn btn--filled btn--sm" href="index.html#download">下载 APK</a>
-      <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开菜单">
-        <svg class="icon"><use href="#i-menu"></use></svg>
-      </button>
+    <div class="m-bar__actions">
+      <button class="m-icobtn" type="button" data-theme-toggle aria-label="切换主题"><svg class="m-icon"><use href="#i-moon"></use></svg></button>
+      <a class="m-icobtn" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库"><svg class="m-icon"><use href="#i-code"></use></svg></a>
+      <a class="m-btn m-btn--primary m-btn--sm" href="#download">下载 APK</a>
+      <button class="m-icobtn m-navtoggle" type="button" data-nav-toggle aria-expanded="false" aria-label="展开菜单"><svg class="m-icon"><use href="#i-menu"></use></svg></button>
     </div>
   </div>
+  <div class="m-progress" aria-hidden="true"></div>
 </header>
+<div class="m-menu" aria-label="移动端导航">
+  <a href="#features">功能亮点</a><a href="#tools">23 个工具</a><a href="#exam">考试练习</a>
+  <a href="#qsl">QSL 卡片交换</a><a href="#codec">SSTV / FT8 编解码</a><a href="#update">检测更新与界面</a>
+  <a href="#tech">技术架构与权限</a><a href="#video">宣传片</a><a href="#roadmap">版本通道</a>
+  <a href="#download">下载 v2.1</a><a href="#faq">常见问题</a>
+  <a href="terms.html">用户协议</a><a href="privacy.html">隐私政策</a>
+</div>
 
 <main>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero__inner">
-      <div class="reveal">
-        <span class="eyebrow"><svg class="icon icon--sm"><use href="#i-bolt"></use></svg> v2.0 · 21 个工具 · 免费开源</span>
-        <h1 class="hero__title">把整个电台桌，<br><em>装进口袋</em></h1>
-        <p class="hero__desc">面向业余无线电爱好者的 Android 原生工具箱。频率、天线、驻波、馈线、链路预算，以及频段划分、呼号前缀、Q 简语、摩尔斯、卫星中继——算得快，查得准，没信号也能用。</p>
-        <div class="hero__actions">
-          <a class="btn btn--filled btn--lg" href="#download"><svg class="icon"><use href="#i-download"></use></svg><span>下载 APK</span></a>
-          <a class="btn btn--outlined btn--lg" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-code"></use></svg><span>查看源码</span></a>
+  <section class="hero" id="top">
+    <div class="hero__bg"></div><div class="hero__grid"></div>
+    <svg class="hero__waves" viewBox="-220 -220 440 440" aria-hidden="true">
+      <path d="M 105 -182 A 210 210 0 0 1 105 182"/><path d="M -105 -182 A 210 210 0 0 0 -105 182"/>
+      <path d="M 72 -125 A 144 144 0 0 1 72 125"/><path d="M -72 -125 A 144 144 0 0 0 -72 125"/>
+      <path d="M 39 -68 A 78 78 0 0 1 39 68"/><path d="M -39 -68 A 78 78 0 0 0 -39 68"/>
+    </svg>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow">v2.1 正式版 · 23 个工具 · 开源免费</span>
+        <h1 class="display">把整个电台桌，<br><em>装进口袋</em></h1>
+        <p class="lede">面向业余无线电爱好者的 Android 原生工具箱。算波长、量天线、查频段、练 CW、解 FT8、刷考题、换 QSL 卡片——核心功能离线可用，联网只是可选增强。</p>
+        <div class="btn-row">
+          <a class="m-btn m-btn--light" href="#download"><svg class="m-icon"><use href="#i-download"></use></svg>下载 APK</a>
+          <a class="m-btn m-btn--ghost" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer"><svg class="m-icon"><use href="#i-code"></use></svg>查看源码</a>
         </div>
         <div class="hero__meta">
-          <span><svg class="icon"><use href="#i-check"></use></svg> Android 7.0+</span>
-          <span><svg class="icon"><use href="#i-check"></use></svg> 约 14.0 MB</span>
-          <span><svg class="icon"><use href="#i-check"></use></svg> 无广告 · 无跟踪</span>
-          <span><svg class="icon"><use href="#i-check"></use></svg> MIT 开源</span>
+          <span><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>Android 7.0+ / API 24</span>
+          <span><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>约 16 MB</span>
+          <span><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>23 个工具全部实现</span>
+          <span><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>无广告 · 无跟踪</span>
+          <span><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>MIT 开源</span>
         </div>
       </div>
-
-      <div class="phone-stage reveal" style="--delay:.12s" aria-hidden="true">
-        <div class="phone">
-          <div class="phone__screen">
-            <div class="phone__notch"></div>
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__glow"></div><div class="hero__ring r2"></div><div class="hero__ring"></div>
+        <div class="hero__phone">
+          <div class="phone"><div class="phone__screen">
             <div class="ui-status"><span>9:41</span><span>● ▮▮▮ 87%</span></div>
-            <div class="ui-topbar"><strong>HAM 工具合集</strong><span class="ui-badge">v2.0 · BA4IGG</span></div>
+            <div class="ui-topbar"><b>HAM 工具合集</b><span class="ui-badge">v2.1 · BA4IGG</span></div>
             <div class="ui-hello">业余无线电随身工具箱</div>
-            <div class="ui-search"><svg class="icon"><use href="#i-search"></use></svg> 搜索工具、频段、呼号…</div>
-            <div class="ui-label">计算工具 <span>6 / 6</span></div>
+            <div class="ui-search"><svg class="m-icon m-icon--sm"><use href="#i-search"></use></svg>搜索工具、频段、呼号…</div>
+            <div class="ui-label"><span>计算工具</span><span>6 / 6</span></div>
             <div class="ui-grid">
-              <div class="ui-tile ui-tile--accent"><div class="ui-glyph">λ</div>频率<br>波长</div>
-              <div class="ui-tile"><div class="ui-glyph">⌁</div>天线<br>长度</div>
-              <div class="ui-tile"><div class="ui-glyph">VS</div>驻波比<br>回损</div>
-              <div class="ui-tile"><div class="ui-glyph">≈</div>馈线<br>损耗</div>
-              <div class="ui-tile"><div class="ui-glyph">⇄</div>链路<br>预算</div>
-              <div class="ui-tile"><div class="ui-glyph">#</div>APRS<br>验证码</div>
+              <div class="ui-tile ui-tile--accent"><span class="ui-glyph">λ</span>频率<br>波长</div>
+              <div class="ui-tile"><span class="ui-glyph">⌁</span>天线<br>长度</div>
+              <div class="ui-tile"><span class="ui-glyph">VS</span>驻波比<br>回损</div>
+              <div class="ui-tile"><span class="ui-glyph">≈</span>馈线<br>损耗</div>
+              <div class="ui-tile"><span class="ui-glyph">⇄</span>链路<br>预算</div>
+              <div class="ui-tile"><span class="ui-glyph">#</span>APRS<br>验证码</div>
             </div>
-            <div class="ui-label">查询手册 <span>5 / 5</span></div>
+            <div class="ui-label"><span>查询手册</span><span>6 / 6</span></div>
             <div class="ui-grid">
-              <div class="ui-tile"><div class="ui-glyph">▤</div>频段<br>划分</div>
-              <div class="ui-tile"><div class="ui-glyph">◎</div>呼号<br>前缀</div>
-              <div class="ui-tile"><div class="ui-glyph">Q</div>Q 简语</div>
-              <div class="ui-tile"><div class="ui-glyph">·−</div>摩尔斯</div>
-              <div class="ui-tile"><div class="ui-glyph">✧</div>卫星<br>中继</div>
-              <div class="ui-tile" style="opacity:.75"><div class="ui-glyph">＋</div>更多<br>板块</div>
+              <div class="ui-tile"><span class="ui-glyph">▤</span>频段<br>划分</div>
+              <div class="ui-tile"><span class="ui-glyph">◎</span>呼号<br>前缀</div>
+              <div class="ui-tile"><span class="ui-glyph">Q</span>Q 简语</div>
+              <div class="ui-tile"><span class="ui-glyph">·−</span>摩尔斯</div>
+              <div class="ui-tile"><span class="ui-glyph">✧</span>卫星<br>中继</div>
+              <div class="ui-tile"><span class="ui-glyph">♪</span>音频<br>工具</div>
             </div>
-            <div class="ui-result">
-              <div><small>145.000 MHz</small><b>2.067 <i>m</i></b></div>
-              <div style="text-align:right"><small>波长 λ</small><div style="font-size:9px;color:#8fc9b4">λ/4 0.517 m</div></div>
-            </div>
-            <div class="ui-dock"><b>● 主页</b><span>○ 我的</span><span>○ 关于</span><span>○ QSL</span></div>
-          </div>
+            <div class="ui-result"><div><small>145.000 MHz</small><b>2.067 <i>m</i></b></div><div style="text-align:right"><small>波长 λ</small><div style="font-size:9px;color:#8fc9b4">λ/4 0.517 m</div></div></div>
+            <div class="ui-dock"><b>● 主页</b><span>○ QSL</span><span class="center">✓</span><span>○ 我的</span><span>○ 关于</span></div>
+          </div></div>
         </div>
-        <div class="float-card"><small>实时计算</small><strong>λ = 2.067 m</strong></div>
+        <div class="hero__float f1"><b>离线实算</b>λ = 299.792458 / f</div>
+        <div class="hero__float f2"><b>Material 3 Expressive</b>明暗双主题 · 9 套配色</div>
       </div>
     </div>
+    <div class="hero__scroll"><span>SCROLL TO EXPLORE</span><i></i></div>
   </section>
 
-  <!-- 统计 -->
-  <div class="container">
-    <div class="stats reveal">
-      <div class="stat"><b>21</b><span>v2.0 工具全部实现</span></div>
-      <div class="stat"><b>4</b><span>功能板块</span></div>
-      <div class="stat"><b>197</b><span>源码单元测试</span></div>
-      <div class="stat"><b>0</b><span>广告与跟踪</span></div>
+  <div class="ticker chapter" style="padding:70px 0 20px">
+    <div class="wrap ticker__grid" data-reveal="scale">
+      <div class="ticker__item"><b data-count="23">0</b><span>v2.1 工具全部实现</span></div>
+      <div class="ticker__item"><b data-count="4">0</b><span>功能板块 · 另有 2 个独立板块</span></div>
+      <div class="ticker__item"><b data-count="1375">0</b><span>道官方题库（去重后）</span></div>
+      <div class="ticker__item"><b data-count="223">0</b><span>项源码单元测试</span></div>
+      <div class="ticker__item"><b data-count="0">0</b><span>广告 SDK 与第三方跟踪</span></div>
     </div>
   </div>
 
-  <!-- 功能亮点 -->
-  <section class="section" id="features">
-    <div class="container">
-      <div class="section-head reveal">
+  <section class="chapter chapter--soft" id="features">
+    <div class="wrap">
+      <div class="head-block" data-reveal>
         <span class="eyebrow">为什么做它</span>
-        <h2>山顶架好天线，才发现没带计算器</h2>
-        <p>不是又一个要联网、要看广告的网页工具。所有核心计算与查询数据都在安装包里，打开就能用。</p>
+        <h2 class="h2">山顶架好天线，才发现没带计算器</h2>
+        <p class="lede">不是又一个要联网、要看广告的网页工具。所有核心计算与查询数据都在安装包里，打开就能用；该讲清楚的限制，也一条不落地写在界面上。</p>
       </div>
-      <div class="grid grid--3">
-        <article class="card reveal"><div class="card__icon"><svg class="icon"><use href="#i-offline"></use></svg></div>
-          <h3>离线优先，联网按需</h3>
-          <p>v2.0 的 21 个工具，算法与数据表全部内置，山里没信号照样算。只有账号登录、QSL 交换与可选的在线数据增强才会访问网络，且失败即退回内置数据。</p></article>
-        <article class="card reveal" style="--delay:.06s"><div class="card__icon"><svg class="icon"><use href="#i-palette"></use></svg></div>
-          <h3>Material 3 Expressive</h3>
-          <p>内置 Google 官方 HCT 色彩算法源码，9 套配色方案变体、明暗双主题，Android 12+ 还能跟随壁纸动态取色。</p></article>
-        <article class="card reveal" style="--delay:.12s"><div class="card__icon"><svg class="icon"><use href="#i-calc"></use></svg></div>
-          <h3>数值实算，不靠经验凑</h3>
-          <p>馈线损耗按厂商公布的 7 个频点做双对数插值，链路预算走弗里斯传输方程；源码现有 197 个单元测试按手算标杆值校验。</p></article>
-        <article class="card reveal"><div class="card__icon"><svg class="icon"><use href="#i-book"></use></svg></div>
-          <h3>常用数据表内置</h3>
-          <p>中国与 IARU 三个区的频段划分、约 300 个 DXCC 前缀、Q 简语、摩尔斯对照、业余卫星与国内中继名录，支持区域切换与关键词检索。</p></article>
-        <article class="card reveal" style="--delay:.06s"><div class="card__icon"><svg class="icon"><use href="#i-lock"></use></svg></div>
-          <h3>账号可选，密码不落明文</h3>
-          <p>呼号 + 密码注册登录，服务端只保存 bcrypt 哈希与可选昵称，JWT 用于保持登录态。不注册也能使用全部本地功能，工具数据始终留在设备上。</p></article>
-        <article class="card card--brand reveal" style="--delay:.12s"><div class="card__icon"><svg class="icon"><use href="#i-code"></use></svg></div>
-          <h3>完全开源，可自行编译</h3>
-          <p>App 主体采用 MIT 许可，账号服务端源码一并开放、支持自建。引入的 HCT 色彩代码按 Apache License 2.0 保留原始声明。</p></article>
+      <div class="feature-grid">
+        <article class="m-card" data-reveal style="--d:0ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-offline"></use></svg></div>
+          <h3>离线优先，联网按需</h3><p>23 个工具的算法与数据表全部内置，山里没信号照样算。只有账号登录、QSL 交换、检测更新与几项可选的在线数据增强才访问网络，失败即退回内置数据并如实标注来源。</p></article>
+        <article class="m-card" data-reveal style="--d:70ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-palette"></use></svg></div>
+          <h3>Material 3 Expressive</h3><p>内置 Google 官方 HCT 色彩算法源码，9 套配色方案变体、明暗双主题，Android 12+ 还能跟随壁纸动态取色；对比度按 WCAG AA 校验并配有回归单测。</p></article>
+        <article class="m-card" data-reveal style="--d:140ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-calc"></use></svg></div>
+          <h3>数值实算，不靠经验凑</h3><p>馈线损耗按厂商公布的 7 个频点做双对数插值，链路预算走弗里斯传输方程；223 个单元测试按手算标杆值校验，界面上显示的每个数字都能追溯到公式。</p></article>
+        <article class="m-card" data-reveal style="--d:0ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-book"></use></svg></div>
+          <h3>常用数据表内置</h3><p>中国与 IARU 三个区的频段划分、数百个 DXCC 前缀、Q 简语与 ICAO 字母解释法、摩尔斯对照、业余卫星与国内中继名录，支持区域切换与关键词检索。</p></article>
+        <article class="m-card" data-reveal style="--d:70ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-lock"></use></svg></div>
+          <h3>账号可选，密码不落明文</h3><p>呼号 + 密码注册登录，服务端只保存 bcrypt 哈希与可选昵称，JWT 用于保持登录态。不注册也能使用全部本地工具；QSL 交换涉及双方资料，必须登录。</p></article>
+        <article class="m-card" data-reveal style="--d:140ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-code"></use></svg></div>
+          <h3>完全开源，可自行编译</h3><p>App 主体采用 MIT 许可，账号服务端源码一并开放、支持自建。引入的 HCT 色彩代码依 Apache License 2.0 保留原始版权与许可声明，改动见仓库 PROVENANCE.txt。</p></article>
       </div>
     </div>
   </section>
 
-  <!-- 全部工具 -->
-  <section class="section section--tight" id="tools" style="background:var(--surface-container-low);border-block:1px solid var(--outline-variant)">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">v2.0 已发布 · 21 个工具 · 4 大板块</span>
-        <h2>算的、查的、听的、联的，都在一个 App 里</h2>
-        <p>下方列出的是 <b>v2.0 正式版里的</b> 21 个工具，四组全部可用，没有占位入口，其中 SSTV / FT8 编解码为本次新增。底部导航另有独立的「QSL 交换」（需登录）与「考试练习」（离线可用）两个板块，均不计入工具数。v1.2 及更早版本已归入 GitHub 的测试版通道，见<a href="#roadmap">开发进度</a>。</p>
-      </div>
-      <div class="blocks">
-        <article class="block reveal">
-          <div class="block__head"><span class="block__num">01</span><div><h3>计算工具</h3><p>输入即出结果</p></div><span class="chip chip--done">6 / 6 已实现</span></div>
-          <ul class="tool-list">
-            <li><span class="dot"></span><div><b>频率波长</b><small>频率 ↔ 波长，含 λ/4、λ/2 与频段归属提示</small></div></li>
-            <li><span class="dot"></span><div><b>天线长度</b><small>偶极子、倒 V、垂直天线振子长度</small></div></li>
-            <li><span class="dot"></span><div><b>驻波比回损</b><small>VSWR、回波损耗、反射系数三者互算</small></div></li>
-            <li><span class="dot"></span><div><b>馈线损耗</b><small>按线缆型号与长度估算衰减与末端功率</small></div></li>
-            <li><span class="dot"></span><div><b>链路预算</b><small>弗里斯方程、路径损耗与链路余量</small></div></li>
-            <li><span class="dot"></span><div><b>APRS 验证码</b><small>APRS-IS passcode 计算，附逐对异或过程，完全离线</small></div></li>
-          </ul>
-        </article>
-        <article class="block reveal" style="--delay:.06s">
-          <div class="block__head"><span class="block__num">02</span><div><h3>查询手册</h3><p>随身可查的资料表</p></div><span class="chip chip--done">5 / 5 已实现</span></div>
-          <ul class="tool-list">
-            <li><span class="dot"></span><div><b>业余频段划分</b><small>中国与 IARU 一 / 二 / 三区，按区域切换与检索</small></div></li>
-            <li><span class="dot"></span><div><b>呼号前缀</b><small>约 300 个 DXCC 实体，支持 /P、/M 等斜杠后缀</small></div></li>
-            <li><span class="dot"></span><div><b>Q 简语</b><small>提问 / 陈述两面并列 + ICAO 字母解释法</small></div></li>
-            <li><span class="dot"></span><div><b>摩尔斯对照</b><small>文字与电码互转，5–40 WPM 现场合成发声</small></div></li>
-            <li><span class="dot"></span><div><b>卫星与中继</b><small>业余卫星上下行参数与国内常用中继名录</small></div></li>
-          </ul>
-        </article>
-        <article class="block reveal">
-          <div class="block__head"><span class="block__num">03</span><div><h3>音频与硬件</h3><p>练习、信号发生与编解码</p></div><span class="chip chip--done">6 / 6 已实现</span></div>
-          <ul class="tool-list">
-            <li><span class="dot"></span><div><b>CW 电键</b><small>触屏手键与自动拍发，侧音频率与速度可调</small></div></li>
-            <li><span class="dot"></span><div><b>CW 听抄训练</b><small>科赫法 40 级渐进字符集与随机码组</small></div></li>
-            <li><span class="dot"></span><div><b>DTMF</b><small>ITU-T Q.23 双音生成，Goertzel 解码本机合成 PCM 自检</small></div></li>
-            <li><span class="dot"></span><div><b>音调发生器</b><small>4 种波形持续输出与线性扫频，拖动变频不重建音轨</small></div></li>
-            <li><span class="dot"></span><div><b>SSTV 编解码</b><small>Robot36 / Martin M1 / Scottie S1，图片与基带音频互转</small></div></li>
-            <li><span class="dot"></span><div><b>FT8 编解码</b><small>LDPC + CRC14 + Costas 同步，79 符号 / 15 秒时隙</small></div></li>
-          </ul>
-        </article>
-        <article class="block reveal" style="--delay:.06s">
-          <div class="block__head"><span class="block__num">04</span><div><h3>联网与地图</h3><p>离线优先 · 可选在线增强</p></div><span class="chip chip--done">4 / 4 已实现</span></div>
-          <ul class="tool-list">
-            <li><span class="dot"></span><div><b>传播指数</b><small>SFI / Kp / A 指数与 HF 六波段经验评估</small></div></li>
-            <li><span class="dot"></span><div><b>DX 集群</b><small>可选实时 spots，按波段与关键词过滤，失败保留样例</small></div></li>
-            <li><span class="dot"></span><div><b>网格与方位</b><small>梅登海德网格互转、大圆距离与方位，纯离线</small></div></li>
-            <li><span class="dot"></span><div><b>呼号查询</b><small>离线前缀表解析，另有可选 HamDB 执照资料</small></div></li>
-          </ul>
-        </article>
+  <section class="pin-scene" id="offline" data-scene aria-label="离线优先的四段滚动叙事">
+    <div class="pin">
+      <div class="pin__bg"></div><div class="pin__grid"></div>
+      <div class="wrap pin__inner">
+        <div class="pin__acts">
+          <div class="act is-active"><span class="num">01 / 04 · 本地</span>
+            <h3>没信号，<br>照样算。</h3>
+            <p>波长、天线长度、驻波比、馈线损耗、链路预算、网格方位——这些结果由 APK 内的纯函数当场算出，飞行模式下与联网时完全一致。</p>
+            <div class="kv"><span>算法纯 JVM</span><span>数据表内置</span><span>无需登录</span></div></div>
+          <div class="act"><span class="num">02 / 04 · 增强</span>
+            <h3>联网只是<br>加分项。</h3>
+            <p>DX 集群、传播指数与呼号查询可以拉取实时数据：DXWatch 的 spots、hamqsl / NOAA SWPC 的太阳活动、HamDB 的执照登记资料。任何一路失败，都退回内置数据继续可用。</p>
+            <div class="kv"><span>8 秒超时</span><span>失败静默降级</span><span>来源如实标注</span></div></div>
+          <div class="act"><span class="num">03 / 04 · 诚实</span>
+            <h3>样例<br>就是样例。</h3>
+            <p>内置 DX spots 一律带 EXAMPLE / DEMO 标识；服务端用 liveSpots 标注 spots 是否实时。网络不通与上游错误分开提示，绝不把演示数据伪装成实时值。</p>
+            <div class="kv"><span>EXAMPLE / DEMO</span><span>liveSpots 标志</span><span>五类失败归因</span></div></div>
+          <div class="act"><span class="num">04 / 04 · 隐私</span>
+            <h3>数据，<br>留在手里。</h3>
+            <p>麦克风 PCM 只在内存做本机解码，不生成录音文件、不上传；选图与导出全走系统文件选择器，不申请存储读取权限。不申请位置、相机、通讯录、短信权限，没有广告与统计 SDK。</p>
+            <div class="kv"><span>无广告 SDK</span><span>无推送 SDK</span><span>无第三方统计</span></div></div>
+        </div>
+        <div class="pin__visual">
+          <div class="pin__halo h2"></div><div class="pin__halo"></div>
+          <div class="pin__layers">
+            <div class="pin__layer is-active signal-card" data-layer>
+              <h4>本地实算 · 145.000 MHz</h4><small>纯函数当场计算，与网络状态无关</small>
+              <div class="signal-card__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <svg class="wave-svg" viewBox="0 0 300 90" aria-hidden="true"><path d="M0 45 C20 45 20 12 40 12 S60 78 80 78 S100 12 120 12 S140 78 160 78 S180 12 200 12 S220 78 240 78 S260 12 280 12 S300 45 300 45"/></svg>
+              <div class="signal-card__row"><span>λ</span><b>2.067 m</b></div>
+              <div class="signal-card__row"><span>λ / 4</span><b>0.517 m</b></div>
+              <div class="signal-card__row"><span>数据来源</span><b>本机计算</b></div>
+            </div>
+            <div class="pin__layer signal-card" data-layer>
+              <h4>可选在线增强</h4><small>三路数据源，任一失败自动降级</small>
+              <div class="signal-card__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="signal-card__row"><span>DX 集群 · DXWatch HTML</span><b>实时 spots</b></div>
+              <div class="signal-card__row"><span>传播 · hamqsl / NOAA</span><b>SFI / Kp / A</b></div>
+              <div class="signal-card__row"><span>呼号 · HamDB v1</span><b>执照登记</b></div>
+              <div class="signal-card__row"><span>密钥</span><b>不需要</b></div>
+            </div>
+            <div class="pin__layer signal-card" data-layer>
+              <h4>来源透明度</h4><small>界面上看到的每个标签都有含义</small>
+              <div class="signal-card__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="signal-card__row"><span>内置 spots</span><b>EXAMPLE / DEMO</b></div>
+              <div class="signal-card__row"><span>服务端 /overview</span><b>liveSpots</b></div>
+              <div class="signal-card__row"><span>HamDB 资料</span><b>非实时位置</b></div>
+              <div class="signal-card__row"><span>地图底图</span><b>不接入</b></div>
+            </div>
+            <div class="pin__layer signal-card" data-layer>
+              <h4>权限与数据边界</h4><small>申请什么、用来做什么，写清楚</small>
+              <div class="signal-card__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="signal-card__row"><span>RECORD_AUDIO</span><b>按需 · 仅内存</b></div>
+              <div class="signal-card__row"><span>POST_NOTIFICATIONS</span><b>本机提醒</b></div>
+              <div class="signal-card__row"><span>WRITE_SETTINGS</span><b>手动授权</b></div>
+              <div class="signal-card__row"><span>位置 / 相机 / 通讯录</span><b>不申请</b></div>
+            </div>
+          </div>
+          <div class="pin__meter"><i class="is-active"></i><i></i><i></i><i></i></div>
+          <div class="pin__caption">SCROLL-DRIVEN STORY · 01 / 04</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 算例 -->
-  <section class="section" id="math">
-    <div class="container">
-      <div class="calc-panel reveal">
-        <div>
-          <span class="eyebrow">真实算例</span>
-          <h3 style="margin-top:18px">每个数字，都算得出来</h3>
-          <p>界面上显示的结果不是示意文案，而是按 App 内部公式当场算出来的。算法层是不依赖 Android 的纯函数，配套单元测试逐项比对手算标杆值。</p>
-          <ul class="calc-list">
-            <li><svg class="icon icon--sm"><use href="#i-check"></use></svg> λ = 299.792458 / f，同时给出 λ/4 与 λ/2</li>
-            <li><svg class="icon icon--sm"><use href="#i-check"></use></svg> 馈线衰减采用厂商 7 频点双对数插值</li>
-            <li><svg class="icon icon--sm"><use href="#i-check"></use></svg> 197 个单元测试覆盖算法、配色、数据解析、QSL 状态机、FT8 / SSTV 编解码与检测更新双通道解析</li>
+  <div class="marquee" aria-hidden="true"><div class="marquee__track">
+    <span><b>23 TOOLS</b> · OFFLINE FIRST</span><span><b>1375 QUESTIONS</b> · A / B / C</span>
+    <span><b>SSTV</b> ROBOT36 · MARTIN M1 · SCOTTIE S1</span><span><b>FT8</b> LDPC(174,91) · CRC14 · COSTAS</span>
+    <span><b>223 TESTS</b> · PURE JVM</span><span><b>QSL</b> PAPER · eQSL</span><span><b>v2.1</b> STABLE CHANNEL</span>
+    <span><b>23 TOOLS</b> · OFFLINE FIRST</span><span><b>1375 QUESTIONS</b> · A / B / C</span>
+    <span><b>SSTV</b> ROBOT36 · MARTIN M1 · SCOTTIE S1</span><span><b>FT8</b> LDPC(174,91) · CRC14 · COSTAS</span>
+    <span><b>223 TESTS</b> · PURE JVM</span><span><b>QSL</b> PAPER · eQSL</span><span><b>v2.1</b> STABLE CHANNEL</span>
+  </div></div>
+
+  <section class="chapter" id="tools">
+    <div class="wrap">
+      <div class="head-block" data-reveal>
+        <span class="eyebrow">v2.1 已发布 · 23 个工具 · 5 大板块</span>
+        <h2 class="h2">算的、查的、听的、联的，<br>都在一个 App 里</h2>
+        <p class="lede">下面逐条列出 v2.1 正式版里的 23 个工具，五组全部可用，没有占位入口。底部导航另有「考试练习」（离线免登录）与「QSL 交换」（需登录）两个独立板块，不计入工具数；「关于」页还有检测更新。v1.2 及更早版本已归入 GitHub 的测试版通道，见<a href="#roadmap">版本通道</a>。</p>
+      </div>
+
+      <div class="toolset" data-reveal>
+        <div class="toolset__head"><div><span class="idx">GROUP 01 / 06</span><h3>计算工具</h3><p>输入即出结果，公式与数据全部内置</p></div><span class="toolset__count">6 / 6 已实现 · 全部离线</span></div>
+        <div class="tool-grid">
+          <article class="tool"><div class="tool__top"><span class="tool__no">01</span><span class="tool__ico"><svg class="m-icon"><use href="#i-wave"></use></svg></span></div><h4>频率波长</h4><p>频率与波长互算，按 λ = 299.792458 / f 实算，同时给出 λ/4、λ/2 与所属频段归属提示，结果可一键复制。</p><div class="tool__tags"><span class="tag tag--off">离线实算</span><span class="tag">纯 JVM 公式</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">02</span><span class="tool__ico"><svg class="m-icon"><use href="#i-antenna"></use></svg></span></div><h4>天线长度</h4><p>偶极子、倒 V、垂直天线振子长度计算，按波段与缩短系数换算，给出可直接量取的振子尺寸。</p><div class="tool__tags"><span class="tag tag--off">离线实算</span><span class="tag">理想模型</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">03</span><span class="tool__ico"><svg class="m-icon"><use href="#i-chart"></use></svg></span></div><h4>驻波比回损</h4><p>VSWR、回波损耗、反射系数三者互算，输入任一量即可推出其余数值，方便现场核对天馈匹配。</p><div class="tool__tags"><span class="tag tag--off">离线实算</span><span class="tag">三量互算</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">04</span><span class="tool__ico"><svg class="m-icon"><use href="#i-math"></use></svg></span></div><h4>馈线损耗</h4><p>按线缆型号、频率与长度估算衰减及末端功率，采用厂商公布的 7 个频点做双对数插值，不是经验拟合。</p><div class="tool__tags"><span class="tag tag--off">离线实算</span><span class="tag">7 频点插值</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">05</span><span class="tool__ico"><svg class="m-icon"><use href="#i-arrow"></use></svg></span></div><h4>链路预算</h4><p>弗里斯传输方程、自由空间路径损耗、接收电平与链路余量推算，发射功率、增益、距离逐项可调。</p><div class="tool__tags"><span class="tag tag--off">离线实算</span><span class="tag">弗里斯方程</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">06</span><span class="tool__ico"><svg class="m-icon"><use href="#i-key"></use></svg></span></div><h4>APRS 验证码</h4><p>基础呼号去 SSID、大写后从 0x73E2 起逐对异或取低 15 位，附完整计算过程与登录行示例；完全离线，不上传呼号。界面明确说明 passcode 是公开校验和，不是密码、不加密、不防冒充。</p><div class="tool__tags"><span class="tag tag--off">完全离线</span><span class="tag">公开校验和</span></div></article>
+        </div>
+      </div>
+
+      <div class="toolset" data-reveal>
+        <div class="toolset__head"><div><span class="idx">GROUP 02 / 06</span><h3>查询手册</h3><p>随身可查的资料表，支持区域切换与关键词检索</p></div><span class="toolset__count">6 / 6 已实现 · 含 v2.1 新增 DMR ID 查询</span></div>
+        <div class="tool-grid">
+          <article class="tool"><div class="tool__top"><span class="tool__no">07</span><span class="tool__ico"><svg class="m-icon"><use href="#i-grid"></use></svg></span></div><h4>业余频段划分</h4><p>中国与 IARU 一 / 二 / 三区的频段划分表，按区域切换、按频率或业务关键词检索，附执照等级与模式提示。</p><div class="tool__tags"><span class="tag tag--off">离线数据表</span><span class="tag">四区域切换</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">08</span><span class="tool__ico"><svg class="m-icon"><use href="#i-globe"></use></svg></span></div><h4>呼号前缀</h4><p>数百个 DXCC 实体前缀检索，支持 /P、/M 与 W1AW/KH6 这类斜杠后缀解析，归属信息始终来自内置离线前缀表。</p><div class="tool__tags"><span class="tag tag--off">离线前缀表</span><span class="tag">后缀解析</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">09</span><span class="tool__ico"><svg class="m-icon"><use href="#i-book"></use></svg></span></div><h4>Q 简语</h4><p>常用 Q 简语的提问 / 陈述两面并列展示，附 ICAO 字母解释法，通联时不用再翻纸质手册。</p><div class="tool__tags"><span class="tag tag--off">离线数据表</span><span class="tag">ICAO 解释法</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">10</span><span class="tool__ico"><svg class="m-icon"><use href="#i-sound"></use></svg></span></div><h4>摩尔斯对照</h4><p>文字与电码互转，5–40 WPM 现场正弦波合成发声，统一 PCM 层带 5 ms 渐入渐出防爆音，可调侧音频率。</p><div class="tool__tags"><span class="tag tag--off">离线合成</span><span class="tag">5–40 WPM</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">11</span><span class="tool__ico"><svg class="m-icon"><use href="#i-wave"></use></svg></span></div><h4>卫星与中继</h4><p>业余卫星上下行频率、信标与模式参数，以及国内常用中继名录；表内 ISS-APRS 条目属于本工具的卫星数据。</p><div class="tool__tags"><span class="tag tag--off">离线数据表</span><span class="tag">上下行参数</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">12</span><span class="tool__ico"><svg class="m-icon"><use href="#i-key"></use></svg></span></div><h4>DMR ID 查询</h4><p>7 位数字 ID 与呼号双向查询 RadioID.net 官方公共登记库，返回姓名、国家 / 地区与备注；官方直连 → 服务端代理 → 本机最近 50 条缓存，不批量镜像、不再发布名录。</p><div class="tool__tags"><span class="tag tag--new">v2.1 新增</span><span class="tag">按需查询</span><span class="tag">离线缓存</span></div></article>
+        </div>
+      </div>
+
+      <div class="toolset" data-reveal>
+        <div class="toolset__head"><div><span class="idx">GROUP 03 / 06</span><h3>音频与硬件</h3><p>练习、信号发生与图片 / 消息编解码</p></div><span class="toolset__count">6 / 6 已实现 · 含 v2.0 新增 2 项</span></div>
+        <div class="tool-grid">
+          <article class="tool"><div class="tool__top"><span class="tool__no">13</span><span class="tool__ico"><svg class="m-icon"><use href="#i-bolt"></use></svg></span></div><h4>CW 电键</h4><p>触屏手键与自动拍发，速度（WPM）与音调可调，正弦波合成带 5 ms 渐入渐出，按下即出侧音。</p><div class="tool__tags"><span class="tag tag--off">离线合成</span><span class="tag">AudioTrack</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">14</span><span class="tool__ico"><svg class="m-icon"><use href="#i-clock"></use></svg></span></div><h4>CW 听抄训练</h4><p>科赫法 40 级渐进字符集与随机码组，随机序列可用固定种子复现，练习时长按 PARIS 标准换算。</p><div class="tool__tags"><span class="tag tag--off">离线练习</span><span class="tag">科赫法 40 级</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">15</span><span class="tool__ico"><svg class="m-icon"><use href="#i-grid"></use></svg></span></div><h4>DTMF</h4><p>12 键拨号盘生成 ITU-T Q.23 双音串，Goertzel 算法对「本机合成 PCM」解码自检；工具本身不采集外部声音。</p><div class="tool__tags"><span class="tag tag--off">本机自检</span><span class="tag">Goertzel</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">16</span><span class="tool__ico"><svg class="m-icon"><use href="#i-sound"></use></svg></span></div><h4>音调发生器</h4><p>4 种波形单音持续输出与线性扫频；持续流模式实时改参，拖动变频不重建 AudioTrack，不会断续爆音。</p><div class="tool__tags"><span class="tag tag--off">离线合成</span><span class="tag">4 波形 · 扫频</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">17</span><span class="tool__ico"><svg class="m-icon"><use href="#i-image"></use></svg></span></div><h4>SSTV 编解码</h4><p>图片与慢扫描电视基带音频互转，支持 Robot36 / Martin M1 / Scottie S1；可播放、导出 WAV、导入 WAV 解码、导出 PNG，也可经麦克风实时解码。</p><div class="tool__tags"><span class="tag tag--new">v2.0 新增</span><span class="tag tag--mic">按需麦克风</span><span class="tag">3 种 VIS 模式</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">18</span><span class="tool__ico"><svg class="m-icon"><use href="#i-wave"></use></svg></span></div><h4>FT8 编解码</h4><p>77bit 打包 → CRC14 → LDPC(174,91) → 79 符号 8FSK 的完整编码链，Costas 同步与归一化 min-sum BP 解码；可生成、播放、导出 WAV 并监听 15 秒时隙解码。</p><div class="tool__tags"><span class="tag tag--new">v2.0 新增</span><span class="tag tag--mic">按需麦克风</span><span class="tag">15 秒时隙</span></div></article>
+        </div>
+      </div>
+
+      <div class="toolset" data-reveal>
+        <div class="toolset__head"><div><span class="idx">GROUP 04 / 04</span><h3>联网与地图</h3><p>离线优先，在线数据一律是可选增强</p></div><span class="toolset__count">4 / 4 已实现 · 失败自动降级</span></div>
+        <div class="tool-grid">
+          <article class="tool"><div class="tool__top"><span class="tool__no">19</span><span class="tool__ico"><svg class="m-icon"><use href="#i-bolt"></use></svg></span></div><h4>传播指数</h4><p>SFI / Kp / A 指数与 HF 六波段经验评估，可选 hamqsl.com solar XML 与 NOAA SWPC Kp JSON 实时源，取不到就用内置值。</p><div class="tool__tags"><span class="tag tag--off">离线可用</span><span class="tag">可选在线源</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">20</span><span class="tool__ico"><svg class="m-icon"><use href="#i-globe"></use></svg></span></div><h4>DX 集群</h4><p>spots 列表按波段与关键词过滤；在线解析 DXWatch 的 HTML 表格（该站没有 JSON API），页面结构变化即返回空并自动降级到内置 EXAMPLE 样例。</p><div class="tool__tags"><span class="tag tag--off">内置样例</span><span class="tag">DXWatch / 服务端聚合</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">21</span><span class="tool__ico"><svg class="m-icon"><use href="#i-grid"></use></svg></span></div><h4>网格与方位</h4><p>梅登海德网格 2 / 4 / 6 / 8 字符互转、Haversine 大圆距离与双向初始方位，配角度罗盘极坐标示意；完全离线，不接入任何第三方地图底图、瓦片或地图 SDK，界面标注「不表示真实地理边界」。</p><div class="tool__tags"><span class="tag tag--off">完全离线</span><span class="tag">无地图 SDK</span></div></article>
+          <article class="tool"><div class="tool__top"><span class="tool__no">22</span><span class="tool__ico"><svg class="m-icon"><use href="#i-search"></use></svg></span></div><h4>呼号查询</h4><p>离线前缀表解析 DXCC、斜杠后缀与中国分区；另有可选 HamDB 在线执照登记资料。在线结果是登记信息，不是电台的实时位置，界面如此标注。</p><div class="tool__tags"><span class="tag tag--off">离线前缀表</span><span class="tag">可选 HamDB</span></div></article>
+        </div>
+      </div>
+
+      <div class="toolset" data-reveal>
+        <div class="toolset__head"><div><span class="idx">GROUP 05 / 01</span><h3>通联与日志</h3><p>本地优先的 QSO 记录簿，导出导入不依赖网络</p></div><span class="toolset__count">1 / 1 已实现 · v2.1 新增</span></div>
+        <div class="tool-grid">
+          <article class="tool"><div class="tool__top"><span class="tool__no">23</span><span class="tool__ico"><svg class="m-icon"><use href="#i-db"></use></svg></span></div><h4>通联日志</h4><p>记录呼号、UTC 时间、波段 / 频率、模式、RST、QTH、网格与 QSL 状态，按波段 / 模式 / 年份统计；ADIF 3.1.4 与 CSV 用系统文件选择器导入导出，登录后可选账号云同步，并能把记录预填到 QSL 交换。</p><div class="tool__tags"><span class="tag tag--new">v2.1 新增</span><span class="tag tag--off">离线可用</span><span class="tag">ADIF / CSV</span></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="exam-scene" id="exam" data-scene aria-label="考试练习的四段滚动叙事">
+    <div class="pin">
+      <div class="pin__bg"></div><div class="pin__grid"></div>
+      <div class="wrap exam-layout">
+        <div class="pin__acts">
+          <div class="act is-active"><span class="num">独立板块 01 / 04 · 题库</span>
+            <h3>1375 道题，<br>一本装下。</h3>
+            <p>题库来自官方 v20250728 的 A / B / C 三类 PDF 与总题库附图标记，按全局题号 <span class="mono">[I]</span> 去重合并：ABC 590、AB 56、A 37、BC 497、C 195。53 道附图题按 <span class="mono">[J]</span> 关联，JSON 存 PDF points 裁切框，App 端裁切并去白边。</p>
+            <div class="kv"><span>A 类 683 题</span><span>B 类 1143 题</span><span>C 类 1282 题</span></div></div>
+          <div class="act"><span class="num">独立板块 02 / 04 · 模式</span>
+            <h3>四种练法，<br>按正式规则来。</h3>
+            <p>模拟考试按类别配额组卷并倒计时，到点自动交卷；顺序练习按类别全量推进并记住断点；到期复习按记忆曲线取题；错题重练只挑做错过的题。练习类即时判题并更新复习计划。</p>
+            <div class="kv"><span>模拟考试</span><span>顺序练习</span><span>到期复习</span><span>错题重练</span></div></div>
+          <div class="act"><span class="num">独立板块 03 / 04 · 判分</span>
+            <h3>该错的，<br>一道不含糊。</h3>
+            <p>答案以 <span class="mono">[T]</span> 是否含多个字母判定多选；选项集合必须完全相等，漏选、少选、多选一律判错。分层抽样后整卷按估算难度由易到难排列——难度只是排序用的估算值，不代表官方难度分级。</p>
+            <div class="kv"><span>集合严格全等</span><span>由易到难</span><span>估算难度 · 非官方分级</span></div></div>
+          <div class="act"><span class="num">独立板块 04 / 04 · 记录</span>
+            <h3>复习，有节奏；<br>数据，留本机。</h3>
+            <p>艾宾浩斯 5 分钟 → 30 分钟 → 12 小时 → 1 / 2 / 4 / 7 / 15 / 30 天逐级拉长，答错立即回到 5 分钟档。错题本、最近 60 次成绩摘要、折线与柱状图、组卷 PDF 导出、考试锁定与一键清空都在本机完成；登录后可选用错题进度云同步（需服务端已部署补丁）。</p>
+            <div class="kv"><span>无需登录</span><span>不联网不上传</span><span>一键清空</span></div></div>
+        </div>
+        <div class="exam-device">
+          <div class="exam-badge b1"><b>离线可用</b>题库 / 附图 / 记录都在设备本地</div>
+          <div class="exam-badge b2"><b>223 项单测</b>含题库、组卷与判分回归</div>
+          <div class="exam-frames">
+            <div class="exam-frame is-active" data-layer>
+              <div class="exam-frame__hd">模拟考试 · C 类</div><h5>第 24 / 90 题</h5><div class="exam-frame__sub">多选题 · 必须与答案集合完全一致</div>
+              <div class="exam-q">关于业余无线电台的发射功率与天线增益，下列说法正确的有哪些？</div>
+              <div class="exam-opts"><span>A · 应在执照核准范围内工作</span><span class="on">B · 需遵守所在地区的法规</span><span>C · 可任意加大功率</span><span>D · 与频率无关</span></div>
+              <div class="exam-timer"><span>剩余时间</span><b>62:18</b></div>
+              <div class="exam-rows"><div><span>答对 70 题合格</span><b>90 min</b></div><div><span>单选 70 + 多选 20</span><b>已答 24</b></div></div>
+            </div>
+            <div class="exam-frame" data-layer>
+              <div class="exam-frame__hd">顺序练习 · A 类</div><h5>由易到难 · 断点续练</h5><div class="exam-frame__sub">全量 683 题，答一题推进一格</div>
+              <div class="exam-q">「QTH」在 Q 简语中表示什么？</div>
+              <div class="exam-opts"><span>A · 我的位置是……</span><span class="on">B · 信号强度</span><span>C · 频率</span><span>D · 请稍等</span></div>
+              <div class="exam-timer"><span>进度</span><b>231 / 683</b></div>
+              <div class="exam-rows"><div><span>即时判题</span><b>答错回 5 分钟档</b></div><div><span>练习不计时</span><b>可随时退出</b></div></div>
+            </div>
+            <div class="exam-frame" data-layer>
+              <div class="exam-frame__hd">到期复习 · 艾宾浩斯</div><h5>今天该复习 18 题</h5><div class="exam-frame__sub">间隔按记忆曲线逐级拉长</div>
+              <div class="exam-rows" style="margin-top:0"><div><span>5 分钟 → 30 分钟</span><b>2 题</b></div><div><span>12 小时 → 1 天</span><b>5 题</b></div><div><span>2 / 4 / 7 天</span><b>7 题</b></div><div><span>15 / 30 天</span><b>4 题</b></div><div><span>答错</span><b>回到 5 分钟档</b></div></div>
+              <div class="exam-chart"><i style="height:28%"></i><i style="height:44%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:66%"></i><i style="height:90%"></i></div>
+            </div>
+            <div class="exam-frame" data-layer>
+              <div class="exam-frame__hd">学习统计 · 最近 60 次</div><h5>成绩趋势与错题分布</h5><div class="exam-frame__sub">折线图含合格虚线，柱状图按类别筛选</div>
+              <div class="exam-chart"><i style="height:36%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:82%"></i><i style="height:88%"></i><i style="height:94%"></i></div>
+              <div class="exam-rows"><div><span>平均正确率</span><b>稳步上升</b></div><div><span>组卷 PDF 导出</span><b>SAF · 完全离线</b></div><div><span>清空记录</span><b>一键完成</b></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pin__meter"><i class="is-active"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--soft" id="exam-detail">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">考试练习 · 规则明细</span>
+        <h2 class="h2">严格照正式配额组卷</h2>
+        <p class="lede">入口在底部 Dock 正中央，离线可用、无需登录。题库、附图、答题记录默认全部保存在设备本地；登录后可选的云同步只存题号进度与成绩摘要，不存题目正文或所选答案。</p></div>
+      <table class="spec" data-reveal>
+        <thead><tr><th>类别</th><th>组卷与判分规则</th><th>题库配额</th></tr></thead>
+        <tbody>
+          <tr><td>A 类</td><td>32 单选 + 8 多选 / 40 分钟 / 答对 30 题合格<small>分层抽样后整卷按估算难度升序排列，多选题集合必须完全相等。</small></td><td>683 题可用</td></tr>
+          <tr><td>B 类</td><td>45 单选 + 15 多选 / 60 分钟 / 答对 45 题合格<small>倒计时基于绝对开始时间，切后台回来按真实时间继续；退出需二次确认，不计成绩、不写复习计划。</small></td><td>1143 题可用</td></tr>
+          <tr><td>C 类</td><td>70 单选 + 20 多选 / 90 分钟 / 答对 70 题合格<small>考试锁定期间隐藏 Dock、禁用左右滑动并接管返回键；Android 不允许拦截 Home / 最近任务键，界面已如实说明。</small></td><td>1282 题可用</td></tr>
+          <tr><td>题号去重</td><td>三类 PDF 按 <span class="mono">[I]</span> 全局题号合并共 1375 题<small>ABC 590 / AB 56 / A 37 / BC 497 / C 195，A、B 共有题只保留一份，不会重复抽到。</small></td><td>53 道附图题</td></tr>
+          <tr><td>内容与版权</td><td>题库内容版权归原发布机构所有<small>本工具仅供离线练习，不提供任何考试通过承诺，也不保证与实际考试题目完全一致；难度为估算值，不代表官方难度分级。</small></td><td>v20250728</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter chapter--night" id="qsl">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">独立板块 · 底部 Dock 第 2 页</span>
+        <h2 class="h2">QSL 卡片交换，<br>把通联变成一张卡</h2>
+        <p class="lede">不在工具集里注册，而是独立的顶层页面，<b>必须登录账号</b>才能使用。分「纸质卡片」与「eQSL 电子卡片」两大板块，每块内再分「我的资料 / 发起交换 / 交换记录 / 台站名录」四个子页。</p></div>
+      <div class="flow" data-reveal>
+        <div class="flow__step"><span class="n">STEP 01</span><b>发起申请</b><span>填写通联日期、波段、模式、RST 与留言，选择纸质或 eQSL 卡片。</span></div>
+        <div class="flow__step"><span class="n">STEP 02</span><b>对方接受</b><span>eQSL 接受即互换卡片图、无需邮寄；纸质进入待寄出状态。</span></div>
+        <div class="flow__step"><span class="n">STEP 03</span><b>标记寄出</b><span>仅纸质流程需要；双方按单条记录查看邮寄信息。</span></div>
+        <div class="flow__step"><span class="n">STEP 04</span><b>确认完成</b><span>交换完成，可按方向查看对方卡片；随时可删除全部资料。</span></div>
+      </div>
+      <table class="spec" data-reveal>
+        <thead><tr><th>能力</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>个人信息</td><td>显示名称、网格、QTH、联系邮箱、邮寄地址、留言，以及是否开放纸质 / eQSL、是否出现在名录。<small>地址与邮箱不进任何列表接口，只在本人 <span class="mono">GET /me</span> 与交换接受后的 <span class="mono">/contact</span> 返回。</small></td></tr>
+          <tr><td>卡片图片</td><td>通过系统文件选择器上传 JPG / PNG / WebP（最大 5 MB），服务端按文件头白名单校验，卡片按 ID 鉴权下载，落在不可匿名访问的目录。<small>不申请外部存储读取权限，Nginx 不要把它配成静态目录。</small></td></tr>
+          <tr><td>交换流程与状态机</td><td>申请 → 接受 →（纸质）标记寄出 → 确认完成；eQSL 接受即完成。accept / decline 仅接收方可操作，cancel 仅发起方可操作。<small>App 端 <span class="mono">QslStateMachine</span> 与服务端 <span class="mono">nextStatus</span> / <span class="mono">ACTION_ACTOR</span> 双端镜像，错误码由 <span class="mono">npm run qsl:check</span> 跨语言核对。</small></td></tr>
+          <tr><td>交换历史</td><td>进行中 / 待我处理 / 全部历史三种视图，含通联日期、波段、模式、RST 与状态流转；完成后可查看对方卡片。</td></tr>
+          <tr><td>台站名录</td><td>按呼号搜索已开放交换的台站，结果已脱敏，<b>不含地址与邮箱</b>。</td></tr>
+          <tr><td>新申请通知</td><td>Android 13+ 首次进入时先说明用途再申请 <span class="mono">POST_NOTIFICATIONS</span>；前台 30 秒轮询 + WorkManager 15 分钟周期检查，在<b>本机</b>生成通知。<small>不是服务器推送，也没有任何第三方推送 SDK；演示模式不发交换通知。</small></td></tr>
+          <tr><td>未部署时的降级</td><td><span class="mono">GET /api/qsl/ping</span> 返回 404 说明线上仍是旧版服务端，App 进入<b>本地演示模式</b>：EXAMPLE 呼号、只存内存、退出即清空，界面醒目标注。<small>网络故障 / 5xx 不会被误判成演示模式，而是如实报错；网络不通与上游错误分开提示。</small></td></tr>
+          <tr><td>数据管理</td><td>应用内可一键删除服务端 QSL 名片、卡片图片与全部交换记录；本板块不接入地图底图或地图 SDK，不存放真实个人位置轨迹。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter chapter--night2" id="codec">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">v2.0 新增 · 音频与硬件组</span>
+        <h2 class="h2">把图片和消息，<br>写进电波里</h2>
+        <p class="lede">SSTV 与 FT8 是两个完整的编解码工具：生成与解析的都是<b>音频基带信号，不是射频发射</b>。实际通联需要电台、合法执照、按合规频率工作，并把音频接到电台的音频输入；界面也如此标注。</p></div>
+      <div class="split" style="margin-top:64px">
+        <div data-reveal="left">
+          <span class="eyebrow">SSTV · 慢扫描电视</span>
+          <h3 class="h3" style="margin-top:18px">一张图，一行一行传</h3>
+          <p class="lede" style="font-size:16px">图片加 VIS 头后按行调频成基带音频；解码侧用 I/Q 正交鉴频恢复瞬时频率，再靠行同步还原整幅图。支持 Robot36 / Martin M1 / Scottie S1 三种模式。</p>
+          <ul class="check-list">
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>编码：图片 → VIS 头 → 逐行调频 → WAV；可播放、导出 WAV</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>解码：导入 WAV 或经麦克风实时解码 → I/Q 鉴频 → 行同步 → PNG</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>Martin M1 整幅图约 108 秒 / 240 行 × 320 像素，后台线程做 DSP，低配设备耗时较长属正常现象</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>只支持三种 VIS 模式，不做斜率 / 倾斜校正与自动增益，界面明确标注能力边界</li>
           </ul>
         </div>
-        <div class="calc-card">
-          <div class="calc-card__head">145.000 MHz · 2 m 波段</div>
-          <div class="calc-card__value">2.067<span>m</span></div>
-          <div class="calc-card__label">波长 λ</div>
-          <div class="calc-card__rows">
-            <div><span>λ / 4</span><b>0.517 m</b></div>
-            <div><span>λ / 2</span><b>1.034 m</b></div>
-            <div><span>所属频段</span><b>2 m 波段</b></div>
-            <div><span>结果</span><b>可一键复制</b></div>
+        <div data-reveal="right">
+          <div class="calc-card">
+            <div class="calc-card__head">SSTV · ROBOT36 帧结构</div>
+            <div class="calc-card__value">36<span>s</span></div>
+            <div class="calc-card__rows">
+              <div><span>VIS 头</span><b>1900 / 1200 Hz</b></div>
+              <div><span>行同步</span><b>1200 Hz</b></div>
+              <div><span>亮度 / 色度</span><b>1500–2300 Hz</b></div>
+              <div><span>输出</span><b>WAV / PNG</b></div>
+              <div><span>解调</span><b>I/Q 鉴频</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="split" style="margin-top:80px">
+        <div data-reveal="left">
+          <div class="calc-card">
+            <div class="calc-card__head">FT8 · 79 符号 / 15 秒时隙</div>
+            <div class="calc-card__value">174<span>bit</span></div>
+            <div class="calc-card__rows">
+              <div><span>消息打包</span><b>77 bit</b></div>
+              <div><span>校验</span><b>CRC14</b></div>
+              <div><span>纠错编码</span><b>LDPC(174,91)</b></div>
+              <div><span>调制</span><b>8FSK · 79 符号</b></div>
+              <div><span>解码</span><b>STFT → LLR → min-sum BP</b></div>
+            </div>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <span class="eyebrow">FT8 · 弱信号数字模式</span>
+          <h3 class="h3" style="margin-top:18px">完整编码链，轻量化解码</h3>
+          <p class="lede" style="font-size:16px">从 77bit 打包、CRC14、LDPC(174,91)、Costas 同步到 79 符号 8FSK 全部用 Kotlin 独立实现；解码侧做 STFT、LLR 与归一化 min-sum 置信传播。</p>
+          <ul class="check-list">
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>可生成消息、播放、导出 WAV，并监听一个 15 秒时隙做解码</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>不含 OSD 深搜、多信号消除与高斯成形，调制为简化连续相位 FSK</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>弱信号灵敏度低于 WSJT-X / QSSTV 等专业软件，界面明确标注</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>合规：FT8CN（MIT）仅作设计参考；<span class="mono">generator.dat</span> / <span class="mono">parity.dat</span> 依 QEX 论文 §9 属公有领域，算法由本项目独立实现，未复制第三方源码</li>
+          </ul>
+        </div>
+      </div>
+      <table class="spec" data-reveal>
+        <thead><tr><th>项目</th><th>权限、隐私与能力边界</th></tr></thead>
+        <tbody>
+          <tr><td>麦克风权限</td><td><span class="mono">RECORD_AUDIO</span> 是运行时危险权限，<b>只在用户主动点「申请权限」后</b>申请：先弹用途说明，确认后才调系统对话框，不自动弹、不反复弹。</td></tr>
+          <tr><td>权限影响范围</td><td>编码、播放、保存 WAV、导入 WAV 解码、本机自测都不需要麦克风；拒绝权限只是「实时监听」不可用，其余功能照常。</td></tr>
+          <tr><td>音频采集与处理</td><td><span class="mono">MicCapture</span> 用 AudioRecord 以 48000 Hz 单声道 PCM16 采集，优先 <span class="mono">UNPROCESSED</span> 音源避免 AGC / 降噪破坏信号，内存滚动缓冲上限 125 秒。<small>PCM 只在运行内存里交给本机编解码器：不写录音文件、不上传、不联网，停止监听或离开页面即释放 AudioRecord，因此也没有可供删除的录音。</small></td></tr>
+          <tr><td>文件读写</td><td>导出 WAV / PNG 与选图、导入 WAV 全走系统文件选择器（SAF），<b>不申请外部存储读取权限</b>。</td></tr>
+          <tr><td>解码能力边界</td><td>FT8 为轻量化实现；SSTV 仅三种 VIS 模式，用 I/Q 正交鉴频 + 行同步。<small>算法层（Dsp / WavIo / Ft8Codec / SstvCodec）是不依赖 Android 的纯 JVM 代码，配单测验证 LDPC 校验矩阵、CRC14、帧结构、编码音频闭环解码与 SSTV 整幅图还原。</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter" id="update">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">关于页 · 检测更新与界面细节</span>
+        <h2 class="h2">更新看得见，<br>界面不打架</h2>
+        <p class="lede">v2.0 把检测更新做成了正式 / 测试双通道；v2.1 按 Material 3 Expressive 重做了界面语言，默认主题色改为 #66CCFF，并为通联日志子页面补上方向感知切换动画。下面这些细节都随正式版一起发布。</p></div>
+      <div class="feature-grid" style="margin-top:52px">
+        <article class="m-card" data-reveal><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-refresh"></use></svg></div>
+          <h3>正式通道（默认）</h3><p>只取 GitHub Releases 里 <span class="mono">prerelease=false</span> 的版本。当前最新正式 Release 是 v2.1（v2.0 同为正式版），与本机一致时会显示「已是最新版本」，仍可点「查看 2.1 发布说明」查阅完整更新日志，标题明确说明这不是升级提醒。</p></article>
+        <article class="m-card" data-reveal style="--d:70ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-bolt"></use></svg></div>
+          <h3>测试通道</h3><p>连 Pre-release 一起提示并在弹窗标注「预发布」。切换通道后偏好写入本机 DataStore，并立即按新通道重新检测、清掉旧通道的 release，避免「查看发布说明」串台。</p></article>
+        <article class="m-card" data-reveal style="--d:140ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-db"></use></svg></div>
+          <h3>双数据源</h3><p>主源是只读 <span class="mono">/releases?per_page=20</span> 列表；被限流或不可达时切 <span class="mono">releases.atom</span> 备用源。备用源没有附件与 <span class="mono">prerelease</span> 字段，弹窗会如实提示「无法确认通道，请到发布页核对」。</p></article>
+        <article class="m-card" data-reveal><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-clock"></use></svg></div>
+          <h3>触发与节流</h3><p>启动动画结束后自动检测一次，12 小时节流（失败也记时间）；「关于」页可随时手动检测，不受节流与「跳过此版本」限制。模拟考试锁定期间不弹窗遮挡试卷。</p></article>
+        <article class="m-card" data-reveal style="--d:70ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-shield"></use></svg></div>
+          <h3>只读、不自动安装</h3><p>只发一次匿名 GET，不附带账号、设备标识或工具输入，不申请新权限；「前往下载」只用浏览器打开发布页，不自动下载 / 安装。五类失败（网络不通 / 限流 / 通道暂无发布 / 上游错误 / 解析失败）分别提示，不猜版本号。</p></article>
+        <article class="m-card" data-reveal style="--d:140ms"><div class="m-card__ico"><svg class="m-icon m-icon--lg"><use href="#i-grid"></use></svg></div>
+          <h3>五页 Dock 与统一顶栏</h3><p>从左到右：主页 / QSL 交换 / 考试练习 / 我的 / 关于，考试练习固定正中央。短标签配 <span class="mono">labelSmall</span> + 固定 20dp + 单行，窄屏与系统字体放大都不截断；五页共用 64dp 顶栏，滑动时顶部不跳动。</p></article>
+      </div>
+      <table class="spec" data-reveal>
+        <thead><tr><th>界面细节</th><th>实现方式</th></tr></thead>
+        <tbody>
+          <tr><td>顶栏</td><td>五个顶层页共用 <span class="mono">HamTopBar.kt</span>：标题 + 副标题 + 可选 actions，滚动时底色与副标题透明度平滑过渡；内容区 <span class="mono">top = 12dp</span>、水平 16dp。<small>答题状态不显示顶栏，由 <span class="mono">ExamQuiz</span> 的 64dp 状态条承担头部，避免两层标题堆叠。</small></td></tr>
+          <tr><td>Dock 标签</td><td>短名用于显示（主页 / QSL / 考试 / 我的 / 关于），完整名用于页面标题与无障碍朗读；中央圆按钮用 <span class="mono">animateColorAsState</span> 消除选中阈值处的配色突变。</td></tr>
+          <tr><td>页面过渡</td><td><span class="mono">HorizontalPager</span> 每页共用 <span class="mono">pageModifier</span>：在 <span class="mono">graphicsLayer</span> 里读 currentPage / offsetFraction 做淡出与缩放，只触发重绘、不触发整页重组。</td></tr>
+          <tr><td>预组合保护</td><td>QSL 移到 index 1 后会被 Pager 提前组合；<span class="mono">QslScreen.active</span> 把权限说明与窗口级对话框都限定为当前页才生效，避免冷启动凭空弹通知权限。</td></tr>
+          <tr><td>主题系统</td><td>内置 Google 官方 HCT 色彩算法源码，支持调色盘取色、9 种方案变体、明暗双主题与 Android 12+ 动态取色。<small>v2.1 起默认种子色为 <span class="mono">#66CCFF</span>、动态取色默认关闭，打开即是蓝色主题；按压形变、弹性回弹与更大圆角贯穿工具卡片、Dock 与结果卡。刷新率优化：申请 <span class="mono">WRITE_SETTINGS</span> 后改写系统允许的刷新率上限，突破部分 ROM 的 90Hz 封顶；只请求 <span class="mono">min(120, 硬件上限)</span>，60Hz 屏幕直接放弃。省电模式是 AOSP 写死的 60Hz 硬策略，任何应用都无法覆盖。</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter chapter--soft" id="tech">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">技术架构 · 可自行编译核对</span>
+        <h2 class="h2">223 个单元测试，<br>把每个数字钉死</h2>
+        <p class="lede">算法层是不依赖 Android 的纯 JVM 函数与纯数据，因此能在本机跑单测、按手算标杆值逐项校验。单 Activity 架构，工具页用 Navigation Compose 跳转，底部 Dock 用 HorizontalPager 左右滑动切换。</p></div>
+      <table class="spec" data-reveal>
+        <thead><tr><th>层次</th><th>选型与实现</th></tr></thead>
+        <tbody>
+          <tr><td>语言 / UI</td><td>Kotlin 2.2.10 · Jetpack Compose（BOM 2026.02.01）+ Material 3 Expressive<small>单 Activity + Navigation Compose 2.10.2；minSdk 24（Android 7.0）～ targetSdk 37。</small></td></tr>
+          <tr><td>存储 / 网络</td><td>DataStore Preferences 1.3.0 · OkHttp 4.12.0<small>AGP 9.4.0 / Gradle 9.6.0 / JDK 22；release 包由作者签名密钥签发，R8 optimization 关闭以规避 Compose 悬空引用导致的闪退。</small></td></tr>
+          <tr><td>音频引擎</td><td>基于 AudioTrack 的双模式播放：短音一次性写入、持续流实时改参；PCM 统一在 AudioSignal 合成并带 5 ms 渐入渐出防爆音。<small>解码侧另有 AudioRecord 采集层（MicCapture），只在用户授权并主动开始监听时打开。</small></td></tr>
+          <tr><td>纯 JVM 算法层</td><td>HamMath / AprsPasscode / AudioSignal / DtmfCodec / GridMath / CwLesson / SolarModel / Ft8Codec / SstvCodec / WavIo / Dsp / UpdateChecker / LogbookCodec / AdifCodec / CsvCodec / DmrIdParser<small>配套单测按手算标杆值校验，解析函数不用 <span class="mono">android.text.Html</span>，才能在 JVM 单测里直接跑。</small></td></tr>
+          <tr><td>服务端</td><td>Node 18+ / Express / MySQL，bcryptjs 哈希 + JWT 鉴权；附带建表 SQL、自检脚本、备份脚本、systemd 单元与 Nginx 反代配置。<small>App 端服务器地址写死在 <span class="mono">AppConfig.SERVER_BASE_URL</span>，界面不提供修改入口；服务端不需要任何 API 密钥。</small></td></tr>
+          <tr><td>223 项单测覆盖</td><td>算法标杆值、M3 配色回归与 WCAG AA 对比度、呼号校验、PCM 合成、DTMF / Goertzel、梅登海德网格与大圆路径、科赫课程、内置数据表一致性、APRS-IS 公开标杆值<small>另含 HamDB JSON / DXWatch HTML 解析与降级、考试题库与组卷、QSL 状态机、FT8 LDPC / CRC / 帧结构与闭环解码、SSTV VIS / 整幅图还原，以及通联日志 JSON / ADIF / CSV 往返、去重与墓碑云合并、DMR ID 输入识别与官方响应解析、GitHub Release / Atom 解析、双通道筛选、版本比较与更新日志排版。</small></td></tr>
+        </tbody>
+      </table>
+
+      <div class="split" style="margin-top:80px">
+        <div data-reveal="left">
+          <span class="eyebrow">在线数据源与降级</span>
+          <h3 class="h3" style="margin-top:18px">联网一律只是可选增强</h3>
+          <ul class="check-list">
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg><b>DX 集群</b>：服务端聚合 → DXWatch 直连 → 内置 EXAMPLE 样例；DXWatch 只有 HTML 表格、无 JSON API，结构变化即返回空并降级。</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg><b>呼号查询</b>：HamDB 直连 → 服务端代理 → 离线前缀表；在线结果是执照登记信息，不是实时位置。</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg><b>传播指数</b>：hamqsl.com solar XML / NOAA SWPC Kp JSON，取不到用内置值。</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>服务端 <span class="mono">/api/ham/overview</span> 60 秒内存缓存，用 <span class="mono">liveSpots</span> 标注 spots 是否实时，失败返回内置样例并如实标注；三路都不需要密钥。</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>地图合规：网格与方位不接入任何地图底图、瓦片或地图 SDK，只画极坐标示意，界面标注不表示真实地理边界，不存个人位置轨迹。</li>
+          </ul>
+        </div>
+        <div data-reveal="right">
+          <span class="eyebrow">权限清单</span>
+          <h3 class="h3" style="margin-top:18px">申请什么，用来做什么</h3>
+          <table class="spec" style="margin-top:18px">
+            <thead><tr><th>权限</th><th>用途 / 拒绝影响</th></tr></thead>
+            <tbody>
+              <tr><td>INTERNET</td><td>账号、QSL、可选在线增强与检测更新。<small>拒绝后所有本地工具、考试练习、编解码照常可用。</small></td></tr>
+              <tr><td>RECORD_AUDIO</td><td>仅 SSTV / FT8 现场解码，按需申请、先看说明。<small>拒绝只是实时监听不可用，PCM 只在本机内存处理。</small></td></tr>
+              <tr><td>POST_NOTIFICATIONS</td><td>Android 13+ 首次进 QSL 板块时申请，用于本机提醒新交换申请。<small>不是服务器推送，拒绝不影响交换功能。</small></td></tr>
+              <tr><td>WRITE_SETTINGS</td><td>刷新率优化，需到系统设置里手动打开。<small>未授权自动降级，不影响任何计算功能，也不读取个人信息。</small></td></tr>
+              <tr><td>不申请</td><td>位置、相机、通讯录、短信、外部存储读取、后台自启。<small>选图与导入导出走系统文件选择器（SAF）。</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter--night" id="math">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">真实算例</span>
+        <h2 class="h2">每个数字，<br>都算得出来</h2>
+        <p class="lede">界面上显示的结果不是示意文案，而是按 App 内部公式当场算出来的。算法层是不依赖 Android 的纯函数，配套单元测试逐项比对手算标杆值。</p></div>
+      <div class="split" style="margin-top:56px">
+        <div data-reveal="left">
+          <ul class="check-list">
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>λ = 299.792458 / f，同时给出 λ/4 与 λ/2，并提示所属频段</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>馈线衰减采用厂商公布的 7 频点双对数插值，不是经验拟合</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>链路预算走弗里斯传输方程，路径损耗与链路余量逐项可追</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>梅登海德网格用 Haversine 大圆距离与双向初始方位，纯离线</li>
+            <li><svg class="m-icon m-icon--sm"><use href="#i-check"></use></svg>223 个单元测试覆盖算法、配色、数据解析、QSL 状态机、考试组卷、FT8 / SSTV 编解码、通联日志 ADIF / CSV、DMR ID 解析与检测更新双通道</li>
+          </ul>
+          <p class="tiny" style="margin-top:32px">以上结果基于理想模型，仅供学习与参考。天线尺寸、馈线衰减、链路预算都会受环境、材料与安装方式影响；发射前请以现行法规、执照核准范围与实测为准。</p>
+        </div>
+        <div data-reveal="right">
+          <div class="calc-card">
+            <div class="calc-card__head">145.000 MHz · 2 m 波段</div>
+            <div class="calc-card__value">2.067<span>m</span></div>
+            <div class="calc-card__rows">
+              <div><span>λ / 4</span><b>0.517 m</b></div>
+              <div><span>λ / 2</span><b>1.034 m</b></div>
+              <div><span>所属频段</span><b>2 m 波段</b></div>
+              <div><span>计算位置</span><b>本机纯函数</b></div>
+              <div><span>结果</span><b>可一键复制</b></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 宣传片 -->
-  <section class="section section--tight" id="video" style="background:var(--surface-container-low);border-block:1px solid var(--outline-variant)">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">宣传片</span>
-        <h2>三分钟，看完整个工具箱</h2>
-        <p>宣传片为 v1.2 时期录制，展示当时的 19 个工具；v2.0 新增的 SSTV / FT8、考试练习与检测更新未包含在片中，请以本页功能说明与 Release 更新日志为准。3:01 · 1920×1080 · 30fps。</p>
-      </div>
-      <div class="video-frame reveal">
+  <section class="chapter chapter--soft" id="video">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">宣传片 · 3:01</span>
+        <h2 class="h2">三分钟，看完整个工具箱</h2>
+        <p class="lede">宣传片为 v1.2 时期录制，展示当时的 19 个工具；SSTV / FT8 编解码、考试练习、检测更新以及 v2.1 的通联日志与 DMR ID 查询都未包含在片中，请以本页功能说明与 <a href="https://github.com/BA4IGG/hamtools/releases/tag/v2.1" target="_blank" rel="noopener noreferrer">Release 更新日志</a>为准。1920×1080 · 30fps · 横屏。</p></div>
+      <div class="media-frame" data-reveal="scale">
         <video controls preload="metadata" poster="assets/img/promo-poster.png" playsinline>
           <source src="assets/media/HAM-Tools-promo-3min.mp4" type="video/mp4">
           你的浏览器不支持内嵌视频，可<a href="assets/media/HAM-Tools-promo-3min.mp4">直接下载宣传片</a>。
         </video>
       </div>
+      <p class="tiny" style="margin-top:20px">视频文件约 12 MB，不纳入 Git 仓库；缺少该视频时首页其余内容正常，仅本区无法播放。</p>
     </div>
   </section>
 
-  <!-- 开发进度 -->
-  <section class="section" id="roadmap">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">开发进度</span>
-        <h2>从测试通道，到 v2.0 正式版</h2>
-        <p><code>v1.0-beta</code>、<code>v1.1-beta</code> 与 <code>v1.2</code> 均已归入 GitHub 的 <b>测试版通道（Pre-release）</b>，不再作为正式版推荐；<b>v2.0 是当前唯一的正式版 Release</b>，也是下方下载区提供的安装包。考试练习、SSTV / FT8 编解码、检测更新双通道与统一顶栏都在这个版本里正式上线。</p>
+  <section class="chapter" id="roadmap">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">版本通道 · 开发进度</span>
+        <h2 class="h2">从测试通道，<br>到 v2.1 正式版</h2>
+        <p class="lede">GitHub 上 <span class="mono">v1.0-beta</span>、<span class="mono">v1.1-beta</span> 与 <span class="mono">v1.2</span> 已全部标记 Pre-release，归入<b>测试版通道</b>，不再作为正式版推荐；<b>v2.0 与 v2.1 都是正式版 Release</b>，v2.1 是下方下载区提供的最新安装包。</p></div>
+      <div class="road" data-reveal>
+        <div class="road__item"><span class="tag">测试通道 · Pre-release</span><h4>v1.0-beta / v1.1-beta</h4><p>早期测试版：基础计算与查询工具、CW / DTMF / 音调发生器、账号体系、启动动画与圆形品牌图标。已随后续版本迭代归档，不再推荐安装。</p></div>
+        <div class="road__item"><span class="tag">测试通道 · Pre-release</span><h4>v1.2 · 19 个工具</h4><p>计算工具 6（含新增 APRS 验证码）、查询手册 5、音频与硬件 4、联网与地图 4；同期完成 QSL 卡片交换板块与在线数据源接入。发布时是正式版，2026-11-14 起归档为测试通道并在 Release 说明里注明。</p></div>
+        <div class="road__item"><span class="tag">过渡阶段 · 预览包</span><h4>考试练习 → SSTV / FT8 → 检测更新 → 布局微调</h4><p>v2.0 发版前的四轮本地预览包：题库与艾宾浩斯复习、两个编解码工具与麦克风授权、GitHub 检测更新、Dock 顺序与统一顶栏。这些功能最终都在 v2.0 正式发布，预览包不作为独立 Release 推荐。</p></div>
+        <div class="road__item"><span class="tag tag--off">正式通道 · 历史版本</span><h4>v2.0 · versionCode 4 · 2026-11-14</h4><p>21 个工具全部实现（新增 SSTV / FT8 编解码）；考试练习独立板块上线；QSL 交换与账号服务完善；检测更新支持正式 / 测试双通道；五个顶层页统一 64dp 顶栏、Dock 顺序调整与页面过渡优化。197 项单测全绿，release 签名与历史版本同证书，可直接覆盖升级。</p></div>
+        <div class="road__item is-now"><span class="tag tag--off">正式通道 · 当前版本</span><h4>v2.1 · versionCode 5 · 2026-12-13</h4><p>23 个工具全部实现：新增通联日志（ADIF / CSV 导入导出、账号云同步、QSL 预填）与 DMR ID 双向查询；界面按 Material 3 Expressive 重做——按压形变、弹性回弹、大圆角，默认主题色改为 #66CCFF，启动页同步换为深蓝渐变；新增「关于作者」页，通联日志子页面补上方向感知切换动画。223 项单测全绿，release 签名与历史版本同证书，可直接覆盖升级。</p></div>
       </div>
-      <div class="roadmap">
-        <div class="roadmap__col reveal">
-          <h3><svg class="icon"><use href="#i-check"></use></svg> 测试通道 · v1.2 及更早版本 <span class="chip chip--done" style="margin-left:auto">19 个</span></h3>
-          <ul>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 计算工具 6 个：含新增的 APRS 验证码</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 查询手册 5 个：频段、前缀、Q 简语、摩尔斯、卫星中继</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 音频与硬件 4 个：CW 电键 / 听抄、DTMF、音调发生器</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 联网与地图 4 个：传播、DX 集群、网格方位、呼号查询</li>
-          </ul>
-        </div>
-        <div class="roadmap__col reveal" style="--delay:.08s">
-          <h3><svg class="icon"><use href="#i-check"></use></svg> QSL 交换 · 独立板块 <span class="chip chip--done" style="margin-left:auto">需登录</span></h3>
-          <ul>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 纸质卡片与 eQSL 电子卡片两大板块</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 个人信息、邮寄地址与卡片图片上传</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 交换申请、状态流转、交换历史与台站名录</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 新申请本机通知；地址仅在接受交换后对对方可见</li>
-          </ul>
-        </div>
-        <div class="roadmap__col reveal" style="--delay:.12s; grid-column:1/-1">
-          <h3><svg class="icon"><use href="#i-check"></use></svg> v2.0 · 业余无线电考试练习 <span class="chip chip--done" style="margin-left:auto">已发布</span></h3>
-          <ul>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 官方 v20250728 题库 A / B / C 三类，按题号去重共 1375 题，含 53 道附图题</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 严格按正式考试配额组卷：A 40 题 / 40 分钟 / 对 30 题，B 60 题 / 60 分钟 / 对 45 题，C 90 题 / 90 分钟 / 对 70 题</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 多选题漏选、少选、多选均判错；试卷按难度由易到难排列</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 艾宾浩斯记忆曲线复习、错题本与学习统计；题库、附图、答题记录全部离线保存在本机</li>
-          </ul>
-        </div>
-        <div class="roadmap__col reveal" style="--delay:.16s; grid-column:1/-1">
-          <h3><svg class="icon"><use href="#i-check"></use></svg> v2.0 · SSTV / FT8 编解码 <span class="chip chip--done" style="margin-left:auto">已发布</span></h3>
-          <ul>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> SSTV：图片与基带音频互转，支持 Robot36 / Martin M1 / Scottie S1；可播放、导出 WAV、导入 WAV 解码、导出 PNG</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> FT8：LDPC(174,91) + CRC14 + Costas 同步的完整编解码，79 符号 / 15 秒时隙，可生成、播放、导出 WAV 与解码</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 实时解码按需申请麦克风权限：先看用途说明再弹系统对话框；音频只在内存里处理，<b>不保存录音、不上传、不联网</b>，拒绝权限不影响编码与本机自测</li>
-            <li><svg class="icon"><use href="#i-chevron"></use></svg> 生成的是音频基带信号而非射频发射；解码为轻量化实现，弱信号灵敏度低于 WSJT-X / 专业 SSTV 软件</li>
-          </ul>
-        </div>
-      </div>
-      <p style="margin-top:18px">以上内容已全部包含在下方 <strong>v2.0 正式版安装包</strong>中。题库难度为估算值，只用于排序，不代表官方难度分级；SSTV / FT8 的解码能力边界与麦克风权限说明详见<a href="privacy.html">隐私政策</a>。</p>
+      <p class="tiny" style="margin-top:12px">版本比较按 tag 里的数字段逐段进行（<span class="mono">v2.0 → 2.0</span>，<span class="mono">1.10 &gt; 1.9</span>）。选择 2.0 而非字面「1.0 正式版」，是为了避免 1.2 → 1.0 的版本倒退让老用户收不到升级提示。</p>
     </div>
   </section>
 
-  <!-- 下载 -->
-  <section class="section section--tight" id="download">
-    <div class="container">
-      <div class="download reveal">
-        <h2>下载 HAM 工具合集 v2.0</h2>
-        <p>v2.0 正式版通道首发：21 个工具全部实现，包含新增的「考试练习」板块、SSTV / FT8 编解码与检测更新（正式 / 测试双通道）。安装包由作者签名密钥签发，与历史测试版同一证书且 versionCode 更高，可直接覆盖升级；源码与构建方式全部公开，可自行编译核对。<b>v1.2 及更早版本已归入测试版通道</b>，建议升级到本版本；SSTV / FT8 的实时解码会按需申请麦克风权限。</p>
+  <section class="chapter chapter--soft" id="download">
+    <div class="wrap">
+      <div class="download" data-reveal="scale">
+        <span class="eyebrow">免费下载 · Android · MIT 开源</span>
+        <h2 class="h2">下载 HAM 工具合集 v2.1</h2>
+        <p class="lede">正式版通道最新版本：23 个工具全部实现，新增通联日志（ADIF / CSV、云同步）与 DMR ID 双向查询；界面按 Material 3 Expressive 重做，默认主题色 #66CCFF。包含「考试练习」板块、SSTV / FT8 编解码与检测更新双通道。安装包由作者签名密钥签发，与历史测试版同一证书且 versionCode 更高，可直接覆盖升级；源码与构建方式全部公开，可自行编译核对。v1.2 及更早版本已归入测试版通道，建议升级。</p>
         <div class="download__grid">
-          <div class="download__item"><small>版本</small><b>2.0（versionCode 4）</b></div>
-          <div class="download__item"><small>安装包</small><b>约 15.8 MB</b></div>
+          <div class="download__item"><small>版本</small><b>2.1（versionCode 5）</b></div>
+          <div class="download__item"><small>安装包</small><b>约 16 MB</b></div>
           <div class="download__item"><small>系统要求</small><b>Android 7.0 / API 24+</b></div>
           <div class="download__item"><small>包名</small><b>com.ham.tools</b></div>
         </div>
-        <div class="download__actions">
-          <a class="btn btn--filled btn--lg" href="https://github.com/BA4IGG/hamtools/releases/download/v2.0/HAM-Tools-v2.0.apk" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#i-download"></use></svg><span>下载 APK</span></a>
-          <a class="btn btn--outlined btn--lg" href="https://github.com/BA4IGG/hamtools/releases" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#i-external"></use></svg><span>全部 Release</span></a>
-          <a class="btn btn--text btn--lg" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer">
-            <svg class="icon"><use href="#i-code"></use></svg><span>源码与编译说明</span></a>
+        <div class="btn-row">
+          <a class="m-btn m-btn--light" href="https://github.com/BA4IGG/hamtools/releases/download/v2.1/HAM-Tools-v2.1.apk" target="_blank" rel="noopener noreferrer"><svg class="m-icon"><use href="#i-download"></use></svg>下载 APK</a>
+          <a class="m-btn m-btn--ghost" href="https://github.com/BA4IGG/hamtools/releases" target="_blank" rel="noopener noreferrer"><svg class="m-icon"><use href="#i-external"></use></svg>全部 Release</a>
+          <a class="m-btn m-btn--ghost" href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer"><svg class="m-icon"><use href="#i-code"></use></svg>源码与编译说明</a>
         </div>
-        <p class="download__note">签名证书 CN=BA4IGG，升级安装请使用同一来源的 APK；首次安装需在系统设置中允许「安装未知来源应用」。QSL 交换与部分在线数据需要服务端支持，服务端未升级时 QSL 会进入明确标注的本地演示模式。下载或安装即表示你已阅读并同意 <a href="terms.html">《用户协议》</a> 与 <a href="privacy.html">《隐私政策》</a>。</p>
+        <p class="download__note">签名证书 CN=BA4IGG，升级安装请使用同一来源的 APK；首次安装需在系统设置中允许「安装未知来源应用」。SSTV / FT8 的实时解码会按需申请麦克风权限。QSL 交换与部分在线数据需要服务端支持，服务端未升级时 QSL 会进入明确标注的本地演示模式；考试错题云同步、通联日志云同步与 DMR ID 服务端代理同样需要部署对应服务端补丁；未部署时本地功能与官方直连照常可用。下载或安装即表示你已阅读并同意 <a href="terms.html">《用户协议》</a> 与 <a href="privacy.html">《隐私政策》</a>。</p>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section section--tight" id="faq">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">常见问题</span>
-        <h2>用之前，你可能想问</h2>
-      </div>
-      <div class="faq reveal">
-        <details><summary>一定要联网才能用吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>不需要。v2.0 的 21 个工具，算法与数据表全部打包在 APK 里，飞行模式下也能正常计算与查询；考试练习、SSTV / FT8 编解码同样完全离线工作。只有注册 / 登录账号、QSL 交换、检测更新，以及 DX 集群 / 传播指数 / 呼号查询这几项可选的在线增强才需要网络；在线源失败会自动退回内置数据并如实标注。详见<a href="privacy.html">隐私政策</a>。</p></details>
-        <details><summary>为什么要申请「修改系统设置」权限？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>部分手机厂商会把第三方应用锁在 90Hz。本工具在获得 <code>WRITE_SETTINGS</code> 授权后，会把系统允许的刷新率上限抬到屏幕硬件支持的最高值（最高 120Hz）。这是特殊权限，需要你在系统设置里手动打开；未授权时自动降级，不影响任何计算功能，也不会读取个人信息。</p></details>
-        <details><summary>必须注册账号吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>不必。账号是可选的，不注册也能使用 v2.0 的全部 21 个本地工具；但「QSL 交换」板块涉及双方呼号、通联记录与邮寄地址，必须登录才能使用。注册只需要呼号、密码和可选昵称，不索取手机号、邮箱或真实姓名；QSL 名片中的邮箱与地址由你自愿填写。</p></details>
-        <details><summary>QSL 交换会公开我的地址吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>不会自动公开。台站名录不含邮寄地址与邮箱；只有在你接受某次纸质交换之后，对方才能在该条记录中看到地址。不愿公开可改用 eQSL 电子卡片，或勾选「仅记录到我的交换历史」只做本地留档。全部 QSL 资料、卡片图片与交换记录可随时在应用内一键删除，详见<a href="privacy.html">隐私政策</a>。</p></details>
-        <details><summary>有业余无线电考试练习吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>v2.0 已内置 A / B / C 三类题库练习与模拟考试（含艾宾浩斯记忆曲线复习、错题本、组卷 PDF 导出与成绩图表），入口在底部导航正中央，题库与附图全部内置，不登录也能离线练习；登录后可选地把错题本与复习进度同步到账号，服务端只存题号进度与成绩摘要，不存题目正文或所选答案。多选题必须与答案完全一致才得分。题库内容版权归原发布机构所有，本工具仅供离线练习，不保证与实际考试题目完全一致。</p></details>
-        <details><summary>计算结果和内置资料能直接照着用吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+  <section class="chapter" id="faq">
+    <div class="wrap">
+      <div class="head-block" data-reveal><span class="eyebrow">常见问题 · 19 条</span>
+        <h2 class="h2">用之前，你可能想问</h2>
+        <p class="lede">关于离线、权限、账号、隐私、题库、编解码与更新通道，这里把边界一次说清楚。</p></div>
+      <div class="faq" data-reveal>
+        <details><summary>一定要联网才能用吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不需要。v2.1 的 23 个工具，算法与数据表全部打包在 APK 里，飞行模式下也能正常计算与查询；考试练习、SSTV / FT8 编解码同样离线工作。只有注册 / 登录账号、QSL 交换、检测更新，以及 DX 集群 / 传播指数 / 呼号查询这几项可选的在线增强才需要网络；在线源失败会自动退回内置数据并如实标注。详见<a href="privacy.html">隐私政策</a>。</p></details>
+        <details><summary>为什么要申请「修改系统设置」权限？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>部分手机厂商会把第三方应用锁在 90Hz。本工具在获得 <code>WRITE_SETTINGS</code> 授权后，会把系统允许的刷新率上限抬到屏幕硬件支持的最高值（最高 120Hz）。这是特殊权限，需要你在系统设置里手动打开；未授权时自动降级，不影响任何计算功能，也不会读取个人信息。省电模式是 AOSP 写死的 60Hz 硬策略，任何应用都无法覆盖，需要高刷请先关闭省电模式。</p></details>
+        <details><summary>必须注册账号吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不必。账号是可选的，不注册也能使用 v2.1 的全部 23 个本地工具与考试练习；但「QSL 交换」板块涉及双方呼号、通联记录与邮寄地址，必须登录才能使用。注册只需要呼号、密码和可选昵称，不索取手机号、邮箱或真实姓名；服务端只保存 bcrypt 哈希，用 JWT 保持登录态。</p></details>
+        <details><summary>QSL 交换会公开我的地址吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不会自动公开。台站名录不含邮寄地址与邮箱；只有在你接受某次纸质交换之后，对方才能在该条记录中看到地址。不愿公开可改用 eQSL 电子卡片，或只做本地留档。全部 QSL 资料、卡片图片与交换记录可随时在应用内一键删除，详见<a href="privacy.html">隐私政策</a>。</p></details>
+        <details><summary>有业余无线电考试练习吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>v2.0 已内置 A / B / C 三类题库练习与模拟考试（1375 题去重、53 道附图题、艾宾浩斯复习、错题本、成绩图表与组卷 PDF 导出），入口在底部导航正中央，题库与附图全部内置，不登录也能离线练习；登录后可选地把错题进度同步到账号，服务端只存题号进度与成绩摘要，不存题目正文或所选答案。多选题必须与答案集合完全一致才得分。题库内容版权归原发布机构所有，本工具仅供离线练习，不保证与实际考试题目完全一致。</p></details>
+        <details><summary>计算结果和内置资料能直接照着用吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
           <p>仅供学习与参考。天线尺寸、馈线衰减、链路预算都基于理想模型，实际结果受环境、材料与安装方式影响；频段划分、中继名录等资料可能滞后于主管部门的最新公告。发射前请以现行法规、执照核准范围和实测为准，详见<a href="terms.html">用户协议</a>中的免责条款。</p></details>
-        <details><summary>SSTV / FT8 会用到麦克风吗？会保存我的录音吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+        <details><summary>SSTV / FT8 会用到麦克风吗？会保存我的录音吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
           <p>v2.0 中的 SSTV / FT8 编解码在现场收信号解码时需要麦克风，这是唯一会用到麦克风的功能。只有你主动点「申请权限」、看完用途说明并确认后，才会向系统请求；编码、播放、保存 WAV、导入 WAV 解码和本机自测都不需要。采集到的 PCM <b>只在运行内存里做本机解码，不生成录音文件、不上传、不联网</b>，停止监听或离开页面即释放，因此也没有可供删除的录音。应用不申请位置、相机、通讯录、短信、相册读取等权限，选图与导入导出都走系统文件选择器。详见<a href="privacy.html">隐私政策</a>第三条。</p></details>
-        <details><summary>会提示我更新吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>「检测更新」通过 GitHub Releases 只读比对版本：启动后自动检查一次（12 小时内不重复），也能在「关于」页随时手动检查，并可切换<b>正式通道（默认）</b>与<b>测试通道</b>。有新版本时会弹窗列出该版本的<b>更新日志</b>、发布日期与真实数据来源，并提供「前往下载」入口；<b>不会自动下载或安装</b>，是否升级由你自己决定。请求不携带账号或设备信息，失败时会如实区分网络不通、GitHub 限流与该通道暂无发布，详见<a href="privacy.html">隐私政策</a>。当前唯一正式 Release 就是 v2.0，正式通道会显示「已是最新版本」，此时仍可点「查看 2.0 发布说明」查阅完整更新日志。</p></details>
-        <details><summary>「正式版通道」和「测试版通道」是什么？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>GitHub 上 <code>v1.0-beta</code> / <code>v1.1-beta</code> / <code>v1.2</code> 已全部标记为 Pre-release，归入<b>测试版通道</b>；<code>v2.0</code> 是目前唯一的<b>正式版通道</b> Release。App「关于」页可切换检测更新所跟踪的通道：正式通道（默认）只提示稳定版，测试通道会连预发布一起提示并在弹窗标注「预发布」。切换只影响检测更新，不改变已安装的功能，偏好仅保存在本机；备用源无法确认通道时，弹窗会提示自行到发布页核对。</p></details>
-        <details><summary>有广告、统计或推送吗？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
-          <p>没有。应用不接入广告 SDK、第三方统计分析或推送服务。v2.0 的 SSTV / FT8 会按需申请麦克风（见上一条），但依然不申请位置、相机、通讯录、短信、相册读取等权限。Android 13 及以上会在首次进入 QSL 板块时申请通知权限，用于在<b>本机</b>提醒新的交换申请——这不是服务器推送，拒绝后不影响任何交换功能。官网本身是静态页面，不设置 Cookie，主题偏好只保存在浏览器本地。</p></details>
-        <details><summary>发现问题或想参与开发？<svg class="icon"><use href="#i-chevron"></use></svg></summary>
+        <details><summary>会提示我更新吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>「检测更新」通过 GitHub Releases 只读比对版本：启动后自动检查一次（12 小时内不重复），也能在「关于」页随时手动检查，并可切换<b>正式通道（默认）</b>与<b>测试通道</b>。有新版本时会弹窗列出该版本的<b>更新日志</b>、发布日期与真实数据来源，并提供「前往下载」入口；<b>不会自动下载或安装</b>，是否升级由你自己决定。请求不携带账号或设备信息，失败时会如实区分网络不通、GitHub 限流、通道暂无发布、上游错误与响应无法解析。当前最新正式 Release 是 v2.1（v2.0 同为正式版），与本机一致时正式通道会显示「已是最新版本」，此时仍可点「查看 2.1 发布说明」查阅完整更新日志。</p></details>
+        <details><summary>「正式版通道」和「测试版通道」是什么？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>GitHub 上 <code>v1.0-beta</code> / <code>v1.1-beta</code> / <code>v1.2</code> 已全部标记为 Pre-release，归入<b>测试版通道</b>；<code>v2.0</code> 与 <code>v2.1</code> 都是<b>正式版通道</b> Release，推荐 v2.1。App「关于」页可切换检测更新所跟踪的通道：正式通道（默认）只提示稳定版，测试通道会连预发布一起提示并在弹窗标注「预发布」。切换只影响检测更新，不改变已安装的功能，偏好仅保存在本机；备用 Atom 源无法确认通道时，弹窗会提示自行到发布页核对。</p></details>
+        <details><summary>有广告、统计或推送吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>没有。应用不接入广告 SDK、第三方统计分析或推送服务。v2.0 的 SSTV / FT8 会按需申请麦克风（见上一条），但依然不申请位置、相机、通讯录、短信、相册读取等权限。Android 13 及以上会在首次进入 QSL 板块时申请通知权限，用于在<b>本机</b>提醒新的交换申请——这是前台轮询 + WorkManager 周期检查后在本机生成的通知，不是服务器推送，拒绝后不影响任何交换功能。官网本身是静态页面，不设置 Cookie，主题偏好只保存在浏览器本地。</p></details>
+        <details><summary>官网宣传片是最新版画面吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不是。宣传片录制于 v1.2 时期，展示当时的 19 个工具；v2.0 新增的 SSTV / FT8 编解码、考试练习板块与检测更新都不在片中。本页每个章节按 v2.1 实际情况撰写，完整改动请看 <a href="https://github.com/BA4IGG/hamtools/releases/tag/v2.1" target="_blank" rel="noopener noreferrer">v2.1 Release 更新日志</a>。宣传片重做后本页说明会同步更新。</p></details>
+        <details><summary>线上服务端需要我自己部署吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>普通用户完全不用：23 个工具、考试练习、SSTV / FT8 编解码都在设备本地运行。若你想使用 <b>QSL 卡片交换</b>、账号登录或考试错题云同步，则需要服务端已部署对应版本（仓库 <code>server/</code> 内含宝塔面板与命令行两种部署文档）。服务端未升级时，QSL 会进入明确标注的「本地演示」模式（EXAMPLE 数据、只存内存、退出即清空），在线数据增强会退回内置数据，考试练习仍完全可用；网络故障会如实报错，不会伪装成演示模式。</p></details>
+        <details><summary>为什么考试练习在 Dock 正中央？顶栏为什么统一？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>底部 Dock 从左到右是主页 / QSL 交换 / 考试练习 / 我的 / 关于，考试练习固定在正中央方便单手进入。五个顶层页共用一条 64dp 顶栏（标题 + 副标题），左右滑动时顶部不会跳动；答题状态不显示顶栏，改由 64dp 状态条承担头部，避免两层标题堆叠。Dock 用短标签保证窄屏与系统字体放大时不截断，完整名称用于页面标题与无障碍朗读。</p></details>
+        <details><summary>主题配色能改吗？支持动态取色吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>可以。App 内置 Google 官方 HCT 色彩算法源码，支持调色盘任意取色、9 种配色方案变体与明暗双主题；v2.1 起默认种子色为 #66CCFF、动态取色默认关闭，保证打开就是蓝色主题，但仍可在设置里手动开启 Android 12+ 壁纸取色。对比度按 WCAG AA 校验并配有回归单测。官网同样支持明暗主题切换，偏好保存在浏览器本地，与法务页共用。</p></details>
+        <details><summary>题库版权归谁？难度分级是官方的吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>题库来自《业余电台操作证书考试题库（v20250728）》及总题库附图标记，内容版权归原发布机构所有，本工具仅供离线练习使用，不提供任何考试通过承诺。所谓「由易到难」是按题号顺序、题型、篇幅、数值单位与附图做的<b>估算值</b>，只用于排序，<b>不代表官方难度分级</b>；界面与文档都明确标注这一点。组卷配额按 A 40 题 / B 60 题 / C 90 题的公开规则实现。</p></details>
+        <details><summary>SSTV / FT8 解码能替代 WSJT-X 或 QSSTV 吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不能，也不打算替代。两个工具生成与解析的是<b>音频基带信号，不是射频发射</b>；FT8 解码是轻量化实现，不含 OSD 深搜、多信号消除与高斯成形，SSTV 只支持三种 VIS 模式、不做斜率 / 倾斜校正与自动增益，弱信号灵敏度低于专业软件。它们更适合用来理解协议、做本机闭环自测与现场辅助；实际通联仍需电台、合法执照、合规频率，并把音频接到电台的音频输入。</p></details>
+        <details><summary>通联日志的数据会上传吗？能导出到别的日志软件吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>v2.1 新增的通联日志以<b>本机文件为主</b>，不登录也能完整新增、检索、统计与导出；时间统一按 UTC 存储。导出 ADIF 3.1.4 与带 BOM 的 CSV，全部走系统文件选择器，可导入 N1MM、Log4OM 等软件，重复导入同一份 ADIF 不会产生重复条目。只有登录账号后才会按你主动触发的同步把日志推到服务端，云端仅本人令牌可读写；服务端未部署或断网时本地功能照常，界面如实标注同步状态。导入导出全程<b>不申请存储权限、不采集位置</b>。</p></details>
+        <details><summary>DMR ID 查询会下载整个数据库吗？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
+          <p>不会。v2.1 的 DMR ID 查询是<b>单条按需查询</b>：输入 7 位数字 ID 或含字母的呼号，查 RadioID.net 官方公共登记库，返回姓名、国家 / 地区与备注。App 不批量镜像、不打包也不再发布完整名录，只在本机缓存最近 50 条、7 天过期；未命中缓存时走官方直连，失败再试服务端代理（需部署），再退回可能过期的旧缓存并明确标注。请求带应用名与联系方式，不上传你的位置或通讯录。</p></details>
+        <details><summary>发现问题或想参与开发？<svg class="m-icon"><use href="#i-chevron"></use></svg></summary>
           <p>欢迎到 <a href="https://github.com/BA4IGG/hamtools/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 反馈，或直接提 PR。源码采用 MIT 许可，服务端也一并开源；涉及账号数据删除、协议与隐私的诉求，同样通过 Issues 联系作者 BA4IGG。</p></details>
       </div>
     </div>
   </section>
+
 </main>
 
-<!-- 页脚 -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="brand" href="index.html"><img class="brand__logo" src="assets/img/logo.svg" alt="" width="38" height="38"><span class="brand__name">HAM 工具合集<small>HAM TOOLS · BA4IGG</small></span></a>
-        <p>面向业余无线电爱好者的 Android 原生工具箱。离线优先、Material 3、开源免费。由 BA4IGG 个人开发和维护。</p>
+<footer class="m-footer">
+  <div class="wrap">
+    <div class="m-footer__grid">
+      <div class="m-footer__brand">
+        <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="34" height="34"><span><b>HAM 工具合集</b><small>HAM TOOLS · BA4IGG</small></span></a>
+        <p>面向业余无线电爱好者的 Android 原生工具箱。21 个离线工具、考试练习、QSL 交换与 SSTV / FT8 编解码。离线优先、Material 3 Expressive、开源免费，由 BA4IGG 个人开发和维护。</p>
       </div>
       <div><h4>产品</h4><ul>
-        <li><a href="index.html#features">功能亮点</a></li>
-        <li><a href="index.html#tools">全部工具</a></li>
-        <li><a href="index.html#video">宣传片</a></li>
-        <li><a href="index.html#roadmap">版本路线图</a></li>
-        <li><a href="index.html#download">下载 APK</a></li>
+        <li><a href="#features">功能亮点</a></li><li><a href="#tools">23 个工具</a></li>
+        <li><a href="#exam">考试练习</a></li><li><a href="#qsl">QSL 交换</a></li>
+        <li><a href="#codec">SSTV / FT8 编解码</a></li><li><a href="#update">检测更新与界面</a></li>
+        <li><a href="#download">下载 APK</a></li>
       </ul></div>
       <div><h4>资源</h4><ul>
         <li><a href="https://github.com/BA4IGG/hamtools" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></li>
         <li><a href="https://github.com/BA4IGG/hamtools/releases" target="_blank" rel="noopener noreferrer">Release 下载</a></li>
+        <li><a href="#tech">技术架构与权限</a></li>
+        <li><a href="#roadmap">版本通道</a></li>
+        <li><a href="#video">宣传片</a></li>
         <li><a href="https://github.com/BA4IGG/hamtools/blob/main/server/DEPLOY.md" target="_blank" rel="noopener noreferrer">自建账号服务</a></li>
         <li><a href="https://github.com/BA4IGG/hamtools/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></li>
       </ul></div>
       <div><h4>法律与支持</h4><ul>
-        <li><a href="terms.html">用户协议</a></li>
-        <li><a href="privacy.html">隐私政策</a></li>
-        <li><a href="terms.html#sec-7">开源与第三方许可</a></li>
+        <li><a href="terms.html">用户协议</a></li><li><a href="privacy.html">隐私政策</a></li>
+        <li><a href="terms.html#sec-7">开源与第三方许可</a></li><li><a href="#faq">常见问题</a></li>
         <li><a href="https://github.com/BA4IGG/hamtools/issues" target="_blank" rel="noopener noreferrer">问题反馈 / 联系我们</a></li>
-        <li><a href="index.html#faq">常见问题</a></li>
       </ul></div>
     </div>
-
-    <div class="footer__legal">
-      <svg class="icon icon--lg" style="color:var(--primary)"><use href="#i-shield"></use></svg>
+    <div class="m-footer__legal">
+      <svg class="m-icon m-icon--lg"><use href="#i-shield"></use></svg>
       <strong>使用本工具前，请先阅读</strong>
-      <a href="terms.html">《用户协议》</a>
-      <a href="privacy.html">《隐私政策》</a>
+      <a href="terms.html">《用户协议》</a><a href="privacy.html">《隐私政策》</a>
       <span>两份文件均为本站独立页面，可从任意设备查看。</span>
     </div>
-
-    <div class="footer__bottom">
+    <div class="m-footer__bottom">
       <span>© <span data-year>2026</span> BA4IGG · 以 MIT 许可证开源</span>
-      <span>计算结果与内置资料仅供参考，无线电操作请遵守所在国家/地区的法规与执照要求</span>
+      <span>计算结果与内置资料仅供参考，无线电操作请遵守所在国家 / 地区的法规与执照要求</span>
     </div>
-
-    <!-- 备案信息：号码同时写在下方 HTML 与 assets/js/app.js 的 FILINGS 中，两处需保持一致 -->
-    <div class="footer__filings" role="group" aria-label="网站备案信息">
-      <a class="filing" data-filing="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer"><span data-filing-text>ICP 备案号：鲁ICP备2025143500号</span></a>
-      <span class="filing__sep" aria-hidden="true"></span>
-      <a class="filing" data-filing="police" href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37142402000186" target="_blank" rel="noopener noreferrer"><img class="filing__badge" src="assets/img/beian-police.png" alt="" width="18" height="20" decoding="async"><span data-filing-text>公安备案号：鲁公网安备37142402000186号</span></a>
+    <div class="m-footer__filings" role="group" aria-label="网站备案信息">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">ICP 备案号：鲁ICP备2025143500号</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=37142402000186" target="_blank" rel="noopener noreferrer"><img src="assets/img/beian-police.png" alt="" width="17" height="19" decoding="async">公安备案号：鲁公网安备37142402000186号</a>
     </div>
   </div>
 </footer>
 
-<button class="back-top" type="button" aria-label="返回顶部"><svg class="icon"><use href="#i-up"></use></svg></button>
-<script src="assets/js/app.js"></script>
+<button class="back-top" type="button" aria-label="返回顶部"><svg class="m-icon"><use href="#i-up"></use></svg></button>
+<script src="assets/js/modern.js"></script>
 </body>
 </html>

@@ -22,10 +22,16 @@ import kotlinx.coroutines.launch
  */
 object Motion {
 
-    /** 温和弹性：用于按压反馈、图标强调，带一点点回弹但不夸张。 */
+    /** Expressive 弹性：用于按压反馈、图标强调，回弹更明显、手感更活泼。 */
     fun <T> bouncy() = spring<T>(
-        dampingRatio = 0.68f,
-        stiffness = 340f
+        dampingRatio = 0.58f,
+        stiffness = 380f
+    )
+
+    /** 强弹性：用于 Dock 指示块、中央按钮等强调交互，带可见的过冲回弹。 */
+    fun <T> expressive() = spring<T>(
+        dampingRatio = 0.5f,
+        stiffness = 300f
     )
 
     /** 标准位移：用于入场、显隐，收尾干脆。 */
@@ -38,8 +44,8 @@ object Motion {
     const val VALUE_SWAP_MS = 180
 
     /** 列表项交错入场的单步延迟。 */
-    const val STAGGER_STEP_MS = 40
-    const val STAGGER_MAX_DELAY_MS = 320
+    const val STAGGER_STEP_MS = 32
+    const val STAGGER_MAX_DELAY_MS = 260
 }
 
 /**

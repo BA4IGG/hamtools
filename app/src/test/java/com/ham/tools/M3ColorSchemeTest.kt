@@ -57,13 +57,13 @@ class M3ColorSchemeTest {
     }
 
     @Test
-    fun defaultSeed_producesTealFamily() {
+    fun defaultSeed_producesBlueFamily() {
         val light = scheme(DEFAULT_ACCENT_SEED.toLong() and 0xFFFFFFFFL, dark = false)
-        assertEquals(0xFF086B5A.toInt(), light.primary.toArgb())
-        assertEquals(0xFFA1F2DD.toInt(), light.primaryContainer.toArgb())
+        assertEquals(0xFF1B6585.toInt(), light.primary.toArgb())
+        assertEquals(0xFFC3E8FF.toInt(), light.primaryContainer.toArgb())
         val dark = scheme(DEFAULT_ACCENT_SEED.toLong() and 0xFFFFFFFFL, dark = true)
-        assertEquals(0xFF85D6C1.toInt(), dark.primary.toArgb())
-        assertEquals(0xFF0E1513.toInt(), dark.surface.toArgb())
+        assertEquals(0xFF8FCFF3.toInt(), dark.primary.toArgb())
+        assertEquals(0xFF0F1417.toInt(), dark.surface.toArgb())
     }
 
     @Test
@@ -101,7 +101,7 @@ class M3ColorSchemeTest {
 
     @Test
     fun previewRolesMatchFullScheme() {
-        val seed = 0xFF006C5B.toInt()
+        val seed = 0xFF66CCFF.toInt()
         for (dark in listOf(false, true)) {
             val full = m3ColorScheme(seedArgb = seed, dark = dark)
             val preview = m3PreviewRoles(seedArgb = seed, dark = dark)

@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -23,9 +24,11 @@ import com.ham.tools.AuthUiState
 import com.ham.tools.data.qsl.QslNoticeController
 import com.ham.tools.data.qsl.QslNotifier
 import com.ham.tools.data.qsl.QslSyncScheduler
+import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.remote.UserSession
 import com.ham.tools.data.tools.ToolIds
 import com.ham.tools.data.tools.ToolRegistry
+import com.ham.tools.ui.about.AuthorScreen
 import com.ham.tools.ui.auth.LoginScreen
 import com.ham.tools.ui.calc.AntennaLengthScreen
 import com.ham.tools.ui.calc.AprsPasscodeScreen
@@ -39,6 +42,7 @@ import com.ham.tools.ui.audio.DtmfScreen
 import com.ham.tools.ui.audio.Ft8Screen
 import com.ham.tools.ui.audio.SstvScreen
 import com.ham.tools.ui.audio.ToneGeneratorScreen
+import com.ham.tools.ui.logbook.LogbookScreen
 import com.ham.tools.ui.network.CallsignLookupScreen
 import com.ham.tools.ui.network.DxClusterScreen
 import com.ham.tools.ui.network.GridSquareScreen
@@ -46,6 +50,7 @@ import com.ham.tools.ui.network.PropagationScreen
 import com.ham.tools.ui.pager.TOP_LEVEL_PAGE_COUNT
 import com.ham.tools.ui.pager.TopLevelPager
 import com.ham.tools.ui.reference.BandPlanScreen
+import com.ham.tools.ui.reference.DmrIdScreen
 import com.ham.tools.ui.reference.MorseScreen
 import com.ham.tools.ui.reference.PrefixScreen
 import com.ham.tools.ui.reference.QCodeScreen
@@ -88,6 +93,9 @@ fun HamNavHost(
     val pagerState = rememberPagerState(pageCount = { TOP_LEVEL_PAGE_COUNT })
     val context = LocalContext.current
     var qslBadge by remember { mutableIntStateOf(0) }
+    // 从日志详情发起 QSL：置位后由 TopLevelPager 负责切到 QSL 页，消费后复位
+    var logQslRequest by remember { mutableStateOf(false) }
+    var qslPrefill by remember { mutableStateOf<QsoRecord?>(null) }
 
     // 前台 30 秒轮询 + 后台 15 分钟周期任务：发现新的交换申请就发本地通知并更新 Dock 角标。
     // 服务端未部署 QSL 接口（演示模式）时 check() 返回 null，不会发通知也不会显示角标。
@@ -124,11 +132,17 @@ fun HamNavHost(
                 session = session,
                 onToolClick = { toolId -> navigator.navigate(Routes.tool(toolId)) },
                 onSettingsClick = { navigator.navigate(Routes.SETTINGS) },
+                onAuthorClick = { navigator.navigate(Routes.AUTHOR) },
                 onLoginClick = { navigator.navigate(Routes.LOGIN) },
                 onLogout = onLogout,
-                openQsl = openQsl,
-                onOpenQslConsumed = onOpenQslConsumed,
-                qslBadge = qslBadge
+                openQsl = openQsl || logQslRequest,
+                onOpenQslConsumed = {
+                    if (logQslRequest) logQslRequest = false
+                    onOpenQslConsumed()
+                },
+                qslBadge = qslBadge,
+                qslPrefill = qslPrefill,
+                onQslPrefillConsumed = { qslPrefill = null }
             )
         }
 
@@ -149,6 +163,16 @@ fun HamNavHost(
                 onAccentChange = onAccentChange,
                 onBack = { navigator.back() }
             )
+        }
+
+        composable(
+            route = Routes.AUTHOR,
+            enterTransition = { detailEnter },
+            exitTransition = { detailExit },
+            popEnterTransition = { detailPopEnter },
+            popExitTransition = { detailPopExit }
+        ) {
+            AuthorScreen(onBack = { navigator.back() })
         }
 
         composable(
@@ -194,6 +218,7 @@ fun HamNavHost(
                 ToolIds.QCODE -> QCodeScreen(onBack = onBack)
                 ToolIds.MORSE_CODE -> MorseScreen(onBack = onBack)
                 ToolIds.SAT_REPEATER -> SatRepeaterScreen(onBack = onBack)
+                ToolIds.DMR_ID -> DmrIdScreen(onBack = onBack)
 
                 ToolIds.CW_KEYER -> CwKeyerScreen(onBack = onBack)
                 ToolIds.CW_TRAINER -> CwTrainerScreen(onBack = onBack)
@@ -205,6 +230,15 @@ fun HamNavHost(
                 ToolIds.DX_CLUSTER -> DxClusterScreen(onBack = onBack)
                 ToolIds.GRID_SQUARE -> GridSquareScreen(onBack = onBack)
                 ToolIds.CALLSIGN_LOOKUP -> CallsignLookupScreen(onBack = onBack)
+                ToolIds.LOG_BOOK -> LogbookScreen(
+                    onBack = onBack,
+                    session = session,
+                    onOpenQsl = { record ->
+                        qslPrefill = record
+                        logQslRequest = true
+                        navigator.back()
+                    }
+                )
 
                 else -> ToolPlaceholderScreen(
                     toolName = tool?.name,

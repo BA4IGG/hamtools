@@ -104,6 +104,18 @@ async function ensureSchema() {
       PRIMARY KEY (user_id)
     ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
   `);
+
+  // 通联日志云同步：一个账号一整本日志（含软删除墓碑）的 JSON。
+  // 合并由客户端按 updatedAt 完成；字段白名单与 2 MB 体积限制在 routes/logbook.js。
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS qso_logbooks (
+      user_id      BIGINT UNSIGNED NOT NULL,
+      data         MEDIUMTEXT      NOT NULL,
+      record_count INT UNSIGNED    NOT NULL DEFAULT 0,
+      updated_at   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id)
+    ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
+  `);
 }
 
 async function findUserByCallsign(callsign) {

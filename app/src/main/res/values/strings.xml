@@ -26,7 +26,7 @@
     <string name="action_confirm">确定</string>
     <string name="color_picker_title">选择主题色</string>
     <string name="color_picker_hex">HEX</string>
-    <string name="color_picker_hex_invalid">请输入 3 位或 6 位十六进制颜色，例如 006C5B</string>
+    <string name="color_picker_hex_invalid">请输入 3 位或 6 位十六进制颜色，例如 66CCFF</string>
     <string name="color_picker_presets">预设色</string>
     <string name="color_picker_variant">配色方案</string>
     <string name="color_picker_preview">配色预览</string>
@@ -85,6 +85,31 @@
     <string name="about_section_disclaimer">免责声明</string>
     <string name="about_disclaimer_body">本应用仅用于工程估算与学习参考。实际架设天线或发射前，请遵守所在国家与地区的频率划分、功率与执照规定，并以实测仪表读数为准。</string>
     <string name="about_footer">73！祝通联愉快</string>
+
+    <!-- 关于作者 -->
+    <string name="about_author_entry">关于作者</string>
+    <string name="about_author_entry_desc">作者其人、联系方式与本应用背后的故事</string>
+    <string name="author_title">关于作者</string>
+    <string name="author_subtitle">Charis Barrit · BA4IGG</string>
+    <string name="author_name">Charis Barrit</string>
+    <string name="author_callsign_label">呼号</string>
+    <string name="author_callsign">BA4IGG</string>
+    <string name="author_dmr_id_label">DMR ID</string>
+    <string name="author_dmr_id">4616062</string>
+    <string name="author_bio_title">写在前面</string>
+    <string name="author_bio">我是一名在校大学生，也是一名普通的业余无线电爱好者。第一次听到电台里传来清晰呼号的那天，我忽然意识到，无线电并不是书本上抽象的电磁波公式，而是人与人之间最直接、最可靠的连接方式之一——不需要基站，不需要网络，一副天线、一份耐心，就能和几千公里外的陌生人交换信号与问候。从那以后，我把课余时间几乎都交给了无线电：考下 B 类操作证，架起自己的第一副天线，在 HF 上追着波段守听，也试着把每一次通联的时间、频率与信号报告认真记下来。\n\n学习无线电的过程并不总是轻松。频段划分、馈线损耗、驻波比、传播预测……这些概念最初都让人头疼，我常常一边翻资料一边在纸上演算，再把结果和实测对照。也正是在这个过程中，我萌生了一个念头：能不能把那些反复查表、反复计算的工作做成一个随手可用的小工具，让像我一样刚入门的爱好者少走一点弯路？HAM 工具合集就是从这个念头开始的。它从最初几个简单的计算器起步，一点点长成今天这个包含计算、查询、音频与硬件、联网与地图的完整工具箱。\n\n我更愿意把这个应用看作一份学习笔记，而不是一个商业产品。它完全免费、无广告、不收集个人信息，大部分功能离线就能用——因为在野外、在应急场景里，网络从来不是理所当然的。所有计算都标注了估算方法与数据来源，遇到不确定的地方，我会如实写明，而不是给出一个看似精确的数字。如果你发现算错了什么，或者希望增加某个功能，欢迎通过 GitHub 告诉我，我尽量在课余时间里回应。\n\n业余无线电教会我的，不止是技术。它教会我耐心地守听，礼貌地应答，尊重规则，也尊重每一个素未谋面却愿意回呼的陌生人。73 不只是「祝福你」的缩写，它更像一种约定：无论相隔多远，我们都愿意保持连接。希望这个小小的应用，能陪你多完成几次通联，多认识几个朋友。祝通联愉快，73！</string>
+    <string name="author_contributors_title">贡献者</string>
+    <string name="author_contributors_desc">这个应用由作者独立完成，但它的成长离不开下面这些AI伙伴的帮助。她们是社区为大模型创作的拟人形象，仅用于示意，与各家厂商无官方关联。</string>
+    <string name="author_contributor_hunyuan">混元 · Hunyuan</string>
+    <string name="author_contributor_hunyuan_role">中文创作与代码梳理</string>
+    <string name="author_contributor_deepseek">DeepSeek</string>
+    <string name="author_contributor_deepseek_role">逻辑推理与问题排查</string>
+    <string name="author_contributor_gpt">ChatGPT</string>
+    <string name="author_contributor_gpt_role">方案构思与文档润色</string>
+    <string name="author_contributor_claude">Claude</string>
+    <string name="author_contributor_claude_role">代码审查与细节打磨</string>
+    <string name="author_credit_title">形象署名</string>
+    <string name="author_credit_body">AI 娘化角色形象由 ZipZipPipe 创作，DeepSeek 鲸鱼娘最初形象由上善无形创作（CC BY-NC-SA 4.0）。此处为非商业致谢展示，角色与商标归各自权利人所有，不代表厂商官方形象或授权。</string>
 
     <!-- 检测更新（GitHub Releases） -->
     <string name="update_entry_title">检测更新</string>

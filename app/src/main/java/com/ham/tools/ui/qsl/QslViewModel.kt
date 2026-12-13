@@ -1,10 +1,14 @@
 package com.ham.tools.ui.qsl
 
+import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.ham.tools.data.logbook.LogbookMerge
+import com.ham.tools.data.logbook.LogbookRepository
+import com.ham.tools.data.logbook.QslFlag
 import com.ham.tools.data.qsl.QslCard
 import com.ham.tools.data.qsl.QslContact
 import com.ham.tools.data.qsl.QslDirectoryUser
@@ -16,6 +20,7 @@ import com.ham.tools.data.qsl.QslRepository
 import com.ham.tools.data.qsl.QslResult
 import com.ham.tools.data.qsl.QslSummary
 import com.ham.tools.data.remote.UserSession
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 data class QslUiState(
@@ -67,7 +72,7 @@ fun QslErrorCode.humanMessage(detail: String): String {
  * 是因为它在 HorizontalPager 里，切到别的顶层页时页面可能被回收，
  * 资料和交换列表不应该每次滑回来都重新加载一遍。
  */
-class QslViewModel : ViewModel() {
+class QslViewModel(application: Application) : AndroidViewModel(application) {
 
     var state by mutableStateOf(QslUiState())
         private set
@@ -169,6 +174,8 @@ class QslViewModel : ViewModel() {
                         error = null,
                         message = if (result.demo) "已记录（演示）" else "交换申请已发送"
                     )
+                    // 真实创建成功才回写日志；演示模式的 id 是本地假数据，不写关联
+                    if (!result.demo) linkLogbook(draft, result.value.id)
                     refresh()
                 }
                 is QslResult.Failure -> {
@@ -179,8 +186,39 @@ class QslViewModel : ViewModel() {
         }
     }
 
-    fun actOnExchange(id: Long, action: String) {
-        val repo = repository ?: return
+    /**
+     * 日志 → QSL 回写：优先按来源记录 id 定位；没有 id 时按「呼号 + UTC 日期」匹配最近一条。
+     * 只改本机 logbook.json，不阻塞界面；下次打开日志页即可看到「QSL 已申请」与关联交换号。
+     */
+    private fun linkLogbook(draft: QslExchangeDraft, exchangeId: Long) {
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.IO) {
+            runCatching {
+                val repo = LogbookRepository(app)
+                val data = repo.read()
+                val target = draft.sourceRecordId
+                    ?.let { id -> data.records.firstOrNull { it.id == id } }
+                    ?: data.live
+                        .filter {
+                            it.call.equals(draft.peerCallsign, ignoreCase = true) &&
+                                (draft.qsoDate.isBlank() || it.qsoDate == draft.qsoDate)
+                        }
+                        .maxByOrNull { it.qsoDate + it.timeOn }
+                if (target != null) {
+                    repo.save(
+                        LogbookMerge.updateQsl(
+                            data,
+                            target.id,
+                            qslSent = QslFlag.REQUESTED,
+                            exchangeId = exchangeId
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    fun actOnExchange(id: Long, action: String) {        val repo = repository ?: return
         viewModelScope.launch {
             onResult(repo.actOnExchange(id, action), "操作已完成")
         }

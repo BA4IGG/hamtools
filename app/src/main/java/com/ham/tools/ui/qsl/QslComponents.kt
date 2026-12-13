@@ -49,11 +49,12 @@ fun QslSectionCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = AppShapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        shape = AppShapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        tonalElevation = 2.dp
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
@@ -63,7 +64,7 @@ fun QslSectionCard(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
                     if (!subtitle.isNullOrBlank()) {
@@ -108,7 +109,7 @@ fun QslField(
         singleLine = singleLine,
         minLines = minLines,
         enabled = enabled,
-        shape = AppShapes.medium,
+        shape = AppShapes.large,
         keyboardOptions = KeyboardOptions(imeAction = imeAction),
         modifier = modifier.fillMaxWidth()
     )
@@ -204,12 +205,12 @@ fun QslStatusChip(status: QslStatus, modifier: Modifier = Modifier) {
         status == QslStatus.RECORDED -> scheme.onSurfaceVariant
         else -> scheme.onErrorContainer
     }
-    Surface(modifier = modifier, shape = AppShapes.small, color = container) {
+    Surface(modifier = modifier, shape = AppShapes.medium, color = container) {
         Text(
             text = status.label,
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelMedium,
             color = content,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
         )
     }
 }

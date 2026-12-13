@@ -107,7 +107,7 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         modifier = modifier.padding(start = 4.dp),
-        style = MaterialTheme.typography.titleSmall,
+        style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary
     )
 }
@@ -135,7 +135,7 @@ fun NumberField(
                 Text(text = stringResource(R.string.hint_invalid_input))
             }
         },
-        shape = AppShapes.small,
+        shape = AppShapes.medium,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
     )
 }
@@ -230,17 +230,19 @@ data class ResultItem(
 
 @Composable
 fun ResultCard(items: List<ResultItem>, modifier: Modifier = Modifier) {
+    // Expressive：结果卡用 primaryContainer 的淡色底，与输入区形成色彩层次
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .then(contentEnter(delayMillis = 80)),
-        shape = AppShapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        shape = AppShapes.extraLarge,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        tonalElevation = 2.dp
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp)) {
             items.forEachIndexed { index, item ->
                 if (index > 0) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f))
                 }
                 ResultRow(item = item)
             }
@@ -259,6 +261,7 @@ private fun ResultRow(item: ResultItem, modifier: Modifier = Modifier) {
         Text(
             text = item.label,
             style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onPrimaryContainer,
             modifier = Modifier.weight(1f)
         )
         Row(verticalAlignment = Alignment.Bottom) {
@@ -277,14 +280,14 @@ private fun ResultRow(item: ResultItem, modifier: Modifier = Modifier) {
                 Text(
                     text = value,
                     style = if (item.highlight) {
-                        MaterialTheme.typography.titleMedium
+                        MaterialTheme.typography.headlineSmall
                     } else {
-                        MaterialTheme.typography.titleSmall
+                        MaterialTheme.typography.titleMedium
                     },
                     color = if (item.highlight) {
                         MaterialTheme.colorScheme.primary
                     } else {
-                        MaterialTheme.colorScheme.onSurface
+                        MaterialTheme.colorScheme.onPrimaryContainer
                     }
                 )
             }
@@ -292,7 +295,7 @@ private fun ResultRow(item: ResultItem, modifier: Modifier = Modifier) {
                 Text(
                     text = unit,
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
                     modifier = Modifier.padding(start = 4.dp, bottom = 1.dp)
                 )
             }
@@ -306,13 +309,14 @@ fun NoteCard(text: String, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxWidth()
             .then(contentEnter(delayMillis = 140)),
-        shape = AppShapes.medium,
-        color = MaterialTheme.colorScheme.secondaryContainer
+        shape = AppShapes.large,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        tonalElevation = 1.dp
     ) {
         Text(
             text = text,
-            modifier = Modifier.padding(16.dp),
-            style = MaterialTheme.typography.bodySmall,
+            modifier = Modifier.padding(18.dp),
+            style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSecondaryContainer
         )
     }

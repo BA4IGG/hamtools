@@ -173,7 +173,9 @@ data class QslExchangeDraft(
     val rstSent: String = "",
     val rstRcvd: String = "",
     val note: String = "",
-    val recordOnly: Boolean = false
+    val recordOnly: Boolean = false,
+    /** 从通联日志发起时携带的记录 id，创建成功后用于回写 QSL 状态。 */
+    val sourceRecordId: String? = null
 )
 
 enum class QslActor { SENDER, RECEIVER, BOTH }

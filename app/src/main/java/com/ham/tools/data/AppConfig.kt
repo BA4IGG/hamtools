@@ -49,6 +49,20 @@ object AppConfig {
     val CALLSIGN_LOOKUP_URL = "$SERVER_BASE_URL/api/ham/callsign"
 
     /**
+     * DMR ID 权威数据源：RadioID.net 官方公共只读接口，无需密钥。
+     * 形如 https://database.radioid.net/api/dmr/user/?id=3101234 或 ?callsign=W1AW。
+     * 使用政策允许按需查询与缓存映射，禁止批量镜像或再发布为公共名录，
+     * 因此本工具只做单条查询 + 最近 50 条本地缓存，并在界面链回官方。
+     */
+    const val DMRID_OFFICIAL_URL = "https://database.radioid.net/api/dmr/user/"
+
+    /** RadioID.net 的 API 与数据使用政策页，用于界面说明来源。 */
+    const val DMRID_POLICY_URL = "https://radioid.net/api"
+
+    /** 服务端 DMR ID 代理（可选部署，国内网络更稳）；未部署不影响官方直连。 */
+    val DMRID_LOOKUP_URL = "$SERVER_BASE_URL/api/ham/dmrid"
+
+    /**
      * 检测更新：GitHub Releases 列表接口，只读、无需密钥、无需登录。
      * 用列表而不是 `/releases/latest`，是为了同时支持「正式通道」与「测试通道」：
      * 正式通道筛掉 Pre-release，测试通道包含 Pre-release，都由客户端按 `prerelease`

@@ -64,7 +64,7 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
         .catch { error ->
             if (error is IOException) emit(emptyPreferences()) else throw error
         }
-        .map { preferences -> preferences[Keys.DYNAMIC_COLOR] ?: true }
+        .map { preferences -> preferences[Keys.DYNAMIC_COLOR] ?: false }
 
     suspend fun setThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences -> preferences[Keys.THEME_MODE] = mode.name }
@@ -91,8 +91,8 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
             if (error is IOException) emit(emptyPreferences()) else throw error
         }
         .map { preferences ->
-            M3Variant.entries.getOrNull(preferences[Keys.ACCENT_VARIANT] ?: 0)
-                ?: M3Variant.TONAL_SPOT
+            M3Variant.entries.getOrNull(preferences[Keys.ACCENT_VARIANT] ?: M3Variant.EXPRESSIVE.ordinal)
+                ?: M3Variant.EXPRESSIVE
         }
 
     suspend fun setAccentVariant(variant: M3Variant) {

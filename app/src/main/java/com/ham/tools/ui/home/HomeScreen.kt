@@ -113,12 +113,12 @@ private fun VersionAuthorBadge(
 ) {
     Surface(
         modifier = modifier.padding(end = 12.dp),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primaryContainer,
         onClick = onClick
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -126,7 +126,7 @@ private fun VersionAuthorBadge(
                 imageVector = Icons.Outlined.Badge,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
-                tint = MaterialTheme.colorScheme.primary
+                tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
             Column {
                 Text(
@@ -136,12 +136,12 @@ private fun VersionAuthorBadge(
                         BuildConfig.VERSION_CODE
                     ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
                     text = stringResource(R.string.home_author_label, AppConfig.AUTHOR_CALLSIGN),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                 )
             }
         }
@@ -158,13 +158,13 @@ private fun CategoryTitle(text: String, modifier: Modifier = Modifier) {
     ) {
         Surface(
             modifier = Modifier
-                .size(width = 4.dp, height = 18.dp)
+                .size(width = 5.dp, height = 22.dp)
                 .clip(MaterialTheme.shapes.extraSmall),
             color = MaterialTheme.colorScheme.primary
         ) {}
         Text(
             text = text,
-            style = MaterialTheme.typography.titleSmall,
+            style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(start = 10.dp)
         )

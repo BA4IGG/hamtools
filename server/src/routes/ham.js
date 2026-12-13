@@ -9,6 +9,7 @@
  * 数据源：
  * - DX spots：DXWatch 公开实时 DX cluster 页面（HTML 表格，无需密钥）
  * - 呼号资料：HamDB 免费公开 API（无需密钥），由 /callsign 代理
+ * - DMR ID：RadioID.net 官方公共只读 API（无需密钥），由 /dmrid 代理
  *
  * 服务端不需要任何 API 密钥。请求只在终端用户主动刷新时发生，并做 60 秒缓存。
  */
@@ -22,6 +23,7 @@ const router = express.Router();
 const APP_UA = 'HAM-Tools/1.2 (+https://github.com/BA4IGG/hamtools)';
 const DXWATCH_URL = process.env.DXWATCH_URL || 'https://www.dxwatch.com/dx';
 const HAMDB_URL = process.env.HAMDB_URL || 'https://api.hamdb.org/v1/';
+const RADIOID_URL = process.env.RADIOID_URL || 'https://database.radioid.net/api/dmr/user/';
 const TIMEOUT_MS = 8000;
 const CACHE_MS = 60 * 1000;
 
@@ -48,6 +50,10 @@ try {
 }
 
 let cache = { at: 0, payload: null };
+
+/** DMR ID 查询缓存：只允许单条按需查询，不做批量镜像；最多 200 个键。 */
+const dmridCache = new Map();
+const DMRID_CACHE_MAX = 200;
 
 /** 清洗上游错误文本：绝不让 URL 进入响应 / 日志。 */
 function sanitize(message) {
@@ -206,5 +212,57 @@ router.get('/callsign', async (req, res) => {
   }
 });
 
+/**
+ * DMR ID 代理：只接受 1–7 位数字 ID 或含字母的呼号，白名单校验后再拼上游 URL，
+ * 避免用户输入被用来构造任意请求。结果按 60 秒缓存，单条按需查询。
+ */
+function normalizeDmrQuery(query) {
+  // 先拒绝注入字符，再做清洗；不能把 "3101234&foo=bar" 悄悄变成合法 ID
+  const rawIdText = String(query.id || '').trim();
+  if (rawIdText && /^[0-9 \-]+$/.test(rawIdText)) {
+    const rawId = rawIdText.replace(/[^0-9]/g, '');
+    if (/^[1-9][0-9]{0,6}$/.test(rawId)) return { param: 'id', value: rawId };
+  }
+  const rawCallText = String(query.callsign || '').trim();
+  if (rawCallText && /^[A-Za-z0-9 /\-]+$/.test(rawCallText)) {
+    const rawCall = rawCallText.toUpperCase()
+      .split('/')[0]
+      .split('-')[0]
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 12);
+    if (rawCall.length >= 3 && /[A-Z]/.test(rawCall)) {
+      return { param: 'callsign', value: rawCall };
+    }
+  }
+  return null;
+}
+
+router.get('/dmrid', async (req, res) => {
+  const q = normalizeDmrQuery(req.query);
+  if (!q) return res.status(400).json({ error: 'INVALID_INPUT' });
+
+  const key = `${q.param}:${q.value}`;
+  const hit = dmridCache.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) {
+    return res.type('application/json').send(hit.body);
+  }
+  try {
+    const body = await fetchText(`${RADIOID_URL}?${q.param}=${encodeURIComponent(q.value)}`);
+    const parsed = JSON.parse(body);
+    if (!Array.isArray(parsed.results)) throw new Error('unexpected response shape');
+    dmridCache.set(key, { at: Date.now(), body });
+    if (dmridCache.size > DMRID_CACHE_MAX) {
+      dmridCache.delete(dmridCache.keys().next().value);
+    }
+    return res.type('application/json').send(body);
+  } catch (error) {
+    console.warn('[ham] RadioID 代理失败：', sanitize(error.message));
+    return res.status(502).json({ error: 'UPSTREAM', detail: sanitize(error.message) });
+  }
+});
+
 // 导出纯函数与聚合入口，便于本地自检脚本验证解析与降级逻辑
-module.exports = { router, parseDxWatch, formatTime, stripTags, buildOverview, APP_UA, proxyNote };
+module.exports = {
+  router, parseDxWatch, formatTime, stripTags, buildOverview,
+  normalizeDmrQuery, APP_UA, proxyNote
+};

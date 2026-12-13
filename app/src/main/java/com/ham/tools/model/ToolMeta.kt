@@ -7,7 +7,8 @@ enum class ToolCategory(val label: String) {
     CALCULATOR("计算工具"),
     REFERENCE("查询手册"),
     AUDIO("音频与硬件"),
-    NETWORK("联网与地图")
+    NETWORK("联网与地图"),
+    LOG("通联与日志")
 }
 
 /**

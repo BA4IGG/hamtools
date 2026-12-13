@@ -28,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.ham.tools.data.logbook.Bands
+import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.qsl.QslContact
 import com.ham.tools.data.qsl.QslDirection
 import com.ham.tools.data.qsl.QslExchange
@@ -49,7 +51,10 @@ fun QslNewExchange(
     prefill: String,
     onPrefillConsumed: () -> Unit,
     onSubmitted: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** 从通联日志跳转过来时携带的 QSO，用于预填呼号/日期/波段/模式/RST/备注。 */
+    logRecord: QsoRecord? = null,
+    onLogRecordConsumed: () -> Unit = {}
 ) {
     var peer by remember { mutableStateOf("") }
     var qsoDate by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())) }
@@ -66,6 +71,18 @@ fun QslNewExchange(
             peer = prefill
             onPrefillConsumed()
         }
+    }
+    // 日志预填优先：日志里的呼号、日期、波段、模式、RST 与备注一次带全
+    LaunchedEffect(logRecord) {
+        val record = logRecord ?: return@LaunchedEffect
+        peer = record.call
+        qsoDate = record.qsoDate
+        band = record.band.ifBlank { Bands.fromFrequency(record.freqMhz).orEmpty() }
+        radioMode = record.mode
+        rstSent = record.rstSent.ifBlank { "59" }
+        rstRcvd = record.rstRcvd.ifBlank { "59" }
+        note = record.comment
+        onLogRecordConsumed()
     }
     LaunchedEffect(mode) { localError = null }
 
@@ -177,7 +194,8 @@ fun QslNewExchange(
                             rstSent = rstSent,
                             rstRcvd = rstRcvd,
                             note = note,
-                            recordOnly = recordOnly
+                            recordOnly = recordOnly,
+                            sourceRecordId = logRecord?.id
                         )
                     ) { ok ->
                         if (ok) {

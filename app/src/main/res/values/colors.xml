@@ -3,6 +3,6 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- 冷启动窗口底色：与启动动画顶部同色，避免首帧白闪 -->
-    <color name="launch_window">#FF006C5B</color>
+    <!-- 冷启动窗口底色：与启动动画渐变顶部同色，避免首帧白闪 -->
+    <color name="launch_window">#FF0B5C96</color>
 </resources>

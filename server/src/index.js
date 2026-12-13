@@ -10,6 +10,7 @@ const authRoutes = require('./routes/auth');
 const hamRoutes = require('./routes/ham');
 const qslRoutes = require('./routes/qsl');
 const examRoutes = require('./routes/exam');
+const logbookRoutes = require('./routes/logbook');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -17,6 +18,8 @@ const PORT = Number(process.env.PORT || 3000);
 app.use(cors());
 // 学习记录最多覆盖 1375 道题，序列化后可能超过全局 64kb，单独放宽该路由并做字段白名单
 app.use('/api/exam', express.json({ limit: '1mb' }));
+// 通联日志可能积累上千条 QSO，整本 JSON 上限 2 MB；服务端仍会做字段白名单与二次体积校验
+app.use('/api/logbook', express.json({ limit: '2mb' }));
 app.use(express.json({ limit: '64kb' }));
 
 // 健康检查：App 的「服务器设置」就是靠它判断地址是否可用
@@ -31,6 +34,8 @@ app.use('/api/ham', hamRoutes.router);
 app.use('/api/qsl', qslRoutes.router);
 // 考试练习云同步：登录后才使用；未部署时 App 保持纯本机记录并如实标注
 app.use('/api/exam', examRoutes.router);
+// 通联日志云同步：登录后才使用；未部署时 App 继续用本机日志并如实标注
+app.use('/api/logbook', logbookRoutes.router);
 
 app.use((_req, res) => {
   res.status(404).json({ error: { code: 'NOT_FOUND', message: '接口不存在' } });

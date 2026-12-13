@@ -62,8 +62,8 @@ enum class M3Variant {
     FRUIT_SALAD
 }
 
-/** 默认品牌色（青绿），以 ARGB 形式存储。 */
-val DEFAULT_ACCENT_SEED: Int = 0xFF006C5B.toInt()
+/** 默认品牌色（亮蓝 #66CCFF），以 ARGB 形式存储。 */
+val DEFAULT_ACCENT_SEED: Int = 0xFF66CCFF.toInt()
 
 private fun M3Variant.toVariant(): Variant = when (this) {
     M3Variant.TONAL_SPOT -> Variant.TONAL_SPOT

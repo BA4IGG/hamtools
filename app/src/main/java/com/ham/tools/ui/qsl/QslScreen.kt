@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ham.tools.R
+import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.qsl.QslMode
 import com.ham.tools.data.qsl.QslNotifier
 import com.ham.tools.data.remote.UserSession
@@ -84,9 +85,11 @@ fun QslScreen(
      * 当前页是否真的切到了 QSL。HorizontalPager 会预组合相邻页，
      * 若不区分可见性，冷启动时就会在这里弹出通知权限说明、提前绑定账号。
      */
-    active: Boolean = true
-) {
-    val viewModel: QslViewModel = viewModel()
+    active: Boolean = true,
+    /** 从通联日志跳转过来的一次性预填记录。 */
+    qslPrefill: QsoRecord? = null,
+    onQslPrefillConsumed: () -> Unit = {}
+) {    val viewModel: QslViewModel = viewModel()
     val state = viewModel.state
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
@@ -100,6 +103,16 @@ fun QslScreen(
     var modeIndex by rememberSaveable { mutableIntStateOf(0) }
     var sectionIndex by rememberSaveable { mutableIntStateOf(0) }
     var prefill by rememberSaveable { mutableStateOf("") }
+    var logPrefill by remember { mutableStateOf<QsoRecord?>(null) }
+
+    // 日志 → QSL：切到「发起交换」并带上完整 QSO，消费后清空避免重复预填
+    LaunchedEffect(qslPrefill) {
+        val record = qslPrefill ?: return@LaunchedEffect
+        prefill = ""
+        logPrefill = record
+        sectionIndex = 1
+        onQslPrefillConsumed()
+    }
 
     // 通知权限：首次进入时先讲清楚用途再申请，被拒绝后不反复弹窗
     var permissionAsked by rememberSaveable { mutableStateOf(false) }
@@ -272,7 +285,9 @@ fun QslScreen(
                                     prefill = prefill,
                                     onPrefillConsumed = { prefill = "" },
                                     onSubmitted = { sectionIndex = 2 },
-                                    modifier = Modifier.fillMaxWidth()
+                                    modifier = Modifier.fillMaxWidth(),
+                                    logRecord = logPrefill,
+                                    onLogRecordConsumed = { logPrefill = null }
                                 )
                                 2 -> QslExchangeList(
                                     viewModel = viewModel,

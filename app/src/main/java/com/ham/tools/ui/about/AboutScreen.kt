@@ -50,6 +50,7 @@ import com.ham.tools.ui.theme.ThemeMode
 @Composable
 fun AboutScreen(
     onSettingsClick: () -> Unit,
+    onAuthorClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -77,7 +78,8 @@ fun AboutScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             HeroCard(modifier = staggerEnter(0))
-            SettingsEntryCard(onClick = onSettingsClick, modifier = staggerEnter(1))
+            AuthorEntryCard(onClick = onAuthorClick, modifier = staggerEnter(1))
+            SettingsEntryCard(onClick = onSettingsClick, modifier = staggerEnter(2))
             UpdateEntryCard(
                 status = updateStatus,
                 localVersion = BuildConfig.VERSION_NAME,
@@ -97,18 +99,18 @@ fun AboutScreen(
                     )
                 },
                 onShowNotes = { UpdateController.showNotes() },
-                modifier = staggerEnter(2)
+                modifier = staggerEnter(3)
             )
-            TechInfoCard(modifier = staggerEnter(3))
+            TechInfoCard(modifier = staggerEnter(4))
             InfoCard(
                 title = stringResource(R.string.about_section_data),
                 body = stringResource(R.string.about_data_body),
-                modifier = staggerEnter(4)
+                modifier = staggerEnter(5)
             )
             InfoCard(
                 title = stringResource(R.string.about_section_disclaimer),
                 body = stringResource(R.string.about_disclaimer_body),
-                modifier = staggerEnter(5)
+                modifier = staggerEnter(6)
             )
             Text(
                 text = stringResource(R.string.about_footer),
@@ -197,6 +199,46 @@ private fun StatItem(value: String, label: String, modifier: Modifier = Modifier
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onPrimaryContainer
         )
+    }
+}
+
+@Composable
+private fun AuthorEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        onClick = onClick
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(id = R.drawable.author_avatar),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(MaterialTheme.shapes.medium)
+            )
+            Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
+                Text(
+                    text = stringResource(R.string.about_author_entry),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.about_author_entry_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 
@@ -332,6 +374,6 @@ private fun InfoCard(title: String, body: String, modifier: Modifier = Modifier)
 @Composable
 private fun AboutScreenPreview() {
     HamToolsTheme(themeMode = ThemeMode.DARK) {
-        AboutScreen(onSettingsClick = {})
+        AboutScreen(onSettingsClick = {}, onAuthorClick = {})
     }
 }

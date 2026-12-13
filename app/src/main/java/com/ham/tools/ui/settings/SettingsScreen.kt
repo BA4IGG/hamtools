@@ -337,7 +337,7 @@ private fun SettingsScreenPreview() {
         SettingsScreen(
             themeMode = ThemeMode.DARK,
             dynamicColor = false,
-            accentSeed = 0xFF006C5B.toInt(),
+            accentSeed = 0xFF66CCFF.toInt(),
             accentVariant = M3Variant.TONAL_SPOT,
             onThemeModeChange = {},
             onDynamicColorChange = {},

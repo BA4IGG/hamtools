@@ -67,7 +67,7 @@ fun SearchField(
             }
         },
         singleLine = true,
-        shape = AppShapes.small
+        shape = AppShapes.medium
     )
 }
 
@@ -184,10 +184,11 @@ fun EntryCard(
         modifier = modifier
             .fillMaxWidth()
             .then(staggerEnter(index)),
-        shape = AppShapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh
+        shape = AppShapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        tonalElevation = 2.dp
     ) {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
             content()
         }
     }

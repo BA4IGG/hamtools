@@ -27,15 +27,16 @@ fun ExamSectionCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = AppShapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        shape = AppShapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        tonalElevation = 2.dp
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(18.dp)) {
             if (title != null) {
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
                 )
             }
             if (subtitle != null) {
@@ -67,7 +68,7 @@ fun ExamStatChip(
 ) {
     Surface(
         modifier = modifier,
-        shape = AppShapes.small,
+        shape = AppShapes.large,
         color = if (emphasize) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
@@ -80,7 +81,7 @@ fun ExamStatChip(
         ) {
             Text(
                 text = value,
-                style = MaterialTheme.typography.titleLarge,
+                style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = if (emphasize) {
                     MaterialTheme.colorScheme.onPrimaryContainer

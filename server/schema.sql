@@ -90,6 +90,20 @@ CREATE TABLE IF NOT EXISTS `exam_progress` (
   PRIMARY KEY (`user_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+-- ---------------------------------------------------------------------------
+-- 通联日志云同步（登录后才使用）。服务端启动时的 db.ensureSchema() 也会自动建表。
+-- 一个账号存一整本日志的 JSON（含软删除墓碑），合并由 App 按 updatedAt 完成；
+-- 服务端只做字段白名单、长度截断与 2 MB 体积限制，见 src/routes/logbook.js。
+-- ---------------------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS `qso_logbooks` (
+  `user_id`      BIGINT UNSIGNED NOT NULL COMMENT '关联 ham_users.id',
+  `data`         MEDIUMTEXT      NOT NULL,
+  `record_count` INT UNSIGNED    NOT NULL DEFAULT 0,
+  `updated_at`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`user_id`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
 -- 示例：创建一个运维可查的管理账号（可选）
 -- INSERT INTO ham_users (callsign, nickname, password_hash)
 -- VALUES ('BA4IGG', '作者', '$2a$10$替换为bcrypt哈希');

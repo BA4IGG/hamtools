@@ -44,12 +44,14 @@ import kotlin.math.min
 /** 启动动画总时长。 */
 const val SPLASH_DURATION_MS = 1500L
 
-// 品牌色固定为图标底色，与 windowBackground 一致，冷启动时不会出现白屏闪烁。
-private val SplashTop = Color(0xFF006C5B)
-private val SplashBottom = Color(0xFF00231D)
-// 图标底比背景略亮一档，圆形裁切后才看得出是一枚圆盘
-private val SplashIconBase = Color(0xFF00796B)
-private val OnSplash = Color(0xFFF1FFFA)
+// 品牌色固定为蓝色系，与 windowBackground 一致，冷启动时不会出现白屏闪烁。
+private val SplashTop = Color(0xFF0B5C96)
+private val SplashBottom = Color(0xFF001824)
+// 图标底比背景略亮一档，圆形裁切后才看得出是一枚圆盘；同时保证白色电波清晰
+private val SplashIconBase = Color(0xFF1E7AB8)
+// 主题亮蓝 #66CCFF：用于脉冲环与进度条，与默认主题种子色呼应
+private val SplashAccent = Color(0xFF66CCFF)
+private val OnSplash = Color(0xFFF2F9FF)
 
 /**
  * 启动加载界面：图标弹性入场 + 电波脉冲环 + 应用名 + MD3 进度指示器。
@@ -126,7 +128,7 @@ fun SplashBrand(modifier: Modifier = Modifier) {
                         val radius = baseRadius * (0.42f + phase * 0.62f)
                         val alpha = (1f - phase) * 0.34f
                         drawCircle(
-                            color = OnSplash,
+                            color = SplashAccent,
                             radius = radius,
                             center = center,
                             alpha = alpha
@@ -137,10 +139,10 @@ fun SplashBrand(modifier: Modifier = Modifier) {
                 // 脉冲环与图标之间留一圈描边，圆形图标看起来像一枚“天线振子”
                 Canvas(modifier = Modifier.matchParentSize()) {
                     drawCircle(
-                        color = OnSplash,
+                        color = SplashAccent,
                         radius = min(size.width, size.height) / 2f * 0.60f,
                         center = Offset(size.width / 2f, size.height / 2f),
-                        alpha = 0.16f
+                        alpha = 0.22f
                     )
                 }
 
@@ -187,8 +189,8 @@ fun SplashBrand(modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .size(28.dp)
                     .graphicsLayer { alpha = progressAlpha },
-                color = OnSplash,
-                trackColor = OnSplash.copy(alpha = 0.24f),
+                color = SplashAccent,
+                trackColor = SplashAccent.copy(alpha = 0.24f),
                 strokeWidth = 3.dp
             )
         }

@@ -26,8 +26,14 @@ import androidx.compose.ui.unit.dp
 import com.ham.tools.R
 import com.ham.tools.model.ToolMeta
 import com.ham.tools.ui.components.Motion
+import com.ham.tools.ui.components.expressiveMorphShape
 
-/** 首页宫格里的单个工具卡片，带按压回弹与图标微动。 */
+/**
+ * 首页宫格里的单个工具卡片 —— Material 3 Expressive。
+ *
+ * 按下时整卡轻微回弹、圆角向药丸形变，图标同步放大；松手用弹簧曲线弹回，
+ * 呈现有触感、有生命力的反馈。未实现的工具保持低对比的灰阶，不抢视觉焦点。
+ */
 @Composable
 fun ToolCard(
     tool: ToolMeta,
@@ -38,20 +44,22 @@ fun ToolCard(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
 
-    // 按下时整卡轻微缩小，松手弹回
-    val scale by animateFloatAsState(
+    // 形状形变：按下时圆角从 34dp 过渡到接近药丸，是 Expressive 最标志性的反馈
+    val cardShape = expressiveMorphShape(interactionSource, resting = 34.dp, active = 52.dp)
+
+    val pressScale by animateFloatAsState(
         targetValue = if (pressed) 0.955f else 1f,
-        animationSpec = Motion.bouncy(),
+        animationSpec = Motion.expressive(),
         label = "cardScale"
     )
     val iconScale by animateFloatAsState(
-        targetValue = if (pressed) 1.12f else 1f,
-        animationSpec = Motion.bouncy(),
+        targetValue = if (pressed) 1.16f else 1f,
+        animationSpec = Motion.expressive(),
         label = "cardIconScale"
     )
     val elevation by animateFloatAsState(
         targetValue = if (pressed) 0f else 3f,
-        animationSpec = Motion.bouncy(),
+        animationSpec = Motion.expressive(),
         label = "cardElevation"
     )
 
@@ -73,12 +81,12 @@ fun ToolCard(
 
     Surface(
         modifier = modifier.graphicsLayer {
-            scaleX = scale
-            scaleY = scale
+            scaleX = pressScale
+            scaleY = pressScale
         },
         onClick = onClick,
         interactionSource = interactionSource,
-        shape = MaterialTheme.shapes.large,
+        shape = cardShape,
         color = containerColor,
         tonalElevation = elevation.dp
     ) {
@@ -133,13 +141,13 @@ fun ToolCard(
 private fun ComingSoonBadge(modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier,
-        shape = MaterialTheme.shapes.extraSmall,
+        shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.tertiaryContainer
     ) {
         Text(
             text = stringResource(R.string.coming_soon),
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onTertiaryContainer
         )
     }

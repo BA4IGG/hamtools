@@ -18,6 +18,7 @@ local.properties
 .kotlin/
 build/
 captures/
+.release-tmp/
 
 # WorkBuddy 本地工作区（项目记忆，不进版本库）
 .workbuddy/

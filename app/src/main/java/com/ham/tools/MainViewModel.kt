@@ -42,7 +42,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = true
+            initialValue = false
         )
 
     val accentSeed: StateFlow<Int> = userPreferences.accentSeed
@@ -56,7 +56,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = M3Variant.TONAL_SPOT
+            initialValue = M3Variant.EXPRESSIVE
         )
 
     val session: StateFlow<UserSession?> = userPreferences.session

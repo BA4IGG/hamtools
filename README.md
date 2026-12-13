@@ -7,13 +7,16 @@
 [![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
 
-> ✅ **当前正式版为 2.0（versionCode 4）**，是「正式版通道」的首发版本。
-> **21 个工具**（计算 6 / 查询 5 / 音频与硬件 6 / 联网与地图 4）全部实现，另有底部导航的
-> **考试练习**（正中央，离线可用）与 **QSL 卡片交换**（需登录）两个独立板块，
+> ✅ **当前正式版为 2.1（versionCode 5）**，属「正式版通道」。
+> **23 个工具**（计算 6 / 查询 6 / 音频与硬件 6 / 联网与地图 4 / 通联与日志 1）全部随 v2.1 发布；
+> 其中第 22 个 **通联日志（Logbook）**（本地优先、ADIF/CSV 导入导出、登录后云同步）与
+> 第 23 个 **DMR ID 查询**（7 位 ID 与呼号双向查询 RadioID.net 登记资料）为 v2.1 新增，
+> 另有底部导航的 **考试练习**（正中央，离线可用）与 **QSL 卡片交换**（需登录）两个独立板块，
 > 以及「关于」页的 **检测更新**（正式 / 测试双通道）。
-> GitHub 上的 `v1.2`、`v1.1-beta`、`v1.0-beta` 已全部归入**测试版通道（Pre-release）**，
-> 不再作为正式版推荐；`v2.0` 是当前唯一的正式版 Release。
-> 工具分为计算工具、查询手册、音频与硬件、联网与地图四组；所有联网能力都按
+> GitHub 上的 `v2.0`、`v1.2`、`v1.1-beta`、`v1.0-beta` 中，后者三个已归入**测试版通道（Pre-release）**；
+> `v2.0` 与 `v2.1` 均为正式版 Release，推荐 `v2.1`。
+> ⚠️ v2.1 的云同步与 DMR 服务端代理依赖新版服务端（补丁见 `server/`），线上服务端部署前会自动降级到本地 / 官方直连，不影响离线功能。
+> 工具分为计算工具、查询手册、音频与硬件、联网与地图、通联与日志五组；所有联网能力都按
 > 「离线优先 + 可选在线增强」实现，断网时仍可正常使用。欢迎提 Issue 或 PR。
 >
 > 底部 Dock 从左到右为 **主页 / QSL 交换 / 考试练习 / 我的 / 关于**，考试练习固定在正中央。
@@ -22,7 +25,7 @@
 
 ## 功能现状
 
-### 工具清单（21 个，v2.0 正式版全部包含）
+### 工具清单（23 个，v2.1 全部包含）
 
 **计算工具（6 个）**
 
@@ -35,7 +38,7 @@
 | 链路预算 | 弗里斯传输方程与接收电平推算 |
 | APRS 验证码 | 按呼号算出 APRS-IS 登录 passcode；`0x73E2` 起逐对异或、取低 15 位，附计算过程与登录行示例，完全离线 |
 
-**查询手册（5 个）**
+**查询手册（6 个）**
 
 | 工具 | 说明 |
 |---|---|
@@ -44,6 +47,7 @@
 | Q 简语 | 常用 Q 简语（提问 / 陈述两面）+ ICAO 字母解释法 |
 | 摩尔斯对照 | 文字与电码互转，可按键控速度真实发声（正弦波合成） |
 | 卫星与中继 | 业余卫星参数与国内常用中继名录 |
+| DMR ID 查询 🆕 | 7 位数字 ID 与呼号双向查询 RadioID.net 官方公共登记库（姓名、国家/地区、备注）；官方直连 → 服务端代理 → 本机最近 50 条缓存，不批量镜像（服务端代理待部署，未部署时自动直连官方） |
 
 **音频与硬件（6 个）**
 
@@ -65,6 +69,12 @@
 | 网格与方位 | 梅登海德网格 2/4/6/8 字符互转、Haversine 大圆距离与双向初始方位、角度罗盘示意 |
 | 呼号查询 | 离线前缀表解析 DXCC/后缀/中国分区，另有可选的 HamDB 在线执照资料查询 |
 
+**通联与日志（1 个，v2.1 新增）**
+
+| 工具 | 说明 |
+|---|---|
+| 通联日志 🆕 | 记录每次 QSO（呼号、UTC 时间、波段/频率、模式、RST、QTH、网格、设备、QSL 状态），支持检索、按波段/模式/年份统计、ADIF 3.1.4 与 CSV 导入导出、登录后账号云同步；完全离线可用 |
+
 ### SSTV / FT8 编解码：权限、隐私与能力边界 🆕
 
 两个工具都生成与解析**音频基带信号，不是射频发射**。实际通联需要电台、合法执照、
@@ -83,6 +93,49 @@
 > 注意：Martin M1 整幅图约 108 秒音频、240 行 × 320 像素，解码在后台线程做数字信号处理，
 > 低配设备上耗时可能较长，属正常现象。
 
+### 通联日志 Logbook（第 22 个工具，v2.1 新增）🆕
+
+首页「通联与日志」分组下的独立工具，不改变五页 Dock 的对称结构。
+
+**记录与检索**
+- 字段：对方呼号、UTC 日期 / 开始 / 结束、波段、频率、模式、RST 收发、我的呼号与网格、对方网格、
+  QTH、姓名、功率、设备、天线、备注、QSL 发送 / 接收状态。
+- 时间统一按 **UTC** 存储与展示；录入页有实时 UTC 时钟与「用当前时间」按钮，避免跨时区记错日期。
+- 填了频率会自动推导波段；切换模式时只在 RST 还是默认值的情况下联动改写，不覆盖手填值。
+- 按呼号、QTH、网格、备注、波段、模式、日期检索；可按波段 / 模式 / 年份筛选。
+- 统计页给出按波段、模式、年份的数量分布与呼号前缀 Top 8。前缀按字面粗分，
+  **不是官方 DXCC 计数**，界面已明确标注。
+
+**ADIF / CSV**
+- 导出 ADIF 3.1.4，字段含 `CALL / QSO_DATE / TIME_ON / TIME_OFF / BAND / FREQ / MODE /
+  RST_SENT / RST_RCVD / MY_CALL / MY_GRIDSQUARE / GRIDSQUARE / QTH / NAME / TX_PWR / RIG /
+  ANT / COMMENT / QSL_SENT / QSL_RCVD / APP_HAMTOOLS_ID`，可与 N1MM、Log4OM 等互导。
+- 字段长度按字符数计算（ADIF 3.x 规范），纯 ASCII 时与字节数一致；中文备注按字符计。
+- 没有 `APP_HAMTOOLS_ID` 的记录用「呼号 + 日期 + 时间 + 波段 + 模式」推导确定性 id，
+  同一份 ADIF 重复导入不会产生重复条目。
+- CSV 带 UTF-8 BOM（Excel 双击不乱码），支持引号、逗号与字段内换行；表头接受中英文别名，
+  按表头名找列，不依赖列顺序。
+- 导入导出全部走 SAF 系统文件选择器，**不申请存储权限**；导出不含已删除记录。
+
+**本地与云同步**
+- 本机文件 `filesDir/logbook.json`，写入先落临时文件再替换，避免写一半损坏整本日志。
+- 未登录、服务端 404、断网都不影响新增、检索、统计与导出；界面只在顶部如实标注同步状态。
+- 登录后 `GET → 按 updatedAt 合并 → PUT` 回推；同一条记录新者胜，删除用墓碑同步，
+  避免另一台设备把已删记录推回来。
+- 服务端 `qso_logbooks` 表一个账号一条整本 JSON，只做字段白名单、长度截断与 **2 MB** 体积限制；
+  超过 2 MB 时明确提示改用 ADIF 备份，不静默截断。
+- **隐私**：日志只存用户自己填写的内容，不采集位置、不上传通讯录；云端仅本人令牌可读写，
+  删除账号时随 `ham_users` 级联删除。
+
+**与 QSL 交换联动**
+- 日志详情点「发起 QSL」→ 切到 QSL 板块的「发起交换」并预填呼号、日期、波段、模式、RST 与备注。
+- 真实创建成功后按记录 id（或呼号 + 日期）回写日志的 QSL 状态为「已申请」并记录交换号；
+  演示模式不写关联，避免假 id 污染日志。
+
+> 已随 **v2.1 正式版** 发布：编译与 223 项单测通过，release 与历史版本同证书可直接覆盖升级。
+> ⚠️ 云同步需服务端部署 `server-logbook-sync-patch.zip`；未部署时本地功能完全可用，界面如实标注同步状态。
+> 新增/编辑、导入导出、云同步与 QSL 预填的完整 UI 流程建议真机实测。
+
 ### 检测更新（GitHub Releases）🆕
 
 | 项目 | 说明 |
@@ -99,8 +152,8 @@
 > 测试通道允许预发布。备用源无法确认通道时弹窗会提示自行核对，不冒充已确认的正式版。
 > 解析、通道筛选、版本比较与更新日志排版都是无 Android 依赖的纯 JVM 代码
 > （`data/update/UpdateChecker.kt`），配 18 项单测覆盖真实响应、双通道筛选、脏数据与 Atom 备用源。
-> **当前唯一正式 Release 是 v2.0，与本机一致，因此正式通道会显示「已是最新版本」；
-> 可在关于页点「查看 2.0 发布说明」查阅完整更新日志。**
+> **当前最新正式 Release 是 v2.1，与本机一致，因此正式通道会显示「已是最新版本」；
+> 可在关于页点「查看 2.1 发布说明」查阅完整更新日志。**
 
 ### 在线数据源与降级
 
@@ -111,6 +164,7 @@
 |---|---|---|---|
 | DX 集群 | [DXWatch](https://dxwatch.com/dx) 实时 DX cluster（HTML 表格解析） | 无 | 服务端聚合 → DXWatch 直连 → 内置 EXAMPLE 样例 |
 | 呼号查询 | [HamDB](https://hamdb.org/api) v1 REST JSON | 无 | HamDB 直连 → 服务端代理 → 内置离线前缀表 |
+| DMR ID 查询 | [RadioID.net](https://radioid.net/api) 官方 DMR 用户 API | 无 | 官方直连 → 服务端代理 → 本机近期缓存（不做全量名录镜像） |
 | 传播指数 | hamqsl.com solar XML / NOAA SWPC Kp JSON | 无 | 与本次改动无关，见既有实现 |
 
 降级链的第一段是自部署服务端 `GET /api/ham/overview`（国内域名，顺带解决海外源连通性），
@@ -199,6 +253,9 @@ C 类 PDF 每页换页处会夹带一行独立页码数字，脚本会先删除�
   与服务端 `nextStatus` / `ACTION_ACTOR` 保持双端一致；演示与真实模式共用同一套流转规则
 - **考试练习数据层**：`data/exam/` 的题库模型、艾宾浩斯调度、分层组卷与判分为纯 JVM 代码，
   assets 题库与附图可离线加载；学习进度写入应用私有目录，不经过服务端
+- **通联日志数据层**：`data/logbook/` 的模型、本地 JSON 编解码、ADIF 3.1.4 / CSV 编解码、
+  按 `updatedAt` 合并与统计均为纯 JVM 代码，配单测覆盖往返、去重、墓碑与字段截断；
+  网络层 `LogbookCloudApi` 单独做失败归因，未部署 / 断网 / 未登录分别提示
 - **启动动画 / 圆形品牌图标 / 导航节流 / 输入防抖**
 
 ## 技术栈
@@ -215,12 +272,15 @@ C 类 PDF 每页换页处会夹带一行独立页码数字，脚本会先删除�
 
 - 单 Activity 架构，工具页之间用 Navigation Compose 跳转；底部 Dock 用 `HorizontalPager` 左右滑动切换
 - 算法层（`HamMath`、`AprsPasscode`、`AudioSignal`/`DtmfCodec`、`GridMath`、`CwLesson`、
-  `SolarModel`、`Ft8Codec`、`SstvCodec`、`WavIo`、`Dsp`、`UpdateChecker`）为无 Android
+  `SolarModel`、`Ft8Codec`、`SstvCodec`、`WavIo`、`Dsp`、`UpdateChecker`、`LogbookCodec`、
+  `AdifCodec`、`CsvCodec`、`LogbookMerge`、`DmrIdParser`、`DmrIdCache`）为无 Android
   依赖的纯函数与纯数据，配套单元测试按手算标杆值校验
-- **197 个单元测试**：算法标杆值、M3 配色回归、WCAG AA 对比度、呼号校验、PCM 合成、
+- **223 个单元测试**：算法标杆值、M3 配色回归、WCAG AA 对比度、呼号校验、PCM 合成、
   DTMF/Goertzel 编解码、梅登海德网格与大圆路径、科赫课程、内置数据表一致性、
   APRS-IS 验证码公开标杆值、在线数据源的 HamDB JSON / DXWatch HTML 解析与降级、
-  考试题库与组卷、QSL 状态机、FT8 LDPC/CRC/帧结构/闭环解码与 SSTV VIS/整幅图还原，
+  考试题库与组卷、QSL 状态机、FT8 LDPC/CRC/帧结构/闭环解码与 SSTV VIS/整幅图还原、
+  通联日志 JSON/ADIF/CSV 往返、重复导入去重、软删除墓碑与云合并、统计分组、
+  DMR ID 输入识别、官方响应解析、服务端错误信封与本地缓存去重/过期判断，
   以及 GitHub Release / Atom 响应解析、正式 / 测试双通道筛选、版本比较与更新日志排版
 
 ## 编译
@@ -269,13 +329,26 @@ App 内置呼号 + 密码的账号体系，服务端源码在 `server/`：
   数据表 `qsl_profiles` / `qsl_cards` / `qsl_exchanges` 由服务启动时自建；卡片图片落到不可匿名访问的
   `uploads/qsl/`（可用 `QSL_UPLOAD_DIR` 覆盖），Nginx 不要把它配成静态目录。
 - `npm run qsl:check`：不连数据库的 QSL 自检，覆盖呼号校验、图片文件头、状态机、错误码双端一致性。
+- **`GET /api/logbook/ping`** 及其余日志接口：通联日志云同步，`GET / PUT / DELETE
+  /api/logbook/records` 全部要求登录。数据表 `qso_logbooks` 由服务启动时自建，
+  一个账号存一整本日志 JSON；服务端做字段白名单、长度截断与 2 MB 体积限制。
+- `npm run logbook:check`：不连数据库的日志自检，覆盖白名单、丢弃脏记录、截断、QSL 枚举、
+  路由挂载与建表一致性，以及（检测到 Android 源码时的）App 端路径核对。
+- **`GET /api/ham/dmrid?id=` 或 `?callsign=`**：DMR ID 查询的公开只读代理（无需登录），
+  严格白名单校验输入，60 秒单条缓存，最多 200 个键；不做批量镜像或全量名录再发布。
+- `npm run dmrid:check`：不连数据库、不联网的 DMR 代理自检，覆盖 ID / 呼号识别、注入拒绝、
+  错误信封与（检测到 Android 源码时的）双端路径一致性。
 - 可选配置见 [`server/.env.example`](./server/.env.example)：
-  `DXWATCH_URL` / `HAMDB_URL` / `QSL_UPLOAD_DIR`。服务端不需要任何 API 密钥。
+  `DXWATCH_URL` / `HAMDB_URL` / `RADIOID_URL` / `QSL_UPLOAD_DIR`。服务端不需要任何 API 密钥。
 
 > **升级已有部署**：老版本服务端没有 `/api/qsl`，App 会自动进入明确标注的「本地演示」模式。
 > 要让 QSL 真正可用，需要把 `server/` 更新到本版本并重启服务（启动时自动补建三张表），
 > 然后确认 `curl https://api.ba4igg.cn/api/qsl/ping` 返回 `{"ok":true,...}`。
 > 未升级不影响工具集中的任何计算、查询与编解码工具。
+>
+> 通联日志云同步同理：需要 `curl https://api.ba4igg.cn/api/logbook/ping` 返回
+> `{"ok":true,"feature":"logbook-sync",...}`；未部署时 App 继续用本机 `logbook.json`，
+> 只在日志页顶部标注「服务端未部署日志接口」，新增、检索、统计与 ADIF 导出都不受影响。
 
 App 端地址写死在 `AppConfig.SERVER_BASE_URL`，**换服务器改这一行即可**，界面不提供修改入口。
 
@@ -310,10 +383,12 @@ App 端地址写死在 `AppConfig.SERVER_BASE_URL`，**换服务器改这一行�
 
 `site/` 是纯静态官网（首页 / 用户协议 / 隐私政策），直接把目录内容上传到站点根目录即可，无需构建、无后端依赖。
 
+首页自 v2.0 起改用独立的 `assets/css/modern.css` + `assets/js/modern.js`：苹果产品页式滚动叙事（sticky 分幕、滚动进度驱动、数字滚动、逐项错峰进入）、深浅主题与 `prefers-reduced-motion` 降级；用户协议 / 隐私政策仍沿用 `style.css` + `app.js`，两套主题共用 `ham-theme` 偏好键。地址后追加 `?static=1` 可关闭入场动画并直接显示数字终值，便于打印或低性能设备。
+
 首页引用的 3 分钟宣传片 `site/assets/media/HAM-Tools-promo-3min.mp4`（约 12 MB）**不纳入 Git 仓库**：二进制视频体积大，且会随版本重做。部署时二选一：
 
 - 用 `promo/render_3min.py` 自行生成（依赖 Pillow / numpy / imageio-ffmpeg）后放到 `site/assets/media/`；
-- 或使用随版本本地交付的官网压缩包 `hamtools-site-v2.0.zip`（内含完整 `assets/media/`，不入库）。
+- 或使用随版本本地交付的官网压缩包 `hamtools-site-v2.1.zip`（内含完整 `assets/media/`，不入库）。
 
 缺少该视频时首页其余内容正常，仅宣传片区无法播放。宣传片生成脚本 `promo/*.py` 已随仓库提供。
 
@@ -328,7 +403,10 @@ App 端地址写死在 `AppConfig.SERVER_BASE_URL`，**换服务器改这一行�
 
 ## 作者
 
-**BA4IGG** — 业余无线电爱好者，本工具的作者与维护者。
+**Charis Barrit（BA4IGG）** — 在校大学生、业余无线电爱好者，持有 B 类操作证，DMR ID 4616062。
+本工具的作者与维护者；「关于」页新增「关于作者」入口，可查看完整简介与贡献者致谢。
+
+贡献者：混元大模型、DeepSeek、ChatGPT、Claude（以社区二创娘化形象署名展示，非厂商官方）。
 
 ## 许可证
 
