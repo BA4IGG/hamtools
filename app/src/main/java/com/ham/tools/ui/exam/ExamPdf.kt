@@ -13,6 +13,8 @@ import com.ham.tools.data.exam.ExamPaperBuilder
 import com.ham.tools.data.exam.ExamQuestion
 import java.io.ByteArrayOutputStream
 import kotlin.math.min
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 把组好的试卷渲染成 A4 PDF，完全离线、不申请任何存储权限。
@@ -35,7 +37,7 @@ object ExamPdf {
 
     fun render(context: Context, paper: ExamPaper, dpi: Int = 180): ByteArray {
         val document = PdfDocument()
-        val writer = PageWriter(document, "试卷 ${paper.serial}")
+        val writer = PageWriter(document, AppStrings.get(R.string.exampdf_679e004e, paper.serial))
         try {
             writer.text(paper.title, writer.titlePaint, TITLE_LINE_HEIGHT, 6f)
             paper.intro.forEach { writer.text(it, writer.subtlePaint, LINE_HEIGHT) }
@@ -100,7 +102,7 @@ object ExamPdf {
         }
 
         fun question(number: Int, question: ExamQuestion, context: Context, dpi: Int) {
-            val tag = if (question.multi) "【多选】" else "【单选】"
+            val tag = if (question.multi) AppStrings.get(R.string.exampdf_fcb55d2f) else AppStrings.get(R.string.exampdf_b67ce529)
             val header = "$number. $tag ${question.text}"
             val lines = ExamPaperBuilder.wrap(header, MAX_UNITS).size +
                 question.options.sumOf { option ->
@@ -142,25 +144,25 @@ object ExamPdf {
 
         fun answers(paper: ExamPaper) {
             newPage()
-            text("参考答案与评分说明", titlePaint, TITLE_LINE_HEIGHT, 10f)
+            text(AppStrings.get(R.string.exampdf_14bbd686), titlePaint, TITLE_LINE_HEIGHT, 10f)
             ExamPaperBuilder.answerLines(paper).forEach { line ->
                 text(line, bodyPaint, LINE_HEIGHT)
             }
             gap(10f)
             text(
-                "单选题 ${paper.singleCount} 题、多选题 ${paper.multiCount} 题，共 ${paper.questions.size} 题；" +
-                    "答对 ${paper.level.passScore} 题合格，建议用时 ${paper.level.minutes} 分钟。",
+                AppStrings.get(R.string.exampdf_56036511, paper.singleCount, paper.multiCount, paper.questions.size) +
+                    AppStrings.get(R.string.exampdf_fdd33e45, paper.level.passScore, paper.level.minutes),
                 subtlePaint,
                 LINE_HEIGHT
             )
             text(
-                "多选题必须与答案完全一致，漏选、少选、多选均不得分。",
+                AppStrings.get(R.string.exampdf_3e8cdfa3),
                 subtlePaint,
                 LINE_HEIGHT
             )
             text(
-                "本卷由 HAM 工具合集按官方配额从 v20250728 题库随机生成，" +
-                    "难度排序为估算值，不代表官方难度分级。",
+                AppStrings.get(R.string.exampdf_10094ca5) +
+                    AppStrings.get(R.string.exampdf_b967191c),
                 subtlePaint,
                 LINE_HEIGHT
             )
@@ -194,7 +196,7 @@ object ExamPdf {
                 PAGE_HEIGHT - 30f,
                 rulePaint
             )
-            currentCanvas.drawText("第 $pageNumber 页 · $footer", MARGIN, PAGE_HEIGHT - 16f, footerPaint)
+            currentCanvas.drawText(AppStrings.get(R.string.exampdf_a86adf5a, pageNumber, footer), MARGIN, PAGE_HEIGHT - 16f, footerPaint)
             document.finishPage(current)
             page = null
             canvas = null

@@ -36,8 +36,8 @@ android {
         applicationId = "com.ham.tools"
         minSdk = 24
         targetSdk = 37
-        versionCode = 5
-        versionName = "2.1"
+        versionCode = 6
+        versionName = "2.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

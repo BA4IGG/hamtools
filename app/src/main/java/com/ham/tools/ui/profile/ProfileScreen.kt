@@ -16,7 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material3.AlertDialog
@@ -51,6 +51,7 @@ import com.ham.tools.ui.components.staggerEnter
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
 import com.ham.tools.util.Callsign
+import com.ham.tools.util.AppStrings
 
 /**
  * 「我的」页：账号、作者信息与应用信息。
@@ -301,7 +302,7 @@ private fun AuthorCard(modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = AppConfig.AUTHOR_BIO,
+                text = stringResource(R.string.author_bio_short),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -346,17 +347,17 @@ private fun AppInfoCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Palette,
+                    imageVector = Icons.Filled.Settings,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
                     Text(
-                        text = stringResource(R.string.profile_item_appearance),
+                        text = stringResource(R.string.settings_title),
                         style = MaterialTheme.typography.bodyLarge
                     )
                     Text(
-                        text = stringResource(R.string.profile_item_appearance_desc),
+                        text = stringResource(R.string.profile_item_settings_desc),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

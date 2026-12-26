@@ -20,6 +20,7 @@ import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.util.Format
 import com.ham.tools.util.HamMath
 import kotlin.math.pow
+import com.ham.tools.util.AppStrings
 
 @Composable
 fun VswrScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {

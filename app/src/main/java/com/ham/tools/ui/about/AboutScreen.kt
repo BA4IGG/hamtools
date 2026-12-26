@@ -13,7 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -44,13 +45,15 @@ import com.ham.tools.ui.components.staggerEnter
 import com.ham.tools.ui.update.UpdateEntryCard
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
+import com.ham.tools.util.AppStrings
 
 /** 「关于」页：应用介绍、进度统计、技术信息与数据来源。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(
-    onSettingsClick: () -> Unit,
     onAuthorClick: () -> Unit,
+    onAcknowledgementsClick: () -> Unit,
+    onReplayOnboarding: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -79,7 +82,10 @@ fun AboutScreen(
         ) {
             HeroCard(modifier = staggerEnter(0))
             AuthorEntryCard(onClick = onAuthorClick, modifier = staggerEnter(1))
-            SettingsEntryCard(onClick = onSettingsClick, modifier = staggerEnter(2))
+            AcknowledgementsEntryCard(
+                onClick = onAcknowledgementsClick,
+                modifier = staggerEnter(2)
+            )
             UpdateEntryCard(
                 status = updateStatus,
                 localVersion = BuildConfig.VERSION_NAME,
@@ -112,6 +118,15 @@ fun AboutScreen(
                 body = stringResource(R.string.about_disclaimer_body),
                 modifier = staggerEnter(6)
             )
+            // 低调的重看入口：方便复核首次激活流程，不影响语言/账号/主题偏好
+            TextButton(
+                onClick = onReplayOnboarding,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(staggerEnter(7))
+            ) {
+                Text(text = stringResource(R.string.about_replay_onboarding))
+            }
             Text(
                 text = stringResource(R.string.about_footer),
                 modifier = Modifier
@@ -243,37 +258,37 @@ private fun AuthorEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) 
 }
 
 @Composable
-private fun SettingsEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun AcknowledgementsEntryCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         onClick = onClick
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(MaterialTheme.shapes.small)
+                    .size(48.dp)
+                    .clip(MaterialTheme.shapes.medium)
                     .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Palette,
+                    imageVector = Icons.Filled.FavoriteBorder,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
             Column(modifier = Modifier.weight(1f).padding(start = 14.dp)) {
                 Text(
-                    text = stringResource(R.string.about_appearance_settings),
+                    text = stringResource(R.string.about_acknowledgements_entry),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = stringResource(R.string.about_appearance_settings_desc),
+                    text = stringResource(R.string.about_acknowledgements_entry_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -374,6 +389,6 @@ private fun InfoCard(title: String, body: String, modifier: Modifier = Modifier)
 @Composable
 private fun AboutScreenPreview() {
     HamToolsTheme(themeMode = ThemeMode.DARK) {
-        AboutScreen(onSettingsClick = {}, onAuthorClick = {})
+        AboutScreen(onAuthorClick = {}, onAcknowledgementsClick = {})
     }
 }

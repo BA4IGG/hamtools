@@ -31,6 +31,7 @@ import com.ham.tools.R
 import com.ham.tools.ui.components.contentEnter
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
+import com.ham.tools.util.AppStrings
 
 /**
  * 尚未实现工具的占位页。后续阶段中，已实现的工具会被路由到各自功能页，
@@ -128,8 +129,8 @@ fun ToolPlaceholderScreen(
 private fun ToolPlaceholderPreview() {
     HamToolsTheme(themeMode = ThemeMode.DARK) {
         ToolPlaceholderScreen(
-            toolName = "频率波长",
-            toolDescription = "频率与波长互算，含频段归属提示",
+            toolName = stringResource(R.string.toolplaceholderscreen_44046e30),
+            toolDescription = stringResource(R.string.toolplaceholderscreen_25c950d6),
             onBack = {}
         )
     }

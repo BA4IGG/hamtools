@@ -59,6 +59,7 @@ import com.ham.tools.ui.components.staggerEnter
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
 import com.ham.tools.util.Callsign
+import com.ham.tools.util.AppStrings
 
 private const val TAB_LOGIN = 0
 private const val TAB_REGISTER = 1

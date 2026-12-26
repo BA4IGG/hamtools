@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.ham.tools.R
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.Format
+import com.ham.tools.util.AppStrings
 
 /** 所有工具页统一的脚手架：返回栏 + 可滚动内容区。 */
 @OptIn(ExperimentalMaterial3Api::class)

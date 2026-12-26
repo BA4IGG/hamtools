@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.ham.tools.R
 import com.ham.tools.data.remote.AuthErrorCode
+import com.ham.tools.util.AppStrings
 
 /** 把服务端/网络层返回的错误码翻译成界面文案。 */
 @Composable

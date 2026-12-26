@@ -38,6 +38,9 @@ import com.ham.tools.ui.theme.AppShapes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 @Composable
 fun ExamHome(
@@ -68,7 +71,7 @@ fun ExamHome(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ExamSectionCard(title = "选择报考类别", subtitle = "题库按官方 [I] 题号去重，A/B 共有题不会重复计算") {
+            ExamSectionCard(title = stringResource(R.string.examhome_49d37cf0), subtitle = stringResource(R.string.examhome_a18c78be)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -100,7 +103,7 @@ fun ExamHome(
                                     }
                                 )
                                 Text(
-                                    text = "${item.totalCount} 题 / ${item.minutes} 分",
+                                    text = stringResource(R.string.examhome_7685dcd4, item.totalCount, item.minutes),
                                     style = MaterialTheme.typography.labelSmall,
                                     textAlign = TextAlign.Center,
                                     color = if (selected) {
@@ -110,7 +113,7 @@ fun ExamHome(
                                     }
                                 )
                                 Text(
-                                    text = "合格 ${item.passScore}",
+                                    text = stringResource(R.string.examhome_556e1c28, item.passScore),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (selected) {
                                         MaterialTheme.colorScheme.onPrimaryContainer
@@ -123,7 +126,7 @@ fun ExamHome(
                     }
                 }
                 Text(
-                    text = "${level.label}题库共 $poolCount 题｜正式考试抽 ${level.singleCount} 单 + ${level.multiCount} 多｜多选题漏选、少选、多选均不得分",
+                    text = stringResource(R.string.examhome_34cda395, level.label, poolCount, level.singleCount, level.multiCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 10.dp)
@@ -132,7 +135,7 @@ fun ExamHome(
         }
 
         item {
-            ExamSectionCard(title = "模拟考试", subtitle = "严格按正式考试配额组卷，题目由易到难，考试期间锁定界面") {
+            ExamSectionCard(title = stringResource(R.string.examhome_43f30883), subtitle = stringResource(R.string.examhome_b3301a95)) {
                 Button(
                     onClick = { onStart(ExamMode.EXAM, level) },
                     modifier = Modifier.fillMaxWidth(),
@@ -140,11 +143,11 @@ fun ExamHome(
                     enabled = !state.loading && bank != null
                 ) {
                     Icon(imageVector = Icons.Filled.PlayArrow, contentDescription = null)
-                    Text(text = "开始 ${level.label} 模拟考试", modifier = Modifier.padding(start = 8.dp))
+                    Text(text = stringResource(R.string.examhome_fa381add, level.label), modifier = Modifier.padding(start = 8.dp))
                 }
                 Text(
-                    text = "${level.singleCount} 道单选 + ${level.multiCount} 道多选｜${level.minutes} 分钟｜答对 ${level.passScore} 题合格\n" +
-                        "考试期间隐藏底部导航、禁用左右滑动与系统返回；确需退出必须二次确认。",
+                    text = stringResource(R.string.examhome_30922227, level.singleCount, level.multiCount, level.minutes, level.passScore) +
+                        stringResource(R.string.examhome_d287646c),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp)
@@ -153,7 +156,7 @@ fun ExamHome(
         }
 
         item {
-            ExamSectionCard(title = "纸质组卷 · PDF 导出", subtitle = "按同一套官方配额随机生成可打印试卷") {
+            ExamSectionCard(title = stringResource(R.string.examhome_933037e5), subtitle = stringResource(R.string.examhome_372b1e5c)) {
                 Button(
                     onClick = { onExportPdf(level) },
                     modifier = Modifier.fillMaxWidth(),
@@ -162,13 +165,13 @@ fun ExamHome(
                 ) {
                     Icon(imageVector = Icons.Filled.Description, contentDescription = null)
                     Text(
-                        text = "生成 ${level.label}试卷 PDF（${level.totalCount} 题）",
+                        text = stringResource(R.string.examhome_e92ab09e, level.label, level.totalCount),
                         modifier = Modifier.padding(start = 8.dp)
                     )
                 }
                 Text(
-                    text = "包含题目、四个选项、原题附图，以及单独一页参考答案。" +
-                        "通过系统文件选择器保存到「下载」等位置，可打印或分享；离线生成，不需要存储权限。",
+                    text = stringResource(R.string.examhome_fd2558d3) +
+                        stringResource(R.string.examhome_b70d3e2f),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp)
@@ -177,12 +180,12 @@ fun ExamHome(
         }
 
         item {
-            ExamSectionCard(title = "艾宾浩斯记忆练习", subtitle = "答对后逐级拉长复习间隔，答错立即回到 5 分钟重新巩固") {
+            ExamSectionCard(title = stringResource(R.string.examhome_3572fff1), subtitle = stringResource(R.string.examhome_e73d8f0a)) {
                 val intervals = Ebbinghaus.INTERVAL_MINUTES.map { minutes ->
                     when {
-                        minutes < 60 -> "${minutes} 分钟"
-                        minutes < 1_440 -> "${minutes / 60} 小时"
-                        else -> "${minutes / 1_440} 天"
+                        minutes < 60 -> stringResource(R.string.examhome_1cc07d27, minutes)
+                        minutes < 1_440 -> stringResource(R.string.examhome_f947ffc0, minutes / 60)
+                        else -> stringResource(R.string.examhome_c172a05d, minutes / 1_440)
                     }
                 }
                 Text(
@@ -199,13 +202,13 @@ fun ExamHome(
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small,
                         enabled = bank != null
-                    ) { Text(text = "顺序练习") }
+                    ) { Text(text = stringResource(R.string.examhome_63be24c4)) }
                     FilledTonalButton(
                         onClick = { onStart(ExamMode.REVIEW, level) },
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small,
                         enabled = bank != null
-                    ) { Text(text = "到期复习 ${state.overview.due}") }
+                    ) { Text(text = stringResource(R.string.examhome_6cf476be, state.overview.due)) }
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -216,7 +219,7 @@ fun ExamHome(
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small,
                         enabled = bank != null
-                    ) { Text(text = "错题重练 ${state.overview.wrong}") }
+                    ) { Text(text = stringResource(R.string.examhome_ba822819, state.overview.wrong)) }
                     FilledTonalButton(
                         onClick = onWrongBook,
                         modifier = Modifier.weight(1f),
@@ -227,7 +230,7 @@ fun ExamHome(
                             contentDescription = null,
                             modifier = Modifier.padding(end = 4.dp)
                         )
-                        Text(text = "错题本")
+                        Text(text = stringResource(R.string.examhome_128a6da4))
                     }
                 }
                 Surface(
@@ -241,23 +244,23 @@ fun ExamHome(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "顺序练习进度：$cursor / $poolCount 题",
+                                text = stringResource(R.string.examhome_c3a1fcc4, cursor, poolCount),
                                 style = MaterialTheme.typography.bodySmall,
                                 fontWeight = FontWeight.SemiBold
                             )
                             Text(
-                                text = "从第 ${cursor + 1} 题开始，一路做到最后一题；中途退出会从断点继续。",
+                                text = stringResource(R.string.examhome_54e95a92, cursor + 1),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                         if (cursor > 0) {
-                            TextButton(onClick = { onResetCursor(level) }) { Text(text = "从头开始") }
+                            TextButton(onClick = { onResetCursor(level) }) { Text(text = stringResource(R.string.examhome_cc5a4503)) }
                         }
                     }
                 }
                 Text(
-                    text = "顺序练习与错题重练均为全量题目（不再限制 20 题）；到期复习每轮 ${ExamViewModel.PRACTICE_LIMIT} 题。题目由易到难，练习与复习即时显示答案。",
+                    text = stringResource(R.string.examhome_bf6c472b, ExamViewModel.PRACTICE_LIMIT),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 10.dp)
@@ -266,36 +269,36 @@ fun ExamHome(
         }
 
         item {
-            ExamSectionCard(title = "账号同步（可选）", subtitle = "复习进度、错题本、顺序练习断点与考试历史") {
+            ExamSectionCard(title = stringResource(R.string.examhome_b8d452c0), subtitle = stringResource(R.string.examhome_c88f5cce)) {
                 if (session == null) {
                     Text(
-                        text = "未登录：所有学习记录完整保存在本机，功能不受影响。",
+                        text = stringResource(R.string.examhome_7b431587),
                         style = MaterialTheme.typography.bodySmall
                     )
                     Text(
-                        text = "登录账号后可把上述记录同步到账号，换设备或重装 App 时能继续接着练。",
+                        text = stringResource(R.string.examhome_b30de618),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                     TextButton(onClick = onLogin, modifier = Modifier.fillMaxWidth()) {
-                        Text(text = "登录账号以开启同步")
+                        Text(text = stringResource(R.string.examhome_a1d31b3a))
                     }
                 } else {
                     val phase = state.sync.phase
                     val label = when (phase) {
-                        ExamSyncPhase.LOCAL_ONLY -> "本机记录"
-                        ExamSyncPhase.CHECKING -> "正在连接"
-                        ExamSyncPhase.SYNCING -> "同步中"
-                        ExamSyncPhase.SYNCED -> "已同步"
-                        ExamSyncPhase.NOT_DEPLOYED -> "仅本机"
-                        ExamSyncPhase.FAILED -> "未同步"
+                        ExamSyncPhase.LOCAL_ONLY -> stringResource(R.string.examhome_5d3fbfd5)
+                        ExamSyncPhase.CHECKING -> stringResource(R.string.examhome_f283070f)
+                        ExamSyncPhase.SYNCING -> stringResource(R.string.examhome_d364a4a3)
+                        ExamSyncPhase.SYNCED -> stringResource(R.string.examhome_83b7f9d6)
+                        ExamSyncPhase.NOT_DEPLOYED -> stringResource(R.string.examhome_9930ebb4)
+                        ExamSyncPhase.FAILED -> stringResource(R.string.examhome_9eb98b31)
                     }
-                    ExamInfoLine("当前账号", session.profile.callsign)
-                    ExamInfoLine("同步状态", label)
+                    ExamInfoLine(stringResource(R.string.examhome_a43182db), session.profile.callsign)
+                    ExamInfoLine(stringResource(R.string.examhome_1d4386c7), label)
                     if (state.sync.lastSyncedAt > 0L && phase == ExamSyncPhase.SYNCED) {
                         ExamInfoLine(
-                            "最近同步",
+                            stringResource(R.string.examhome_b6cec151),
                             SimpleDateFormat("MM-dd HH:mm", Locale.getDefault())
                                 .format(Date(state.sync.lastSyncedAt))
                         )
@@ -315,11 +318,11 @@ fun ExamHome(
                         modifier = Modifier.fillMaxWidth(),
                         shape = AppShapes.small,
                         enabled = phase != ExamSyncPhase.CHECKING && phase != ExamSyncPhase.SYNCING
-                    ) { Text(text = "立即同步") }
+                    ) { Text(text = stringResource(R.string.examhome_35634698)) }
                 }
                 Text(
-                    text = "同步只上传题号进度、复习数字与成绩摘要，不上传题目正文、你所选的答案或任何个人资料；" +
-                        "服务端未部署或网络不可用时界面会如实标注，本机功能始终可用。",
+                    text = stringResource(R.string.examhome_449d7677) +
+                        stringResource(R.string.examhome_f344b284),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp)
@@ -328,26 +331,26 @@ fun ExamHome(
         }
 
         item {
-            ExamSectionCard(title = "学习概览") {
+            ExamSectionCard(title = stringResource(R.string.examhome_cebaa9ae)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ExamStatChip("已学题", "${state.overview.learned}", Modifier.weight(1f))
-                    ExamStatChip("待复习", "${state.overview.due}", Modifier.weight(1f), state.overview.due > 0)
-                    ExamStatChip("错题", "${state.overview.wrong}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhome_09c54465), "${state.overview.learned}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhome_3cd7a56e), "${state.overview.due}", Modifier.weight(1f), state.overview.due > 0)
+                    ExamStatChip(stringResource(R.string.examhome_7117567b), "${state.overview.wrong}", Modifier.weight(1f))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ExamStatChip("已掌握", "${state.overview.mastered}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhome_38981d07), "${state.overview.mastered}", Modifier.weight(1f))
                     ExamStatChip(
-                        "正确率",
+                        stringResource(R.string.examhome_f1029a42),
                         "${(state.overview.accuracy * 100).toInt()}%",
                         Modifier.weight(1f)
                     )
-                    ExamStatChip("考试合格", "${state.overview.examPassed} 次", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhome_23657ced), stringResource(R.string.examhome_eb3b178d, state.overview.examPassed), Modifier.weight(1f))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
@@ -357,12 +360,12 @@ fun ExamHome(
                         onClick = onHistory,
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small
-                    ) { Text(text = "考试历史 · $examCount") }
+                    ) { Text(text = stringResource(R.string.examhome_5d915766, examCount)) }
                     FilledTonalButton(
                         onClick = onStats,
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small
-                    ) { Text(text = "学习统计") }
+                    ) { Text(text = stringResource(R.string.examhome_034a5ce5)) }
                 }
                 TextButton(
                     onClick = { showClear = true },
@@ -374,7 +377,7 @@ fun ExamHome(
                         tint = MaterialTheme.colorScheme.error
                     )
                     Text(
-                        text = "清空学习记录",
+                        text = stringResource(R.string.examhome_3bb7126f),
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(start = 4.dp)
                     )
@@ -384,9 +387,9 @@ fun ExamHome(
 
         item {
             Text(
-                text = "题库、附图与组卷都在本机，无需联网即可完成全部练习与考试。\n" +
-                    "登录后的账号同步只是可选增强；未登录、服务端未部署或断网时，记录仍完整保存在本机。\n" +
-                    "题目难度为按篇幅、题型与章节顺序的估算值，仅用于「由易到难」排序，不代表官方难度分级。",
+                text = stringResource(R.string.examhome_16615e73) +
+                    stringResource(R.string.examhome_5c41caea) +
+                    stringResource(R.string.examhome_14276472),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -398,20 +401,20 @@ fun ExamHome(
     if (showClear) {
         AlertDialog(
             onDismissRequest = { showClear = false },
-            title = { Text(text = "清空全部学习记录？") },
+            title = { Text(text = stringResource(R.string.examhome_864a1d05)) },
             text = {
                 Text(
-                    text = "会删除复习进度、错题本、顺序练习断点与考试历史，此操作不可撤销。" +
-                        if (session != null) "登录状态下也会一并删除该账号的云端记录。" else "题库本身不受影响。"
+                    text = stringResource(R.string.examhome_8bc88b20) +
+                        if (session != null) stringResource(R.string.examhome_23cf931b) else stringResource(R.string.examhome_0326e0fb)
                 )
             },
             confirmButton = {
                 TextButton(onClick = { showClear = false; onClear() }) {
-                    Text(text = "确认清空", color = MaterialTheme.colorScheme.error)
+                    Text(text = stringResource(R.string.examhome_fc8e943d), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showClear = false }) { Text(text = "取消") }
+                TextButton(onClick = { showClear = false }) { Text(text = stringResource(R.string.examhome_a206a893)) }
             }
         )
     }

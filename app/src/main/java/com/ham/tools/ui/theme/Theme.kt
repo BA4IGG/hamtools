@@ -20,7 +20,8 @@ enum class ThemeMode {
  * 应用主题 —— Material 3 Expressive 风格。
  *
  * Expressive 的视觉语言由四部分共同构成，这里全部落地：
- * 1. 配色：默认变体为 EXPRESSIVE（鲜明），由种子色经 HCT 派生完整角色；
+ * 1. 配色：默认变体为 TONAL_SPOT，由种子色经 HCT 派生完整角色且保留所选色相，
+ *    用户选什么圆盘界面就呈现什么色系（设置页仍可切换 EXPRESSIVE 等其余变体）；
  * 2. 排版：[AppTypography] 加粗标题、收紧字距，形成强对比层级；
  * 3. 形状：[AppShapes] 采用更大的圆角与药丸形，控件更圆润有触感；
  * 4. 动效：组件层统一用 Motion.kt 的弹簧曲线，按压回弹更活泼。
@@ -36,7 +37,7 @@ fun HamToolsTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     dynamicColor: Boolean = true,
     accentSeed: Int = DEFAULT_ACCENT_SEED,
-    accentVariant: M3Variant = M3Variant.EXPRESSIVE,
+    accentVariant: M3Variant = M3Variant.TONAL_SPOT,
     content: @Composable () -> Unit
 ) {
     val darkTheme = when (themeMode) {

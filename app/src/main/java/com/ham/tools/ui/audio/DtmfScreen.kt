@@ -28,6 +28,9 @@ import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.AudioSignal
 import com.ham.tools.util.DtmfCodec
 import com.ham.tools.util.ToneEngine
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * DTMF 双音多频：生成、拨号串播放与本机解码自检。
@@ -57,7 +60,7 @@ fun DtmfScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
     ToolScaffold(title = "DTMF", onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "拨号盘")
+            SectionLabel(text = stringResource(R.string.dtmfscreen_38b27c61))
             DtmfCodec.KEYS.chunked(4).forEach { row ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -79,18 +82,18 @@ fun DtmfScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            InfoSurface(title = "当前按键") {
-                KeyValueRow(label = "频率对", value = lastKeyInfo)
+            InfoSurface(title = stringResource(R.string.dtmfscreen_d7780a57)) {
+                KeyValueRow(label = stringResource(R.string.dtmfscreen_f54fd52c), value = lastKeyInfo)
             }
 
-            SectionLabel(text = "拨号串")
+            SectionLabel(text = stringResource(R.string.dtmfscreen_fe9a09b9))
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = AppShapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh
             ) {
                 Text(
-                    text = sequence.ifEmpty { "（尚未输入）" },
+                    text = sequence.ifEmpty { stringResource(R.string.dtmfscreen_9f4fb209) },
                     modifier = Modifier.padding(16.dp),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary
@@ -101,7 +104,7 @@ fun DtmfScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 ActionButton(
-                    text = "播放整串",
+                    text = stringResource(R.string.dtmfscreen_161bd9f9),
                     onClick = {
                         val pcm = buildPcm()
                         engine.play(pcm)
@@ -111,7 +114,7 @@ fun DtmfScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     enabled = sequence.isNotEmpty()
                 )
                 ActionButton(
-                    text = "清空",
+                    text = stringResource(R.string.dtmfscreen_448563c5),
                     onClick = {
                         sequence = ""
                         decoded = ""
@@ -122,16 +125,16 @@ fun DtmfScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
 
-            InfoSurface(title = "解码自检") {
+            InfoSurface(title = stringResource(R.string.dtmfscreen_1287dc6f)) {
                 KeyValueRow(
-                    label = "识别结果",
+                    label = stringResource(R.string.dtmfscreen_b222ff56),
                     value = decoded.ifEmpty { "—" }
                 )
-                KeyValueRow(label = "与输入一致", value = if (decoded == sequence) "是" else "否")
+                KeyValueRow(label = stringResource(R.string.dtmfscreen_9226ea43), value = if (decoded == sequence) stringResource(R.string.dtmfscreen_2d3ceb9b) else stringResource(R.string.dtmfscreen_000b249b))
             }
 
             NoteCard(
-                text = "频率遵循 ITU-T Q.23：低群 697/770/852/941 Hz，高群 1209/1336/1477/1633 Hz。此处解码针对本机合成的 PCM 做自检，不申请麦克风权限、不采集外部声音；A-D 为专网扩展键。"
+                text = stringResource(R.string.dtmfscreen_3b1822d1)
             )
         }
     }

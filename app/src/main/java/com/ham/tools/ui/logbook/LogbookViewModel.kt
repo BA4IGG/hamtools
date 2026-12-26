@@ -26,13 +26,15 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 enum class LogbookSyncPhase { LOCAL_ONLY, SYNCING, SYNCED, FAILED }
 
 data class LogbookSyncUi(
     val phase: LogbookSyncPhase = LogbookSyncPhase.LOCAL_ONLY,
     val signedIn: Boolean = false,
-    val detail: String = "未登录，日志仅保存在本机",
+    val detail: String = "",
     val lastSyncedAt: Long = 0L
 )
 
@@ -54,7 +56,7 @@ data class LogbookUiState(
         val list = data.live.filter { record ->
             record.matches(query) &&
                 (bandFilter == null || record.band == bandFilter ||
-                    (bandFilter == "未填波段" && record.band.isBlank())) &&
+                    (bandFilter == AppStrings.get(R.string.logbookviewmodel_391e3cab) && record.band.isBlank())) &&
                 (modeFilter == null || record.mode == modeFilter) &&
                 (yearFilter == null || LogbookTime.yearOf(record.qsoDate) == yearFilter)
         }
@@ -97,12 +99,16 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
         _state.update {
             it.copy(
                 sync = if (cloudApi == null) {
-                    LogbookSyncUi(phase = LogbookSyncPhase.LOCAL_ONLY, signedIn = false)
+                    LogbookSyncUi(
+                        phase = LogbookSyncPhase.LOCAL_ONLY,
+                        signedIn = false,
+                        detail = AppStrings.get(R.string.logbook_sync_local_only)
+                    )
                 } else {
                     LogbookSyncUi(
                         phase = LogbookSyncPhase.LOCAL_ONLY,
                         signedIn = true,
-                        detail = "已登录，正在同步…"
+                        detail = AppStrings.get(R.string.logbook_sync_signing_in)
                     )
                 }
             )
@@ -165,18 +171,18 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
             return false
         }
         persist(LogbookMerge.upsert(_state.value.data, normalized))
-        _state.update { it.copy(message = "已保存 ${normalized.call} ${normalized.qsoDate} ${normalized.timeOn}Z") }
+        _state.update { it.copy(message = AppStrings.get(R.string.logbookviewmodel_3fc459c0, normalized.call, normalized.qsoDate, normalized.timeOn)) }
         return true
     }
 
     fun delete(id: String) {
         persist(LogbookMerge.softDelete(_state.value.data, id))
-        _state.update { it.copy(message = "记录已删除，可在回收站恢复") }
+        _state.update { it.copy(message = AppStrings.get(R.string.logbookviewmodel_31d50f2d)) }
     }
 
     fun restore(id: String) {
         persist(LogbookMerge.restore(_state.value.data, id))
-        _state.update { it.copy(message = "记录已恢复") }
+        _state.update { it.copy(message = AppStrings.get(R.string.logbookviewmodel_151844d8)) }
     }
 
     fun updateQsl(id: String, sent: QslFlag? = null, rcvd: QslFlag? = null) {
@@ -210,7 +216,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
         val parsed = if (adif) AdifCodec.parse(text, now) else CsvCodec.parse(text, now)
         if (parsed.isEmpty()) {
             _state.update {
-                it.copy(message = if (adif) "没有解析到 ADIF 记录，请检查文件格式" else "没有解析到 CSV 记录，请检查表头")
+                it.copy(message = if (adif) AppStrings.get(R.string.logbookviewmodel_b1016ad1) else AppStrings.get(R.string.logbookviewmodel_58a0bb2c))
             }
             return false
         }
@@ -223,7 +229,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
         )
         persist(merged)
         _state.update {
-            it.copy(message = "导入完成：新增 $added 条，覆盖 $updated 条，当前共 ${merged.liveCount} 条")
+            it.copy(message = AppStrings.get(R.string.logbookviewmodel_1558e909, added, updated, merged.liveCount))
         }
         return true
     }
@@ -239,7 +245,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
             _state.update {
                 it.copy(
                     data = LogbookData(),
-                    message = if (localOk) "本机日志已清空" else "本机日志清空失败，请稍后重试"
+                    message = if (localOk) AppStrings.get(R.string.logbookviewmodel_6eda8881) else AppStrings.get(R.string.logbookviewmodel_d0f5e67b)
                 )
             }
             syncReady = false
@@ -247,7 +253,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                 when (val result = api.clear()) {
                     is LogbookCloudResult.Success -> Unit
                     is LogbookCloudResult.Failure -> _state.update {
-                        it.copy(message = "本机已清空，但云端清除失败：${describe(result)}")
+                        it.copy(message = AppStrings.get(R.string.logbookviewmodel_302bd6bd, describe(result)))
                     }
                 }
             }
@@ -260,7 +266,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                 it.copy(
                     sync = it.sync.copy(
                         phase = LogbookSyncPhase.LOCAL_ONLY,
-                        detail = "未登录，日志仅保存在本机"
+                        detail = AppStrings.get(R.string.logbookviewmodel_8e4ec3b3)
                     )
                 )
             }
@@ -268,7 +274,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
         }
         syncJob?.cancel()
         syncJob = viewModelScope.launch {
-            _state.update { it.copy(sync = it.sync.copy(phase = LogbookSyncPhase.SYNCING, detail = "正在同步…")) }
+            _state.update { it.copy(sync = it.sync.copy(phase = LogbookSyncPhase.SYNCING, detail = AppStrings.get(R.string.logbookviewmodel_8b788d77))) }
             when (val fetched = api.fetch()) {
                 is LogbookCloudResult.Success -> {
                     val merged = LogbookMerge.merge(_state.value.data, fetched.value)
@@ -280,7 +286,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                                 it.copy(
                                     sync = it.sync.copy(
                                         phase = LogbookSyncPhase.SYNCED,
-                                        detail = "已同步 ${merged.liveCount} 条记录",
+                                        detail = AppStrings.get(R.string.logbookviewmodel_c8d305cd, merged.liveCount),
                                         lastSyncedAt = System.currentTimeMillis()
                                     )
                                 )
@@ -292,7 +298,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                                 it.copy(
                                     sync = it.sync.copy(
                                         phase = LogbookSyncPhase.FAILED,
-                                        detail = "拉取成功，回推失败：${describe(pushed)}"
+                                        detail = AppStrings.get(R.string.logbookviewmodel_f08cd279, describe(pushed))
                                     )
                                 )
                             }
@@ -321,7 +327,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             val ok = repo.saveAsync(data)
             if (!ok) {
-                _state.update { it.copy(message = "日志保存失败，请检查设备存储空间") }
+                _state.update { it.copy(message = AppStrings.get(R.string.logbookviewmodel_18d2a2c4)) }
             }
         }
         if (push) schedulePush()
@@ -338,7 +344,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                     it.copy(
                         sync = it.sync.copy(
                             phase = LogbookSyncPhase.SYNCED,
-                            detail = "已同步 ${_state.value.data.liveCount} 条记录",
+                            detail = AppStrings.get(R.string.logbookviewmodel_c8d305cd, _state.value.data.liveCount),
                             lastSyncedAt = System.currentTimeMillis()
                         )
                     )
@@ -349,7 +355,7 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
                         it.copy(
                             sync = it.sync.copy(
                                 phase = LogbookSyncPhase.FAILED,
-                                detail = "本机已保存，上传失败：${describe(result)}"
+                                detail = AppStrings.get(R.string.logbookviewmodel_ab4e2e04, describe(result))
                             )
                         )
                     }
@@ -359,12 +365,12 @@ class LogbookViewModel(application: Application) : AndroidViewModel(application)
     }
 
     private fun describe(failure: LogbookCloudResult.Failure): String = when (failure.code) {
-        LogbookSyncError.NOT_DEPLOYED -> "服务端未部署日志接口，当前仅保存在本机"
-        LogbookSyncError.NETWORK -> "网络不可用，当前仅保存在本机"
-        LogbookSyncError.AUTH -> "登录已失效，请重新登录"
-        LogbookSyncError.SERVER -> failure.message.ifBlank { "服务器错误，当前仅保存在本机" }
-        LogbookSyncError.BAD_RESPONSE -> "服务端返回格式异常，当前仅保存在本机"
-        LogbookSyncError.TOO_LARGE -> failure.message.ifBlank { "日志体积过大，请改用 ADIF 备份" }
+        LogbookSyncError.NOT_DEPLOYED -> AppStrings.get(R.string.logbookviewmodel_f3b20427)
+        LogbookSyncError.NETWORK -> AppStrings.get(R.string.logbookviewmodel_07b7f128)
+        LogbookSyncError.AUTH -> AppStrings.get(R.string.logbookviewmodel_a621def7)
+        LogbookSyncError.SERVER -> failure.message.ifBlank { AppStrings.get(R.string.logbookviewmodel_c94d1945) }
+        LogbookSyncError.BAD_RESPONSE -> AppStrings.get(R.string.logbookviewmodel_ccd2d930)
+        LogbookSyncError.TOO_LARGE -> failure.message.ifBlank { AppStrings.get(R.string.logbookviewmodel_d67621dd) }
     }
 
     companion object {

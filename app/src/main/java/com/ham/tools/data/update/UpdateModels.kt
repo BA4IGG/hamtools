@@ -1,4 +1,6 @@
 package com.ham.tools.data.update
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 发布通道。
@@ -10,8 +12,8 @@ package com.ham.tools.data.update
  * 通道是用户可切换的偏好，写进 DataStore；切换后立刻按新通道重新检测一次。
  */
 enum class UpdateChannel(val label: String, val key: String) {
-    STABLE("正式通道", "stable"),
-    BETA("测试通道", "beta");
+    STABLE(AppStrings.get(R.string.updatemodels_0befac40), "stable"),
+    BETA(AppStrings.get(R.string.updatemodels_00b31097), "beta");
 
     companion object {
         fun fromKey(raw: String?): UpdateChannel =

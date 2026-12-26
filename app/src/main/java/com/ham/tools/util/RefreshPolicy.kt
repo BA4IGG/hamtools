@@ -8,6 +8,8 @@ import android.provider.Settings
 import android.util.Log
 import androidx.core.content.getSystemService
 import java.util.Locale
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 private const val TAG = "RefreshPolicy"
 
@@ -89,7 +91,7 @@ object RefreshPolicy {
             }
             context.startActivity(intent)
             true
-        }.getOrElse { Log.w(TAG, "无法打开授权页", it); false }
+        }.getOrElse { Log.w(TAG, AppStrings.get(R.string.refreshpolicy_86032dad), it); false }
     }
 
     /** 读取当前策略值。未设置时对应字段为 null（系统此时会用出厂默认值）。 */
@@ -114,26 +116,26 @@ object RefreshPolicy {
     fun boost(context: Context, targetHz: Float): WriteOutcome {
         val rejected = WriteOutcome(false, WriteMethod.NONE, null, null, "")
         if (targetHz <= 0f) {
-            return rejected.copy(detail = "目标刷新率无效")
+            return rejected.copy(detail = AppStrings.get(R.string.refreshpolicy_460ef9a0))
         }
         if (Build.VERSION.SDK_INT < MIN_SUPPORTED_API) {
-            return rejected.copy(detail = "Android ${Build.VERSION.RELEASE} 不支持全局策略键")
+            return rejected.copy(detail = AppStrings.get(R.string.refreshpolicy_09851a60, Build.VERSION.RELEASE))
         }
         if (!canWrite(context)) {
-            return rejected.copy(detail = "未授权「修改系统设置」")
+            return rejected.copy(detail = AppStrings.get(R.string.refreshpolicy_be98d89a))
         }
 
         val resolver = context.contentResolver
         val okMin = runCatching {
             Settings.System.putFloat(resolver, KEY_MIN_REFRESH_RATE, targetHz)
-        }.getOrElse { Log.w(TAG, "写入 min_refresh_rate 失败", it); false }
+        }.getOrElse { Log.w(TAG, AppStrings.get(R.string.refreshpolicy_4c63239a), it); false }
         val okPeak = runCatching {
             Settings.System.putFloat(resolver, KEY_PEAK_REFRESH_RATE, targetHz)
-        }.getOrElse { Log.w(TAG, "写入 peak_refresh_rate 失败", it); false }
+        }.getOrElse { Log.w(TAG, AppStrings.get(R.string.refreshpolicy_fc1a2e34), it); false }
 
         var snapshot = read(context)
         if (isOnTarget(snapshot.minHz, targetHz) && isOnTarget(snapshot.peakHz, targetHz)) {
-            return WriteOutcome(true, WriteMethod.SETTINGS, snapshot.minHz, snapshot.peakHz, "已写入并读回校验通过")
+            return WriteOutcome(true, WriteMethod.SETTINGS, snapshot.minHz, snapshot.peakHz, AppStrings.get(R.string.refreshpolicy_0a9876ae))
         }
 
         // ROM 忽略了 SettingsProvider 的写入：设备若已 root 就走 su 兜底
@@ -143,19 +145,19 @@ object RefreshPolicy {
             runRoot("settings put system $KEY_PEAK_REFRESH_RATE $value")
             snapshot = read(context)
             return if (isOnTarget(snapshot.minHz, targetHz) && isOnTarget(snapshot.peakHz, targetHz)) {
-                WriteOutcome(true, WriteMethod.ROOT, snapshot.minHz, snapshot.peakHz, "已通过 root 写入")
+                WriteOutcome(true, WriteMethod.ROOT, snapshot.minHz, snapshot.peakHz, AppStrings.get(R.string.refreshpolicy_87c058dc))
             } else {
-                WriteOutcome(false, WriteMethod.NONE, snapshot.minHz, snapshot.peakHz, "root 写入后仍未生效，厂商可能忽略该键")
+                WriteOutcome(false, WriteMethod.NONE, snapshot.minHz, snapshot.peakHz, AppStrings.get(R.string.refreshpolicy_20388b68))
             }
         }
 
         if (!okMin && !okPeak) {
-            return rejected.copy(minHz = snapshot.minHz, peakHz = snapshot.peakHz, detail = "系统拒绝写入")
+            return rejected.copy(minHz = snapshot.minHz, peakHz = snapshot.peakHz, detail = AppStrings.get(R.string.refreshpolicy_1f6f3ad8))
         }
         return rejected.copy(
             minHz = snapshot.minHz,
             peakHz = snapshot.peakHz,
-            detail = "已写入但读回为 ${formatValue(snapshot.peakHz ?: 0f)}Hz，厂商 ROM 可能忽略该键"
+            detail = AppStrings.get(R.string.refreshpolicy_aa761d01, formatValue(snapshot.peakHz ?: 0f))
         )
     }
 
@@ -169,9 +171,9 @@ object RefreshPolicy {
         if (Build.VERSION.SDK_INT < MIN_SUPPORTED_API) return false
         val resolver = context.contentResolver
         val okMin = runCatching { clearKey(resolver, KEY_MIN_REFRESH_RATE) }
-            .getOrElse { Log.w(TAG, "清除 min_refresh_rate 失败", it); false }
+            .getOrElse { Log.w(TAG, AppStrings.get(R.string.refreshpolicy_e113d34c), it); false }
         val okPeak = runCatching { clearKey(resolver, KEY_PEAK_REFRESH_RATE) }
-            .getOrElse { Log.w(TAG, "清除 peak_refresh_rate 失败", it); false }
+            .getOrElse { Log.w(TAG, AppStrings.get(R.string.refreshpolicy_399b1119), it); false }
         return okMin && okPeak
     }
 
@@ -210,7 +212,7 @@ object RefreshPolicy {
         if (Build.VERSION.SDK_INT < MIN_SUPPORTED_API) return null
         return runCatching {
             Settings.System.getFloat(context.contentResolver, key)
-        }.onFailure { Log.d(TAG, "$key 未设置（$it）") }.getOrNull()
+        }.onFailure { Log.d(TAG, AppStrings.get(R.string.refreshpolicy_78991c23, key, it)) }.getOrNull()
     }
 
     private fun formatValue(hz: Float): String =

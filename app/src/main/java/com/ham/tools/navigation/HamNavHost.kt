@@ -28,6 +28,7 @@ import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.remote.UserSession
 import com.ham.tools.data.tools.ToolIds
 import com.ham.tools.data.tools.ToolRegistry
+import com.ham.tools.ui.about.AcknowledgementsScreen
 import com.ham.tools.ui.about.AuthorScreen
 import com.ham.tools.ui.auth.LoginScreen
 import com.ham.tools.ui.calc.AntennaLengthScreen
@@ -75,6 +76,9 @@ fun HamNavHost(
     dynamicColor: Boolean,
     accentSeed: Int,
     accentVariant: M3Variant,
+    languageCode: String,
+    effectiveLanguageCode: String = "zh_cn",
+    onLanguageChange: (String) -> Unit,
     session: UserSession?,
     authState: AuthUiState,
     onThemeModeChange: (ThemeMode) -> Unit,
@@ -84,6 +88,7 @@ fun HamNavHost(
     onRegister: (String, String, String) -> Unit,
     onLogout: () -> Unit,
     onClearAuthError: () -> Unit,
+    onReplayOnboarding: () -> Unit = {},
     openQsl: Boolean = false,
     onOpenQslConsumed: () -> Unit = {},
     modifier: Modifier = Modifier
@@ -133,6 +138,8 @@ fun HamNavHost(
                 onToolClick = { toolId -> navigator.navigate(Routes.tool(toolId)) },
                 onSettingsClick = { navigator.navigate(Routes.SETTINGS) },
                 onAuthorClick = { navigator.navigate(Routes.AUTHOR) },
+                onAcknowledgementsClick = { navigator.navigate(Routes.ACKNOWLEDGEMENTS) },
+                onReplayOnboarding = onReplayOnboarding,
                 onLoginClick = { navigator.navigate(Routes.LOGIN) },
                 onLogout = onLogout,
                 openQsl = openQsl || logQslRequest,
@@ -142,7 +149,8 @@ fun HamNavHost(
                 },
                 qslBadge = qslBadge,
                 qslPrefill = qslPrefill,
-                onQslPrefillConsumed = { qslPrefill = null }
+                onQslPrefillConsumed = { qslPrefill = null },
+                effectiveLanguageCode = effectiveLanguageCode
             )
         }
 
@@ -158,6 +166,8 @@ fun HamNavHost(
                 dynamicColor = dynamicColor,
                 accentSeed = accentSeed,
                 accentVariant = accentVariant,
+                languageCode = languageCode,
+                onLanguageChange = onLanguageChange,
                 onThemeModeChange = onThemeModeChange,
                 onDynamicColorChange = onDynamicColorChange,
                 onAccentChange = onAccentChange,
@@ -173,6 +183,16 @@ fun HamNavHost(
             popExitTransition = { detailPopExit }
         ) {
             AuthorScreen(onBack = { navigator.back() })
+        }
+
+        composable(
+            route = Routes.ACKNOWLEDGEMENTS,
+            enterTransition = { detailEnter },
+            exitTransition = { detailExit },
+            popEnterTransition = { detailPopEnter },
+            popExitTransition = { detailPopExit }
+        ) {
+            AcknowledgementsScreen(onBack = { navigator.back() })
         }
 
         composable(
@@ -241,8 +261,8 @@ fun HamNavHost(
                 )
 
                 else -> ToolPlaceholderScreen(
-                    toolName = tool?.name,
-                    toolDescription = tool?.description,
+                    toolName = tool?.let { androidx.compose.ui.res.stringResource(it.nameRes) },
+                    toolDescription = tool?.let { androidx.compose.ui.res.stringResource(it.descriptionRes) },
                     onBack = onBack
                 )
             }

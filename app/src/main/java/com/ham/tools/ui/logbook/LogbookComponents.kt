@@ -41,6 +41,9 @@ import com.ham.tools.data.logbook.LogbookStats
 import com.ham.tools.data.logbook.QsoRecord
 import com.ham.tools.data.logbook.QslFlag
 import com.ham.tools.ui.theme.AppShapes
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /** 日志顶部概览：四个关键数字 + 云同步状态。 */
 @Composable
@@ -64,10 +67,10 @@ fun LogbookOverviewCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Metric("总通联", stats.total.toString(), Modifier.weight(1f))
-                Metric("QSL 确认", stats.qslConfirmed.toString(), Modifier.weight(1f))
-                Metric("待处理", stats.qslPending.toString(), Modifier.weight(1f))
-                Metric("前缀", stats.dxccPrefixes.toString(), Modifier.weight(1f))
+                Metric(stringResource(R.string.logbookcomponents_0f745706), stats.total.toString(), Modifier.weight(1f))
+                Metric(stringResource(R.string.logbookcomponents_709bab9b), stats.qslConfirmed.toString(), Modifier.weight(1f))
+                Metric(stringResource(R.string.logbookcomponents_9d3fe5a3), stats.qslPending.toString(), Modifier.weight(1f))
+                Metric(stringResource(R.string.logbookcomponents_17cb079e), stats.dxccPrefixes.toString(), Modifier.weight(1f))
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -100,7 +103,7 @@ fun LogbookOverviewCard(
                 )
                 if (sync.signedIn) {
                     TextButton(onClick = onSync, enabled = sync.phase != LogbookSyncPhase.SYNCING) {
-                        Text(text = "同步", style = MaterialTheme.typography.labelMedium)
+                        Text(text = stringResource(R.string.logbookcomponents_b0b8e153), style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
@@ -260,7 +263,7 @@ fun LogbookFilterBar(
             singleLine = true,
             shape = AppShapes.small,
             leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-            placeholder = { Text(text = "搜呼号、QTH、网格、备注", style = MaterialTheme.typography.bodySmall) }
+            placeholder = { Text(text = stringResource(R.string.logbookcomponents_797d3091), style = MaterialTheme.typography.bodySmall) }
         )
         Row(
             modifier = Modifier
@@ -268,14 +271,14 @@ fun LogbookFilterBar(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FilterDropdown("波段", band ?: "全部波段", listOf("全部波段") + bands) {
-                onBand(if (it == "全部波段") null else it)
+            FilterDropdown(stringResource(R.string.logbookcomponents_1004ec96), band ?: stringResource(R.string.logbookcomponents_40755007), listOf(stringResource(R.string.logbookcomponents_40755007)) + bands) {
+                onBand(if (it == AppStrings.get(R.string.logbookcomponents_40755007)) null else it)
             }
-            FilterDropdown("模式", mode ?: "全部模式", listOf("全部模式") + modes) {
-                onMode(if (it == "全部模式") null else it)
+            FilterDropdown(stringResource(R.string.logbookcomponents_6fee5876), mode ?: stringResource(R.string.logbookcomponents_e9b7a0bd), listOf(stringResource(R.string.logbookcomponents_e9b7a0bd)) + modes) {
+                onMode(if (it == AppStrings.get(R.string.logbookcomponents_e9b7a0bd)) null else it)
             }
-            FilterDropdown("年份", year ?: "全部年份", listOf("全部年份") + years) {
-                onYear(if (it == "全部年份") null else it)
+            FilterDropdown(stringResource(R.string.logbookcomponents_cfc4f5d4), year ?: stringResource(R.string.logbookcomponents_5dd5f89a), listOf(stringResource(R.string.logbookcomponents_5dd5f89a)) + years) {
+                onYear(if (it == AppStrings.get(R.string.logbookcomponents_5dd5f89a)) null else it)
             }
         }
     }
@@ -291,7 +294,7 @@ private fun FilterDropdown(
     var expanded by remember { mutableStateOf(false) }
     Box {
         FilterChip(
-            selected = selectedLabel != "全部$label",
+            selected = selectedLabel != stringResource(R.string.logbookcomponents_9f8be50b, label),
             onClick = { expanded = true },
             label = { Text(text = selectedLabel, style = MaterialTheme.typography.labelSmall) }
         )
@@ -330,17 +333,17 @@ fun LogbookEmptyState(
             tint = MaterialTheme.colorScheme.primary
         )
         Text(
-            text = "还没有通联记录",
+            text = stringResource(R.string.logbookcomponents_41a7b966),
             style = MaterialTheme.typography.titleMedium
         )
         Text(
-            text = "新增一条，或从其他日志软件导入 ADIF / CSV。",
+            text = stringResource(R.string.logbookcomponents_5bc24d26),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            TextButton(onClick = onAdd) { Text(text = "新增记录") }
-            TextButton(onClick = onImport) { Text(text = "导入文件") }
+            TextButton(onClick = onAdd) { Text(text = stringResource(R.string.logbookcomponents_20f0e065)) }
+            TextButton(onClick = onImport) { Text(text = stringResource(R.string.logbookcomponents_89a1bfc7)) }
         }
     }
 }

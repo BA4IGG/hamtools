@@ -10,6 +10,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 服务端聚合接口返回的 DX spots 数据。
@@ -70,8 +72,8 @@ class HamDataClient {
                     kp = kp,
                     aIndex = apFromKp(kp),
                     sunspots = SolarModel.FALLBACK.sunspots,
-                    source = "NOAA SWPC 实时 Kp · 太阳通量为内置值",
-                    updatedAt = "实时"
+                    source = AppStrings.get(R.string.hamdataclient_0271d46e),
+                    updatedAt = AppStrings.get(R.string.hamdataclient_232ffd1a)
                 )
             }
         }
@@ -94,7 +96,7 @@ class HamDataClient {
                     comment = item.optString("comment", "")
                 )
             }
-            val source = root.optString("source", "自部署服务器")
+            val source = root.optString("source", AppStrings.get(R.string.hamdataclient_030485e7))
             HamOverview(
                 spots = spots,
                 source = source,
@@ -110,11 +112,11 @@ class HamDataClient {
         val call = normalizeCallsign(raw)
         if (call.isEmpty()) return null
         val direct = get(AppConfig.HAMDB_BASE_URL + call + "/json/" + AppConfig.HAMDB_APP_NAME)
-        parseHamDb(direct, call, "HamDB 在线呼号库（hamdb.org）")?.let { return it }
+        parseHamDb(direct, call, AppStrings.get(R.string.hamdataclient_c248d821))?.let { return it }
         val proxied = get(
             AppConfig.CALLSIGN_LOOKUP_URL + "?q=" + URLEncoder.encode(call, "UTF-8")
         )
-        parseHamDb(proxied, call, "服务端代理 · HamDB")?.let { return it }
+        parseHamDb(proxied, call, AppStrings.get(R.string.hamdataclient_fd2fad8d))?.let { return it }
         return null
     }
 
@@ -126,7 +128,7 @@ class HamDataClient {
         }
         val spots = parseDxWatch(get(AppConfig.DXWATCH_SPOTS_URL))
         if (spots.isNotEmpty()) {
-            return SpotFeed(spots, "DXWatch 实时 DX cluster（dxwatch.com）", true)
+            return SpotFeed(spots, AppStrings.get(R.string.hamdataclient_19b01d4b), true)
         }
         return null
     }
@@ -142,8 +144,8 @@ class HamDataClient {
             kp = kp,
             aIndex = (tag("aindex")?.toInt() ?: apFromKp(kp)),
             sunspots = tag("sunspots")?.toInt() ?: SolarModel.FALLBACK.sunspots,
-            source = "hamqsl.com 实时观测",
-            updatedAt = "实时"
+            source = AppStrings.get(R.string.hamdataclient_371db834),
+            updatedAt = AppStrings.get(R.string.hamdataclient_232ffd1a)
         )
     }
 

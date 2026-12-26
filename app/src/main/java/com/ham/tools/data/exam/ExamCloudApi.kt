@@ -10,6 +10,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 云同步的失败原因；界面必须照实显示，不能把「没部署」说成「网络不通」。 */
 enum class ExamSyncError {
@@ -71,15 +73,15 @@ class ExamCloudApi(
         val response = try {
             client.newCall(request).execute()
         } catch (_: IOException) {
-            return@withContext ExamCloudResult.Failure(ExamSyncError.NETWORK, "连不上服务器或请求超时")
+            return@withContext ExamCloudResult.Failure(ExamSyncError.NETWORK, AppStrings.get(R.string.examcloudapi_8f2ab492))
         }
         val body = response.use { it.body?.string().orEmpty() }
         // 旧版服务端 / Nginx 可能返回 HTML 或纯文本 404，一律按「未部署」处理
         if (response.code == 404) {
-            return@withContext ExamCloudResult.Failure(ExamSyncError.NOT_DEPLOYED, "服务端尚未部署学习记录接口")
+            return@withContext ExamCloudResult.Failure(ExamSyncError.NOT_DEPLOYED, AppStrings.get(R.string.examcloudapi_0e8b2b49))
         }
         if (response.code == 401) {
-            return@withContext ExamCloudResult.Failure(ExamSyncError.AUTH, "登录状态已失效，请重新登录")
+            return@withContext ExamCloudResult.Failure(ExamSyncError.AUTH, AppStrings.get(R.string.examcloudapi_a272626a))
         }
         if (!response.isSuccessful) {
             val message = runCatching {
@@ -87,7 +89,7 @@ class ExamCloudApi(
             }.getOrDefault("")
             return@withContext ExamCloudResult.Failure(
                 ExamSyncError.SERVER,
-                message.ifBlank { "服务器返回 ${response.code}" }
+                message.ifBlank { AppStrings.get(R.string.examcloudapi_3c323cba, response.code) }
             )
         }
         val value = try {

@@ -5,15 +5,10 @@
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <!-- 引导完成标记与安装指纹不随云备份恢复到新安装 -->
+        <exclude domain="sharedpref" path="ham_onboarding.xml" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <exclude domain="sharedpref" path="ham_onboarding.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>

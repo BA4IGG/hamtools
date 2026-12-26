@@ -37,6 +37,7 @@ import com.ham.tools.ui.components.ToolScaffold
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.Format
+import com.ham.tools.util.AppStrings
 
 /**
  * 卫星与中继名录。

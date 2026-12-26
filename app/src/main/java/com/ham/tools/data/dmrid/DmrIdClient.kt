@@ -6,6 +6,8 @@ import okhttp3.Request
 import java.io.IOException
 import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 一次 HTTP 取回的结果，[label] 会原样显示在界面「数据来源」里。 */
 sealed interface DmrFetch {
@@ -32,13 +34,13 @@ class DmrIdClient {
         val encoded = URLEncoder.encode(key, "UTF-8")
         val official = get(
             AppConfig.DMRID_OFFICIAL_URL + "?$param=$encoded",
-            "RadioID.net 官方 API（直连）"
+            AppStrings.get(R.string.dmridclient_fb12c6a1)
         )
         if (official is DmrFetch.Response) return official
 
         val proxy = get(
             AppConfig.DMRID_LOOKUP_URL + "?$param=$encoded",
-            "服务端代理 · RadioID.net"
+            AppStrings.get(R.string.dmridclient_1433bd51)
         )
         if (proxy is DmrFetch.Response) return proxy
 
@@ -46,9 +48,9 @@ class DmrIdClient {
         val second = proxy as DmrFetch.Error
         // 上游明确回错（404/5xx）比单纯「网络不通」信息量更大，优先展示它
         return if (first.reason == DmrFailure.UPSTREAM) {
-            first.copy(detail = "${first.detail}；服务端备用：${second.detail}")
+            first.copy(detail = AppStrings.get(R.string.dmridclient_e9e58b65, first.detail, second.detail))
         } else {
-            second.copy(detail = "${second.detail}；官方直连：${first.detail}")
+            second.copy(detail = AppStrings.get(R.string.dmridclient_1dbfd967, second.detail, first.detail))
         }
     }
 
@@ -68,18 +70,18 @@ class DmrIdClient {
                 response.isSuccessful && body.isNotBlank() -> DmrFetch.Response(body, label)
                 response.code == 404 -> DmrFetch.Error(
                     DmrFailure.UPSTREAM,
-                    "$label 返回 404（接口未部署或上游无此记录）"
+                    AppStrings.get(R.string.dmridclient_406a193d, label)
                 )
                 !response.isSuccessful -> DmrFetch.Error(
                     DmrFailure.UPSTREAM,
-                    "$label 返回 HTTP ${response.code}"
+                    AppStrings.get(R.string.dmridclient_9411c48e, label, response.code)
                 )
-                else -> DmrFetch.Error(DmrFailure.PARSE, "$label 返回空响应")
+                else -> DmrFetch.Error(DmrFailure.PARSE, AppStrings.get(R.string.dmridclient_1ffe3e81, label))
             }
         }
     } catch (e: IOException) {
-        DmrFetch.Error(DmrFailure.NETWORK, "$label 网络不可达或超时")
+        DmrFetch.Error(DmrFailure.NETWORK, AppStrings.get(R.string.dmridclient_ed2a3600, label))
     } catch (e: Exception) {
-        DmrFetch.Error(DmrFailure.PARSE, "$label 请求异常（${e.javaClass.simpleName}）")
+        DmrFetch.Error(DmrFailure.PARSE, AppStrings.get(R.string.dmridclient_40a8d9ba, label, e.javaClass.simpleName))
     }
 }

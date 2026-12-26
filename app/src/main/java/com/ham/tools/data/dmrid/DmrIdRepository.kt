@@ -2,6 +2,8 @@ package com.ham.tools.data.dmrid
 
 import android.content.Context
 import java.io.File
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * DMR ID 查询仓库：本地近期缓存 + 联网查询。
@@ -26,7 +28,7 @@ class DmrIdRepository(private val context: Context) {
         val normalized = DmrIdParser.normalizeInput(raw)
             ?: return DmrLookup.Failed(
                 DmrFailure.INVALID_INPUT,
-                "请输入 1–7 位 DMR ID，或含字母的业余无线电呼号"
+                AppStrings.get(R.string.dmridrepository_5d614205)
             )
         val (kind, key) = normalized
 
@@ -36,7 +38,7 @@ class DmrIdRepository(private val context: Context) {
                 return DmrLookup.Found(
                     user = hit,
                     fromCache = true,
-                    source = "${hit.source} · 本地缓存"
+                    source = AppStrings.get(R.string.dmridrepository_36bdc9d0, hit.source)
                 )
             }
         }
@@ -58,7 +60,7 @@ class DmrIdRepository(private val context: Context) {
                     DmrLookup.Found(
                         user = hit,
                         fromCache = true,
-                        source = "${hit.source} · 本地缓存（可能过期）"
+                        source = AppStrings.get(R.string.dmridrepository_dd517a7e, hit.source)
                     )
                 } else {
                     DmrLookup.Failed(fetched.reason, fetched.detail)

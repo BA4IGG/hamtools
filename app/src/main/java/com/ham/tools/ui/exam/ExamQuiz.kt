@@ -51,6 +51,9 @@ import com.ham.tools.data.exam.ExamEngine
 import com.ham.tools.data.exam.ExamMode
 import com.ham.tools.ui.theme.AppShapes
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 @Composable
 fun ExamQuiz(
@@ -91,7 +94,7 @@ fun ExamQuiz(
             IconButton(onClick = onExitRequest) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = if (session.mode == ExamMode.EXAM) "退出考试" else "退出练习"
+                    contentDescription = if (session.mode == ExamMode.EXAM) stringResource(R.string.examquiz_21c89125) else stringResource(R.string.examquiz_ecfc822f)
                 )
             }
             Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
@@ -101,8 +104,8 @@ fun ExamQuiz(
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = "第 ${session.globalIndex} / ${session.globalTotal} 题 · 由易到难" +
-                        if (session.mode == ExamMode.EXAM) " · 界面已锁定" else " · 可随时退出续做",
+                    text = stringResource(R.string.examquiz_70f75e9d, session.globalIndex, session.globalTotal) +
+                        if (session.mode == ExamMode.EXAM) stringResource(R.string.examquiz_5c6c0cf5) else stringResource(R.string.examquiz_bb248c89),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -172,7 +175,7 @@ fun ExamQuiz(
                             }
                         ) {
                             Text(
-                                text = if (question.multi) "多选" else "单选",
+                                text = if (question.multi) stringResource(R.string.examquiz_2863cbba) else stringResource(R.string.examquiz_e48c3f02),
                                 style = MaterialTheme.typography.labelMedium,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                 color = if (question.multi) {
@@ -183,7 +186,7 @@ fun ExamQuiz(
                             )
                         }
                         Text(
-                            text = "题号 ${question.id} · 难度 ${question.difficulty}",
+                            text = stringResource(R.string.examquiz_2e07a444, question.id, question.difficulty),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 8.dp)
@@ -196,7 +199,7 @@ fun ExamQuiz(
                     )
                     if (question.multi) {
                         Text(
-                            text = "多选题：漏选、少选、多选均算错，必须与答案完全一致。",
+                            text = stringResource(R.string.examquiz_bfd3d298),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.error,
                             modifier = Modifier.padding(top = 8.dp)
@@ -211,7 +214,7 @@ fun ExamQuiz(
                         ) {
                             Image(
                                 bitmap = bitmap,
-                                contentDescription = "题号 ${question.sourceId} 的附图",
+                                contentDescription = stringResource(R.string.examquiz_5a10c9c5, question.sourceId),
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -254,21 +257,19 @@ fun ExamQuiz(
                                     contentDescription = null
                                 )
                                 Text(
-                                    text = if (correct) "回答正确" else "回答错误",
+                                    text = if (correct) stringResource(R.string.examquiz_bec1e9cd) else stringResource(R.string.examquiz_1955d234),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier.padding(start = 6.dp)
                                 )
                             }
                             Text(
-                                text = "正确答案：${question.answer}　你的选择：${
-                                    if (selected.isEmpty()) "未选" else selected.sorted().map { ('A' + it) }.joinToString("")
-                                }",
+                                text = stringResource(R.string.examquiz_a66f0c34, question.answer, if (selected.isEmpty()) stringResource(R.string.examquiz_bda2317f) else selected.sorted().map { ('A' + it) }.joinToString("")),
                                 style = MaterialTheme.typography.bodySmall,
                                 modifier = Modifier.padding(top = 6.dp)
                             )
                             Text(
-                                text = "章节 ${question.chapter} · 原编号 ${question.sourceId} · 已计入艾宾浩斯复习计划",
+                                text = stringResource(R.string.examquiz_9913e26f, question.chapter, question.sourceId),
                                 style = MaterialTheme.typography.labelSmall,
                                 modifier = Modifier.padding(top = 4.dp)
                             )
@@ -290,9 +291,9 @@ fun ExamQuiz(
                     )
                     Text(
                         text = if (session.mode == ExamMode.EXAM) {
-                            "已作答 ${session.questions.size - unanswered} / ${session.questions.size}，交卷后统一判分"
+                            stringResource(R.string.examquiz_d2862585, session.questions.size - unanswered, session.questions.size)
                         } else {
-                            "练习模式即时判题，答题结果会更新复习计划"
+                            stringResource(R.string.examquiz_bf485154)
                         },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -315,21 +316,21 @@ fun ExamQuiz(
                     onClick = { viewModel.previous() },
                     enabled = session.index > 0,
                     shape = AppShapes.small
-                ) { Text(text = "上一题") }
+                ) { Text(text = stringResource(R.string.examquiz_bd45df1d)) }
 
                 if (session.mode == ExamMode.EXAM) {
                     Button(
                         onClick = { showSubmit = true },
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small
-                    ) { Text(text = "交卷") }
+                    ) { Text(text = stringResource(R.string.examquiz_bd66a7e2)) }
                 } else if (!isRevealed && question.multi) {
                     Button(
                         onClick = { viewModel.confirmCurrent() },
                         modifier = Modifier.weight(1f),
                         shape = AppShapes.small,
                         enabled = selected.isNotEmpty()
-                    ) { Text(text = "确认答案") }
+                    ) { Text(text = stringResource(R.string.examquiz_f6d8c6ed)) }
                 } else {
                     Spacer(modifier = Modifier.weight(1f))
                 }
@@ -338,7 +339,7 @@ fun ExamQuiz(
                     onClick = { viewModel.next() },
                     shape = AppShapes.small
                 ) {
-                    Text(text = if (session.index == session.questions.lastIndex) "完成" else "下一题")
+                    Text(text = if (session.index == session.questions.lastIndex) stringResource(R.string.examquiz_9a2dfd0e) else stringResource(R.string.examquiz_2d42f3b0))
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                         contentDescription = null,
@@ -352,21 +353,21 @@ fun ExamQuiz(
     if (showSubmit) {
         AlertDialog(
             onDismissRequest = { showSubmit = false },
-            title = { Text(text = "确认交卷？") },
+            title = { Text(text = stringResource(R.string.examquiz_8cb482cb)) },
             text = {
                 Text(
                     text = if (unanswered > 0) {
-                        "还有 $unanswered 题未作答，交卷后不能修改，这些题将按错误处理。"
+                        stringResource(R.string.examquiz_9e814749, unanswered)
                     } else {
-                        "全部题目已作答，交卷后统一判分。"
+                        stringResource(R.string.examquiz_2c4068d8)
                     }
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showSubmit = false; viewModel.submit() }) { Text(text = "交卷") }
+                TextButton(onClick = { showSubmit = false; viewModel.submit() }) { Text(text = stringResource(R.string.examquiz_bd66a7e2)) }
             },
             dismissButton = {
-                TextButton(onClick = { showSubmit = false }) { Text(text = "再检查一下") }
+                TextButton(onClick = { showSubmit = false }) { Text(text = stringResource(R.string.examquiz_49c11731)) }
             }
         )
     }
@@ -434,7 +435,7 @@ private fun ExamOptionRow(
                 )
                 if (correct == true) {
                     Text(
-                        text = "正确选项",
+                        text = stringResource(R.string.examquiz_87dda363),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                         modifier = Modifier.padding(top = 2.dp)

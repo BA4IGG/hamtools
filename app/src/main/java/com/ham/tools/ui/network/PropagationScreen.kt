@@ -34,6 +34,9 @@ import com.ham.tools.ui.theme.AppShapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 传播指数：太阳活动快照 + HF 波段经验评估。
@@ -46,7 +49,7 @@ fun PropagationScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var snapshot by remember { mutableStateOf(SolarModel.FALLBACK) }
     var loading by remember { mutableStateOf(false) }
     var status by rememberSaveable {
-        mutableStateOf("当前为内置典型值（非实时观测），可点击刷新尝试获取公开实时数据")
+        mutableStateOf(AppStrings.get(R.string.propagationscreen_c3506268))
     }
     val scope = rememberCoroutineScope()
     val client = remember { HamDataClient() }
@@ -58,9 +61,9 @@ fun PropagationScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             val result = withContext(Dispatchers.IO) { client.fetchSolar() }
             if (result != null) {
                 snapshot = result
-                status = "已获取实时数据 · ${result.source}"
+                status = AppStrings.get(R.string.propagationscreen_23e3202b, result.source)
             } else {
-                status = "在线数据源暂不可用（可能需要联网或数据源维护），已保留内置典型值"
+                status = AppStrings.get(R.string.propagationscreen_c4c1f821)
             }
             loading = false
         }
@@ -68,16 +71,16 @@ fun PropagationScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
     val forecast = remember(snapshot) { SolarModel.forecast(snapshot.sfi, snapshot.kp) }
 
-    ToolScaffold(title = "传播指数", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.propagationscreen_e3b0ff2b), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            StatusBanner(text = status, warning = status.contains("不可用"))
+            StatusBanner(text = status, warning = status.contains(stringResource(R.string.propagationscreen_781ff572)))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ActionButton(
-                    text = if (loading) "获取中…" else "刷新实时数据",
+                    text = if (loading) stringResource(R.string.propagationscreen_f568cefc) else stringResource(R.string.propagationscreen_79f9c6d1),
                     onClick = { refresh() },
                     modifier = Modifier.weight(1f),
                     enabled = !loading
@@ -87,16 +90,16 @@ fun PropagationScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            SectionLabel(text = "太阳与地磁活动")
+            SectionLabel(text = stringResource(R.string.propagationscreen_7d71c1c2))
             InfoSurface(title = snapshot.source) {
-                KeyValueRow(label = "太阳通量 SFI", value = "${snapshot.sfi} sfu")
-                KeyValueRow(label = "行星 K 指数", value = "${snapshot.kp} · ${SolarModel.kpDescription(snapshot.kp)}")
-                KeyValueRow(label = "A 指数", value = "${snapshot.aIndex}")
-                KeyValueRow(label = "太阳黑子数", value = "${snapshot.sunspots}")
-                KeyValueRow(label = "数据时间", value = snapshot.updatedAt)
+                KeyValueRow(label = stringResource(R.string.propagationscreen_3072c044), value = "${snapshot.sfi} sfu")
+                KeyValueRow(label = stringResource(R.string.propagationscreen_5c9d1354), value = "${snapshot.kp} · ${SolarModel.kpDescription(snapshot.kp)}")
+                KeyValueRow(label = stringResource(R.string.propagationscreen_7c4ad960), value = "${snapshot.aIndex}")
+                KeyValueRow(label = stringResource(R.string.propagationscreen_2a1bdd01), value = "${snapshot.sunspots}")
+                KeyValueRow(label = stringResource(R.string.propagationscreen_afa045b2), value = snapshot.updatedAt)
             }
 
-            SectionLabel(text = "HF 波段评估")
+            SectionLabel(text = stringResource(R.string.propagationscreen_9116dd33))
             forecast.forEach { item ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -127,7 +130,7 @@ fun PropagationScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             NoteCard(
-                text = "波段评估是基于 SFI 与 Kp 的经验估算，不是电离层实测预报。真实开通还取决于昼夜、季节、路径、太阳高度角与天线条件，请结合实测通联判断。"
+                text = stringResource(R.string.propagationscreen_f2782080)
             )
         }
     }

@@ -2,6 +2,7 @@ package com.ham.tools
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import com.ham.tools.data.onboarding.ONBOARDING_ACCENTS
 import com.ham.tools.materialcolor.utilities.Hct
 import com.ham.tools.ui.theme.DEFAULT_ACCENT_SEED
 import com.ham.tools.ui.theme.M3Variant
@@ -64,6 +65,22 @@ class M3ColorSchemeTest {
         val dark = scheme(DEFAULT_ACCENT_SEED.toLong() and 0xFFFFFFFFL, dark = true)
         assertEquals(0xFF8FCFF3.toInt(), dark.primary.toArgb())
         assertEquals(0xFF0F1417.toInt(), dark.surface.toArgb())
+    }
+
+    @Test
+    fun onboardingPresets_keepSeedHueInDefaultScheme() {
+        // 引导页选色必须所见即所得：默认方案的 primary 色相不能偏离种子色
+        for (accent in ONBOARDING_ACCENTS) {
+            val scheme = m3ColorScheme(accent.seedArgb, dark = false)
+            val seedHue = Hct.fromInt(accent.seedArgb).hue
+            val primaryHue = Hct.fromInt(scheme.primary.toArgb()).hue
+            val rawDiff = kotlin.math.abs(seedHue - primaryHue)
+            val diff = minOf(rawDiff, 360.0 - rawDiff)
+            assertTrue(
+                "${accent.key}: seedHue=$seedHue primaryHue=$primaryHue",
+                diff <= 15.0
+            )
+        }
     }
 
     @Test

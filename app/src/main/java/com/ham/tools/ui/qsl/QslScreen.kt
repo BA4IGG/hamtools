@@ -64,9 +64,15 @@ import com.ham.tools.data.remote.UserSession
 import com.ham.tools.ui.components.HamTopBar
 import com.ham.tools.ui.components.StatusBanner
 import com.ham.tools.ui.theme.AppShapes
+import com.ham.tools.util.AppStrings
 
 private val QSL_MODES = listOf(QslMode.PAPER, QslMode.EQSL)
-private val QSL_SECTIONS = listOf("我的资料", "发起交换", "交换记录", "台站名录")
+private val QSL_SECTIONS = listOf(
+    R.string.qsl_tab_profile,
+    R.string.qsl_tab_exchange,
+    R.string.qsl_tab_records,
+    R.string.qsl_tab_directory
+)
 
 /**
  * QSL 卡片交换板块（底部 Dock 第 2 页，紧邻主页，不在工具集里注册）。
@@ -167,7 +173,7 @@ fun QslScreen(
                         IconButton(onClick = { viewModel.refresh() }) {
                             Icon(
                                 imageVector = Icons.Filled.Refresh,
-                                contentDescription = "刷新"
+                                contentDescription = stringResource(R.string.qslscreen_50d016c0)
                             )
                         }
                     }
@@ -219,7 +225,7 @@ fun QslScreen(
                         Tab(
                             selected = sectionIndex == index,
                             onClick = { sectionIndex = index },
-                            text = { Text(text = label, style = MaterialTheme.typography.labelMedium) }
+                            text = { Text(text = stringResource(label), style = MaterialTheme.typography.labelMedium) }
                         )
                     }
                 }
@@ -244,13 +250,13 @@ fun QslScreen(
                         ) {
                             if (state.demo) {
                                 StatusBanner(
-                                    text = "本地演示模式：服务端尚未部署 QSL 接口，下面的 EXAMPLE 呼号与交换记录都只是演示数据，" +
-                                        "不会发送给任何其他用户，退出 App 后不保存。",
+                                    text = stringResource(R.string.qslscreen_59e73c24) +
+                                        stringResource(R.string.qslscreen_679d6fed),
                                     warning = true
                                 )
                             } else {
                                 StatusBanner(
-                                    text = "已连接 ${session.profile.callsign} 的账号 · 交换记录保存在你自己的服务器账号下"
+                                    text = stringResource(R.string.qslscreen_738ee568, session.profile.callsign)
                                 )
                             }
                             QslOverview(state.summary)
@@ -309,8 +315,8 @@ fun QslScreen(
 
                     item {
                         Text(
-                            text = "QSL 交换需要联网；纸质交换会涉及双方邮寄地址，请自行判断风险。" +
-                                "本 App 不集成第三方推送，新申请由前台轮询 / 后台周期检查后在本机发出通知。",
+                            text = stringResource(R.string.qslscreen_194a2b00) +
+                                stringResource(R.string.qslscreen_d89c6dd7),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -332,11 +338,11 @@ fun QslScreen(
                 showRationale = false
                 permissionAsked = true
             },
-            title = { Text(text = "开启交换申请通知？") },
+            title = { Text(text = stringResource(R.string.qslscreen_351883fe)) },
             text = {
                 Text(
-                    text = "当别人向你发起 QSL 卡片交换申请时，App 会在本机发一条通知提醒你及时处理。" +
-                        "演示模式或服务端未部署时不会发任何交换通知。你也可以稍后在这一页手动开启或关闭。"
+                    text = stringResource(R.string.qslscreen_3427d901) +
+                        stringResource(R.string.qslscreen_6adbbd7c)
                 )
             },
             confirmButton = {
@@ -348,13 +354,13 @@ fun QslScreen(
                     } else {
                         QslNotifier.notifyDemoTest(context)
                     }
-                }) { Text(text = "开启通知") }
+                }) { Text(text = stringResource(R.string.qslscreen_4ae78286)) }
             },
             dismissButton = {
                 TextButton(onClick = {
                     showRationale = false
                     permissionAsked = true
-                }) { Text(text = "暂不开启") }
+                }) { Text(text = stringResource(R.string.qslscreen_a0b13c03)) }
             }
         )
     }
@@ -384,19 +390,19 @@ private fun QslLoginGate(onLoginClick: () -> Unit, modifier: Modifier = Modifier
                     tint = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = "QSL 交换需要登录",
+                    text = stringResource(R.string.qslscreen_6282dae4),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = "卡片交换会记录双方呼号、通联信息与邮寄地址，" +
-                        "必须使用账号才能确认身份、保存你的交换历史。",
+                    text = stringResource(R.string.qslscreen_c98be9b9) +
+                        stringResource(R.string.qslscreen_818cd003),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                     textAlign = TextAlign.Center
                 )
                 Button(onClick = onLoginClick, shape = AppShapes.medium) {
-                    Text(text = "登录 / 注册")
+                    Text(text = stringResource(R.string.qslscreen_5c4a3112))
                 }
             }
         }
@@ -405,14 +411,14 @@ private fun QslLoginGate(onLoginClick: () -> Unit, modifier: Modifier = Modifier
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Text(
-                text = "登录后可以使用：",
+                text = stringResource(R.string.qslscreen_dd2d413d),
                 style = MaterialTheme.typography.titleSmall
             )
             listOf(
-                "纸质卡片交换：申请 → 接受 → 寄出 → 确认收到",
-                "eQSL 电子卡片交换：接受即互换卡片图，无需邮寄",
-                "填写 QSL 名片、上传卡片图片、查找可交换台站",
-                "完整的交换历史与统计，以及新申请通知"
+                stringResource(R.string.qslscreen_87ad0347),
+                stringResource(R.string.qslscreen_9d55f284),
+                stringResource(R.string.qslscreen_47b6049e),
+                stringResource(R.string.qslscreen_8b1d720c)
             ).forEach { item ->
                 Text(
                     text = "· $item",
@@ -433,16 +439,16 @@ private fun QslOverview(summary: com.ham.tools.data.qsl.QslSummary) {
     ) {
         Column(modifier = Modifier.padding(10.dp)) {
             Text(
-                text = "交换概览",
+                text = stringResource(R.string.qslscreen_0994a2a4),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
             )
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                QslStatTile("待处理", summary.incoming, Modifier.weight(1f), highlight = summary.incoming > 0)
-                QslStatTile("我发出", summary.outgoing, Modifier.weight(1f))
-                QslStatTile("已完成", summary.completed, Modifier.weight(1f))
-                QslStatTile("纸质", summary.paper, Modifier.weight(1f))
+                QslStatTile(stringResource(R.string.qslscreen_9d3fe5a3), summary.incoming, Modifier.weight(1f), highlight = summary.incoming > 0)
+                QslStatTile(stringResource(R.string.qslscreen_0103ddfb), summary.outgoing, Modifier.weight(1f))
+                QslStatTile(stringResource(R.string.qslscreen_7daaf72e), summary.completed, Modifier.weight(1f))
+                QslStatTile(stringResource(R.string.qslscreen_19362e62), summary.paper, Modifier.weight(1f))
                 QslStatTile("eQSL", summary.eqsl, Modifier.weight(1f))
             }
         }
@@ -487,7 +493,7 @@ private fun QslNotificationCard(
                     .padding(horizontal = 10.dp)
             ) {
                 Text(
-                    text = if (enabled) "交换申请通知已开启" else "通知未开启",
+                    text = if (enabled) stringResource(R.string.qslscreen_7bf810c5) else stringResource(R.string.qslscreen_2c456e1d),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (enabled) {
                         MaterialTheme.colorScheme.onSecondaryContainer
@@ -497,9 +503,9 @@ private fun QslNotificationCard(
                 )
                 Text(
                     text = if (demo) {
-                        "演示模式不会发送交换通知，可先发一条测试通知看看效果"
+                        stringResource(R.string.qslscreen_5e2b6778)
                     } else {
-                        "有新申请时在本机提醒；不是服务器主动推送"
+                        stringResource(R.string.qslscreen_2190c04a)
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = if (enabled) {
@@ -510,10 +516,10 @@ private fun QslNotificationCard(
                 )
             }
                 if (!enabled) {
-                    TextButton(onClick = onEnable) { Text(text = "开启") }
+                    TextButton(onClick = onEnable) { Text(text = stringResource(R.string.qslscreen_46ef79c0)) }
                 } else {
                     FilledTonalButton(onClick = onTest, shape = AppShapes.small) {
-                        Text(text = "测试", style = MaterialTheme.typography.labelSmall)
+                        Text(text = stringResource(R.string.qslscreen_b104e777), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
@@ -522,7 +528,7 @@ private fun QslNotificationCard(
                     onClick = onOpenSettings,
                     modifier = Modifier.padding(start = 4.dp)
                 ) {
-                    Text(text = "去系统设置开启", style = MaterialTheme.typography.labelSmall)
+                    Text(text = stringResource(R.string.qslscreen_3772c221), style = MaterialTheme.typography.labelSmall)
                 }
             }
         }

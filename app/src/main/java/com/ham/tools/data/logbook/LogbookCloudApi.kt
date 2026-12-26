@@ -10,6 +10,8 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 云同步失败原因；界面必须照实区分「没部署」「没登录」「网络不通」「数据太大」。 */
 enum class LogbookSyncError {
@@ -59,7 +61,7 @@ class LogbookCloudApi(
         if (bytes > MAX_PAYLOAD_CHARS) {
             return LogbookCloudResult.Failure(
                 LogbookSyncError.TOO_LARGE,
-                "日志体积超过 2 MB，请先用 ADIF 导出备份，再精简记录"
+                AppStrings.get(R.string.logbookcloudapi_fd8c5ce7)
             )
         }
         return execute(
@@ -82,26 +84,26 @@ class LogbookCloudApi(
         } catch (_: IOException) {
             return@withContext LogbookCloudResult.Failure(
                 LogbookSyncError.NETWORK,
-                "连不上服务器或请求超时"
+                AppStrings.get(R.string.logbookcloudapi_8f2ab492)
             )
         }
         val body = response.use { it.body?.string().orEmpty() }
         if (response.code == 404) {
             return@withContext LogbookCloudResult.Failure(
                 LogbookSyncError.NOT_DEPLOYED,
-                "服务端尚未部署通联日志接口"
+                AppStrings.get(R.string.logbookcloudapi_b7fa31b3)
             )
         }
         if (response.code == 401) {
             return@withContext LogbookCloudResult.Failure(
                 LogbookSyncError.AUTH,
-                "登录状态已失效，请重新登录"
+                AppStrings.get(R.string.logbookcloudapi_a272626a)
             )
         }
         if (response.code == 413) {
             return@withContext LogbookCloudResult.Failure(
                 LogbookSyncError.TOO_LARGE,
-                "服务端拒绝接收：日志体积超过上限"
+                AppStrings.get(R.string.logbookcloudapi_fd48e442)
             )
         }
         if (!response.isSuccessful) {
@@ -110,7 +112,7 @@ class LogbookCloudApi(
             }.getOrDefault("")
             return@withContext LogbookCloudResult.Failure(
                 LogbookSyncError.SERVER,
-                message.ifBlank { "服务器返回 ${response.code}" }
+                message.ifBlank { AppStrings.get(R.string.logbookcloudapi_3c323cba, response.code) }
             )
         }
         val value = try {

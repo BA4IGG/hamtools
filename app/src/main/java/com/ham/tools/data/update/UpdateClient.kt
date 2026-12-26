@@ -5,6 +5,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 import java.util.concurrent.TimeUnit
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 private sealed interface HttpResult {
     data class Ok(val body: String) : HttpResult
@@ -99,6 +101,6 @@ class UpdateClient {
 
     companion object {
         const val SOURCE_API = "GitHub Releases API"
-        const val SOURCE_ATOM = "GitHub Releases Atom（备用源 · 通道未标注）"
+        val SOURCE_ATOM = AppStrings.get(R.string.updateclient_9e656261)
     }
 }

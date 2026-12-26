@@ -6,8 +6,6 @@
    See https://developer.android.com/about/versions/12/backup-restore
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <!-- 引导完成标记与安装指纹属于本次安装的激活状态，不随备份恢复到新安装 -->
+    <exclude domain="sharedpref" path="ham_onboarding.xml" />
 </full-backup-content>

@@ -1,6 +1,8 @@
 package com.ham.tools.data.dmrid
 
 import org.json.JSONObject
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * DMR ID 查询的纯 JVM 解析层。
@@ -55,10 +57,10 @@ object DmrIdParser {
      */
     fun parse(body: String?, query: String, source: String): DmrLookup {
         if (body.isNullOrBlank()) {
-            return DmrLookup.Failed(DmrFailure.NETWORK, "没有收到上游响应")
+            return DmrLookup.Failed(DmrFailure.NETWORK, AppStrings.get(R.string.dmridparser_938fe959))
         }
         val root = runCatching { JSONObject(body) }.getOrElse {
-            return DmrLookup.Failed(DmrFailure.PARSE, "上游返回的不是有效 JSON")
+            return DmrLookup.Failed(DmrFailure.PARSE, AppStrings.get(R.string.dmridparser_7661c257))
         }
         // 服务端代理可能用 200 + error 结构表达上游故障；不能误判成「未登记」
         val errorCode = root.optString("error", "").ifBlank { null }
@@ -73,7 +75,7 @@ object DmrIdParser {
             return DmrLookup.NotFound(query, source)
         }
         val record = runCatching { results.getJSONObject(0) }.getOrElse {
-            return DmrLookup.Failed(DmrFailure.PARSE, "上游记录格式异常")
+            return DmrLookup.Failed(DmrFailure.PARSE, AppStrings.get(R.string.dmridparser_90b17566))
         }
 
         fun field(vararg keys: String): String? {
@@ -85,7 +87,7 @@ object DmrIdParser {
         }
 
         val callsign = field("callsign", "call")
-            ?: return DmrLookup.Failed(DmrFailure.PARSE, "上游记录缺少呼号字段")
+            ?: return DmrLookup.Failed(DmrFailure.PARSE, AppStrings.get(R.string.dmridparser_259646ab))
         val user = DmrUser(
             id = field("id", "dmr_id", "radio_id") ?: query,
             callsign = callsign,

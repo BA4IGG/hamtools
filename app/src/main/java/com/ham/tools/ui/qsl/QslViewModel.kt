@@ -22,6 +22,8 @@ import com.ham.tools.data.qsl.QslSummary
 import com.ham.tools.data.remote.UserSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 data class QslUiState(
     val loading: Boolean = true,
@@ -39,31 +41,31 @@ data class QslUiState(
 fun QslErrorCode.humanMessage(detail: String): String {
     if (detail.isNotBlank()) return detail
     return when (this) {
-        QslErrorCode.NO_TOKEN, QslErrorCode.TOKEN_EXPIRED -> "登录状态已失效，请重新登录"
-        QslErrorCode.NO_USER -> "账号不存在，请重新登录"
-        QslErrorCode.NETWORK -> "连不上服务器，请检查网络后重试"
-        QslErrorCode.BAD_RESPONSE -> "服务器返回了无法识别的数据"
-        QslErrorCode.NOT_DEPLOYED -> "服务端尚未部署 QSL 接口，当前为本地演示"
-        QslErrorCode.INVALID_FIELD -> "填写内容格式不正确"
-        QslErrorCode.INVALID_ID -> "交换编号不正确，请刷新后重试"
-        QslErrorCode.INVALID_ACTION -> "不支持该操作，请升级 App 后重试"
-        QslErrorCode.INVALID_EMAIL -> "邮箱格式不正确"
-        QslErrorCode.INVALID_GRID -> "网格格式不正确，应形如 OM89"
-        QslErrorCode.INVALID_CALLSIGN -> "对方呼号格式不正确"
-        QslErrorCode.INVALID_MODE -> "交换方式不正确"
-        QslErrorCode.INVALID_IMAGE -> "仅支持 JPG / PNG / WebP 图片"
-        QslErrorCode.IMAGE_TOO_LARGE -> "图片不能超过 5 MB"
-        QslErrorCode.SELF_EXCHANGE -> "不能和自己交换卡片"
-        QslErrorCode.DUPLICATE_EXCHANGE -> "这次通联已有一条交换记录"
-        QslErrorCode.PEER_NOT_REGISTERED -> "对方尚未注册，可选择「仅记录到历史」"
-        QslErrorCode.PEER_NOT_AVAILABLE -> "对方未开放该交换方式，可选择「仅记录到历史」"
-        QslErrorCode.UNREGISTERED_PEER -> "对方未注册，没有可查询的邮寄信息"
-        QslErrorCode.FORBIDDEN -> "无权执行该操作"
-        QslErrorCode.NOT_ACCEPTED -> "对方接受交换后才能查看邮寄信息"
-        QslErrorCode.INVALID_TRANSITION -> "当前状态不支持该操作，请刷新后重试"
-        QslErrorCode.NOT_FOUND, QslErrorCode.CARD_NOT_FOUND -> "图片不存在，请刷新后重试"
-        QslErrorCode.EXCHANGE_NOT_FOUND -> "交换记录不存在，请刷新后重试"
-        QslErrorCode.SERVER_ERROR -> "服务器开小差了，请稍后重试"
+        QslErrorCode.NO_TOKEN, QslErrorCode.TOKEN_EXPIRED -> AppStrings.get(R.string.qslviewmodel_a272626a)
+        QslErrorCode.NO_USER -> AppStrings.get(R.string.qslviewmodel_22df75b2)
+        QslErrorCode.NETWORK -> AppStrings.get(R.string.qslviewmodel_77924772)
+        QslErrorCode.BAD_RESPONSE -> AppStrings.get(R.string.qslviewmodel_b3800956)
+        QslErrorCode.NOT_DEPLOYED -> AppStrings.get(R.string.qslviewmodel_ad3904ea)
+        QslErrorCode.INVALID_FIELD -> AppStrings.get(R.string.qslviewmodel_6811d2e1)
+        QslErrorCode.INVALID_ID -> AppStrings.get(R.string.qslviewmodel_43328e5a)
+        QslErrorCode.INVALID_ACTION -> AppStrings.get(R.string.qslviewmodel_2dcf05a4)
+        QslErrorCode.INVALID_EMAIL -> AppStrings.get(R.string.qslviewmodel_266c3708)
+        QslErrorCode.INVALID_GRID -> AppStrings.get(R.string.qslviewmodel_36202aff)
+        QslErrorCode.INVALID_CALLSIGN -> AppStrings.get(R.string.qslviewmodel_ef29d765)
+        QslErrorCode.INVALID_MODE -> AppStrings.get(R.string.qslviewmodel_adebbf39)
+        QslErrorCode.INVALID_IMAGE -> AppStrings.get(R.string.qslviewmodel_f35af1ba)
+        QslErrorCode.IMAGE_TOO_LARGE -> AppStrings.get(R.string.qslviewmodel_b705ba50)
+        QslErrorCode.SELF_EXCHANGE -> AppStrings.get(R.string.qslviewmodel_5329ae5e)
+        QslErrorCode.DUPLICATE_EXCHANGE -> AppStrings.get(R.string.qslviewmodel_9b57facb)
+        QslErrorCode.PEER_NOT_REGISTERED -> AppStrings.get(R.string.qslviewmodel_021275f2)
+        QslErrorCode.PEER_NOT_AVAILABLE -> AppStrings.get(R.string.qslviewmodel_44e99ad0)
+        QslErrorCode.UNREGISTERED_PEER -> AppStrings.get(R.string.qslviewmodel_7dfc1e5e)
+        QslErrorCode.FORBIDDEN -> AppStrings.get(R.string.qslviewmodel_da55c55e)
+        QslErrorCode.NOT_ACCEPTED -> AppStrings.get(R.string.qslviewmodel_eee27acf)
+        QslErrorCode.INVALID_TRANSITION -> AppStrings.get(R.string.qslviewmodel_a81fee5b)
+        QslErrorCode.NOT_FOUND, QslErrorCode.CARD_NOT_FOUND -> AppStrings.get(R.string.qslviewmodel_a98c6ab6)
+        QslErrorCode.EXCHANGE_NOT_FOUND -> AppStrings.get(R.string.qslviewmodel_edd08c0d)
+        QslErrorCode.SERVER_ERROR -> AppStrings.get(R.string.qslviewmodel_d187ea61)
     }
 }
 
@@ -126,7 +128,7 @@ class QslViewModel(application: Application) : AndroidViewModel(application) {
         when (result) {
             is QslResult.Success -> {
                 onSuccess(result.value)
-                state = state.copy(error = null, message = if (result.demo) "$message（演示）" else message)
+                state = state.copy(error = null, message = if (result.demo) AppStrings.get(R.string.qslviewmodel_08324e0a, message) else message)
                 refresh()
             }
             is QslResult.Failure -> state = state.copy(error = result.code.humanMessage(result.message))
@@ -137,7 +139,7 @@ class QslViewModel(application: Application) : AndroidViewModel(application) {
         val repo = repository ?: return
         viewModelScope.launch {
             state = state.copy(error = null)
-            onResult(repo.saveProfile(profile), "资料已保存") {
+            onResult(repo.saveProfile(profile), AppStrings.get(R.string.qslviewmodel_31ca1396)) {
                 state = state.copy(profile = it)
             }
         }
@@ -146,21 +148,21 @@ class QslViewModel(application: Application) : AndroidViewModel(application) {
     fun deleteProfile() {
         val repo = repository ?: return
         viewModelScope.launch {
-            onResult(repo.deleteMe(), "QSL 资料与交换记录已删除")
+            onResult(repo.deleteMe(), AppStrings.get(R.string.qslviewmodel_cc31dccd))
         }
     }
 
     fun uploadCard(mode: com.ham.tools.data.qsl.QslMode, bytes: ByteArray, mime: String) {
         val repo = repository ?: return
         viewModelScope.launch {
-            onResult(repo.uploadCard(mode, bytes, mime), "卡片图片已上传")
+            onResult(repo.uploadCard(mode, bytes, mime), AppStrings.get(R.string.qslviewmodel_08d2694c))
         }
     }
 
     fun deleteCard(id: Long) {
         val repo = repository ?: return
         viewModelScope.launch {
-            onResult(repo.deleteCard(id), "卡片已删除")
+            onResult(repo.deleteCard(id), AppStrings.get(R.string.qslviewmodel_315da0e6))
         }
     }
 
@@ -172,7 +174,7 @@ class QslViewModel(application: Application) : AndroidViewModel(application) {
                     onDone(true)
                     state = state.copy(
                         error = null,
-                        message = if (result.demo) "已记录（演示）" else "交换申请已发送"
+                        message = if (result.demo) AppStrings.get(R.string.qslviewmodel_bec32668) else AppStrings.get(R.string.qslviewmodel_fb2227cc)
                     )
                     // 真实创建成功才回写日志；演示模式的 id 是本地假数据，不写关联
                     if (!result.demo) linkLogbook(draft, result.value.id)
@@ -220,7 +222,7 @@ class QslViewModel(application: Application) : AndroidViewModel(application) {
 
     fun actOnExchange(id: Long, action: String) {        val repo = repository ?: return
         viewModelScope.launch {
-            onResult(repo.actOnExchange(id, action), "操作已完成")
+            onResult(repo.actOnExchange(id, action), AppStrings.get(R.string.qslviewmodel_ccd76124))
         }
     }
 

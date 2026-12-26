@@ -44,6 +44,9 @@ import com.ham.tools.ui.theme.AppShapes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 private fun dayTime(at: Long): String =
     SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(Date(at))
@@ -53,7 +56,7 @@ private fun shortDay(at: Long): String =
 
 private fun modeLabel(mode: String): String = runCatching {
     ExamMode.valueOf(mode).label
-}.getOrDefault("练习")
+}.getOrDefault(AppStrings.get(R.string.examhistory_2f21e927))
 
 /**
  * 模拟考试历史：分数趋势折线图、最近成绩柱状图、关键指标与逐次详情。
@@ -91,14 +94,14 @@ fun ExamHistoryView(
     ) {
         item {
             Text(
-                text = "每次交卷自动记录成绩、用时与错题题号；图表按得分率绘制，A/B/C 可放在同一张图上比较。",
+                text = stringResource(R.string.examhistory_39c59b10),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
         item {
-            ExamSectionCard(title = "筛选") {
+            ExamSectionCard(title = stringResource(R.string.examhistory_e53edcfe)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -116,7 +119,7 @@ fun ExamHistoryView(
                             onClick = { levelFilter = level }
                         ) {
                             Text(
-                                text = level?.name ?: "全部",
+                                text = level?.name ?: stringResource(R.string.examhistory_41f1e30e),
                                 style = MaterialTheme.typography.labelLarge,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(vertical = 10.dp),
@@ -130,46 +133,46 @@ fun ExamHistoryView(
                     }
                 }
                 TextButton(onClick = { onlyExam = !onlyExam }) {
-                    Text(text = if (onlyExam) "仅模拟考试（点此切换为全部练习）" else "全部练习记录（点此只看模拟考试）")
+                    Text(text = if (onlyExam) stringResource(R.string.examhistory_e8f7fafa) else stringResource(R.string.examhistory_dc947b09))
                 }
             }
         }
 
         item {
-            ExamSectionCard(title = "关键指标", subtitle = "基于当前筛选的 ${stats.count} 次记录") {
+            ExamSectionCard(title = stringResource(R.string.examhistory_c6d89023), subtitle = stringResource(R.string.examhistory_7774fda0, stats.count)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ExamStatChip("合格率", "${(stats.passRate * 100).toInt()}%", Modifier.weight(1f))
-                    ExamStatChip("平均得分", "%.1f".format(stats.averageScore), Modifier.weight(1f))
-                    ExamStatChip("最高得分", "${stats.bestScore}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhistory_7b6ada0a), "${(stats.passRate * 100).toInt()}%", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhistory_d748f233), "%.1f".format(stats.averageScore), Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhistory_277cc4a6), "${stats.bestScore}", Modifier.weight(1f))
                 }
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ExamStatChip("最近得分", "${stats.latestScore}", Modifier.weight(1f))
-                    ExamStatChip("平均得分率", "${(stats.averageRatio * 100).toInt()}%", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhistory_03a443b0), "${stats.latestScore}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examhistory_5fd99ddd), "${(stats.averageRatio * 100).toInt()}%", Modifier.weight(1f))
                     ExamStatChip(
-                        "平均用时",
-                        if (stats.averageElapsedMillis > 0L) "%.1f 分".format(stats.averageMinutes) else "—",
+                        stringResource(R.string.examhistory_849eea5f),
+                        if (stats.averageElapsedMillis > 0L) stringResource(R.string.examhistory_53ea124b).format(stats.averageMinutes) else "—",
                         Modifier.weight(1f)
                     )
                 }
-                ExamInfoLine("单选正确率", "${(stats.singleAccuracy * 100).toInt()}%（${stats.singleCorrect}/${stats.singleTotal}）")
-                ExamInfoLine("多选正确率", "${(stats.multiAccuracy * 100).toInt()}%（${stats.multiCorrect}/${stats.multiTotal}）")
+                ExamInfoLine(stringResource(R.string.examhistory_5f8fa112), "${(stats.singleAccuracy * 100).toInt()}%（${stats.singleCorrect}/${stats.singleTotal}）")
+                ExamInfoLine(stringResource(R.string.examhistory_f0c2d6bb), "${(stats.multiAccuracy * 100).toInt()}%（${stats.multiCorrect}/${stats.multiTotal}）")
             }
         }
 
         item {
             ExamSectionCard(
-                title = "分数趋势",
-                subtitle = "按时间正序的最近 ${stats.trend.size} 次 · 虚线为合格线"
+                title = stringResource(R.string.examhistory_3c9dbc0a),
+                subtitle = stringResource(R.string.examhistory_5086c5d9, stats.trend.size)
             ) {
                 if (stats.trend.isEmpty()) {
                     Text(
-                        text = "当前筛选下还没有记录，先去做一次模拟考试吧。",
+                        text = stringResource(R.string.examhistory_cf3cea10),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -185,7 +188,7 @@ fun ExamHistoryView(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Text(
-                            text = "合格线 ${(passRatio * 100).toInt()}%",
+                            text = stringResource(R.string.examhistory_c1577b42, (passRatio * 100).toInt()),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -200,10 +203,10 @@ fun ExamHistoryView(
         }
 
         item {
-            ExamSectionCard(title = "最近成绩", subtitle = "柱高为得分率，柱上数字为答对题数") {
+            ExamSectionCard(title = stringResource(R.string.examhistory_13150076), subtitle = stringResource(R.string.examhistory_ca789102)) {
                 if (records.isEmpty()) {
                     Text(
-                        text = "暂无成绩记录。",
+                        text = stringResource(R.string.examhistory_0556238e),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -215,7 +218,7 @@ fun ExamHistoryView(
 
         item {
             Text(
-                text = "逐次记录（${records.size}）",
+                text = stringResource(R.string.examhistory_82fd74ed, records.size),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
@@ -224,7 +227,7 @@ fun ExamHistoryView(
         if (records.isEmpty()) {
             item {
                 Text(
-                    text = "还没有可查看的历史成绩。",
+                    text = stringResource(R.string.examhistory_0dd04568),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp)
@@ -242,45 +245,45 @@ fun ExamHistoryView(
                 onClick = onHome,
                 modifier = Modifier.fillMaxWidth(),
                 shape = AppShapes.small
-            ) { Text(text = "返回练习首页") }
+            ) { Text(text = stringResource(R.string.examhistory_42e2aaad)) }
         }
     }
 
     selected?.let { record ->
         AlertDialog(
             onDismissRequest = { selected = null },
-            title = { Text(text = "${record.level} 类 · ${modeLabel(record.mode)}") },
+            title = { Text(text = stringResource(R.string.examhistory_66d1791c, record.level, modeLabel(record.mode))) },
             text = {
                 Column {
                     Text(
-                        text = "${record.score} / ${record.total} 题 · ${if (record.passed) "合格" else "未合格"}",
+                        text = stringResource(R.string.examhistory_9e37ee7f, record.score, record.total, if (record.passed) stringResource(R.string.examhistory_88bf9121) else stringResource(R.string.examhistory_843b6a2a)),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))
-                    Text(text = "时间：${dayTime(record.at)}")
-                    Text(text = "用时：${formatElapsed(record.elapsedMillis)}")
-                    Text(text = "单选：${record.singleCorrect} / ${record.singleTotal}")
-                    Text(text = "多选：${record.multiCorrect} / ${record.multiTotal}")
-                    Text(text = "错题：${record.wrongIds.size} 题")
-                    if (record.timedOut) Text(text = "考试时间到，系统自动交卷")
+                    Text(text = stringResource(R.string.examhistory_e4788f65, dayTime(record.at)))
+                    Text(text = stringResource(R.string.examhistory_c19838f7, formatElapsed(record.elapsedMillis)))
+                    Text(text = stringResource(R.string.examhistory_a47fa12b, record.singleCorrect, record.singleTotal))
+                    Text(text = stringResource(R.string.examhistory_fed83d19, record.multiCorrect, record.multiTotal))
+                    Text(text = stringResource(R.string.examhistory_4eec1d50, record.wrongIds.size))
+                    if (record.timedOut) Text(text = stringResource(R.string.examhistory_205b03a0))
                     if (record.wrongIds.isNotEmpty()) {
                         Text(
-                            text = "错题题号：${record.wrongIds.take(20).joinToString("、")}" +
-                                if (record.wrongIds.size > 20) " 等" else "",
+                            text = stringResource(R.string.examhistory_81e1873c, record.wrongIds.take(20).joinToString("、")) +
+                                if (record.wrongIds.size > 20) stringResource(R.string.examhistory_888e7555) else "",
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.padding(top = 6.dp)
                         )
                     }
                     Text(
-                        text = "只保存成绩摘要与错题题号，不保存你所选的答案。",
+                        text = stringResource(R.string.examhistory_300a916b),
                         style = MaterialTheme.typography.labelSmall,
                         modifier = Modifier.padding(top = 8.dp)
                     )
                 }
             },
             confirmButton = {
-                TextButton(onClick = { selected = null }) { Text(text = "关闭") }
+                TextButton(onClick = { selected = null }) { Text(text = stringResource(R.string.examhistory_afb01535)) }
             }
         )
     }
@@ -289,7 +292,7 @@ fun ExamHistoryView(
 private fun formatElapsed(millis: Long): String {
     if (millis <= 0L) return "—"
     val seconds = millis / 1_000L
-    return "%d 分 %02d 秒".format(seconds / 60, seconds % 60)
+    return AppStrings.get(R.string.examhistory_c29bcf2d).format(seconds / 60, seconds % 60)
 }
 
 @Composable
@@ -436,18 +439,18 @@ private fun ExamHistoryRow(record: ExamRecord, onClick: () -> Unit) {
             }
             Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(
-                    text = "${record.level} 类 · ${modeLabel(record.mode)}" +
-                        if (record.timedOut) " · 自动交卷" else "",
+                    text = stringResource(R.string.examhistory_66d1791c, record.level, modeLabel(record.mode)) +
+                        if (record.timedOut) stringResource(R.string.examhistory_c8efd347) else "",
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
-                    text = "${dayTime(record.at)} · 用时 ${formatElapsed(record.elapsedMillis)} · 错题 ${record.wrongIds.size}",
+                    text = stringResource(R.string.examhistory_77aaee0b, dayTime(record.at), formatElapsed(record.elapsedMillis), record.wrongIds.size),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Text(
-                text = if (record.passed) "合格" else "未合格",
+                text = if (record.passed) stringResource(R.string.examhistory_88bf9121) else stringResource(R.string.examhistory_843b6a2a),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (record.passed) {
                     MaterialTheme.colorScheme.tertiary

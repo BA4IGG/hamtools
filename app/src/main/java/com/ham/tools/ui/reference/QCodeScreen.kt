@@ -36,6 +36,7 @@ import com.ham.tools.ui.components.SectionLabel
 import com.ham.tools.ui.components.ToolScaffold
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.ui.theme.AppShapes
+import com.ham.tools.util.AppStrings
 
 /**
  * Q 简语与字母解释法。

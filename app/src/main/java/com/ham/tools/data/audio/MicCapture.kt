@@ -18,6 +18,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 解码用的麦克风采集器。
@@ -56,7 +58,7 @@ class MicCapture(private val context: Context) {
     fun start(): Boolean {
         if (_recording.value) return true
         if (!isGranted(context)) {
-            _error.value = "未获得麦克风权限，无法监听；编码、播放与本机自测仍可使用。"
+            _error.value = AppStrings.get(R.string.miccapture_d668af98)
             return false
         }
         _error.value = null
@@ -64,7 +66,7 @@ class MicCapture(private val context: Context) {
             SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT
         )
         if (minBuffer <= 0) {
-            _error.value = "设备不支持 ${SAMPLE_RATE}Hz 单声道采集。"
+            _error.value = AppStrings.get(R.string.miccapture_79c66d4c, SAMPLE_RATE)
             return false
         }
         val source = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -80,29 +82,29 @@ class MicCapture(private val context: Context) {
                 (minBuffer * 2).coerceAtLeast(8192)
             )
         } catch (t: Throwable) {
-            _error.value = "无法初始化麦克风：${t.message ?: "未知错误"}"
+            _error.value = AppStrings.get(R.string.miccapture_4a299ce3, t.message ?: AppStrings.get(R.string.miccapture_18971b47))
             return false
         }
         if (record.state != AudioRecord.STATE_INITIALIZED) {
             runCatching { record.release() }
-            _error.value = "麦克风初始化失败，可能被其它应用占用。"
+            _error.value = AppStrings.get(R.string.miccapture_81ac629a)
             return false
         }
         try {
             record.startRecording()
             if (record.recordingState != AudioRecord.RECORDSTATE_RECORDING) {
                 runCatching { record.release() }
-                _error.value = "麦克风未能进入采集状态，可能被其它应用占用。"
+                _error.value = AppStrings.get(R.string.miccapture_d372c87a)
                 return false
             }
         } catch (t: SecurityException) {
             runCatching { record.release() }
-            _error.value = "麦克风权限被系统拒绝，请到系统设置里开启。"
+            _error.value = AppStrings.get(R.string.miccapture_dc68a9e4)
             return false
         } catch (t: Throwable) {
             // 部分 ROM 会抛 IllegalStateException / RuntimeException，不能让它冒到界面造成崩溃
             runCatching { record.release() }
-            _error.value = "无法启动麦克风采集：${t.message ?: "未知错误"}"
+            _error.value = AppStrings.get(R.string.miccapture_486af369, t.message ?: AppStrings.get(R.string.miccapture_18971b47))
             return false
         }
         synchronized(chunks) {
@@ -130,12 +132,12 @@ class MicCapture(private val context: Context) {
                         _seconds.value = totalSamples.toDouble() / SAMPLE_RATE
                         _level.value = Dsp.rms(buffer, 0, read)
                     } else if (read < 0) {
-                        _error.value = "采集返回错误码 $read，已停止监听。"
+                        _error.value = AppStrings.get(R.string.miccapture_8bfbad7e, read)
                         break
                     }
                 }
             } catch (t: Throwable) {
-                _error.value = "采集中断：${t.message ?: "未知错误"}"
+                _error.value = AppStrings.get(R.string.miccapture_574a19a8, t.message ?: AppStrings.get(R.string.miccapture_18971b47))
             } finally {
                 _recording.value = false
                 _level.value = 0f

@@ -20,6 +20,7 @@ import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.util.Format
 import com.ham.tools.util.HamMath
 import java.util.Locale
+import com.ham.tools.util.AppStrings
 
 private val FREQUENCY_UNITS = listOf("MHz" to 1.0, "kHz" to 0.001)
 private val DISTANCE_UNITS = listOf("km" to 1.0, "m" to 0.001, "mi" to 1.609344)

@@ -24,6 +24,7 @@ import com.ham.tools.data.AppConfig
 import com.ham.tools.data.update.AppRelease
 import com.ham.tools.data.update.ReleaseLineKind
 import com.ham.tools.data.update.UpdateChecker
+import com.ham.tools.util.AppStrings
 
 /**
  * 有新版本时的弹窗：列出 GitHub Release 的更新日志与来源。

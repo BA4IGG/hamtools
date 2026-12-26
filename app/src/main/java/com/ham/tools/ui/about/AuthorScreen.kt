@@ -1,7 +1,9 @@
 package com.ham.tools.ui.about
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -34,6 +38,7 @@ import com.ham.tools.R
 import com.ham.tools.ui.components.staggerEnter
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
+import com.ham.tools.util.AppStrings
 
 /** 贡献者条目：大模型名称 + 娘化头像 + 分工说明。 */
 private data class Contributor(
@@ -244,13 +249,9 @@ private fun ContributorRow(contributor: Contributor, modifier: Modifier = Modifi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Image(
-                painter = painterResource(id = contributor.avatarRes),
-                contentDescription = stringResource(contributor.nameRes),
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(MaterialTheme.shapes.medium)
+            ContributorAvatar(
+                avatarRes = contributor.avatarRes,
+                contentDescription = stringResource(contributor.nameRes)
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -264,6 +265,38 @@ private fun ContributorRow(contributor: Contributor, modifier: Modifier = Modifi
                 )
             }
         }
+    }
+}
+
+/**
+ * 贡献者头像：四张立绘均为 620×930 全身图，默认居中 Crop 只会截到腰部。
+ * 这里贴顶对齐并以顶部中心适度放大，只保留头部与上半身。
+ */
+@Composable
+private fun ContributorAvatar(
+    avatarRes: Int,
+    contentDescription: String,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(68.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+    ) {
+        Image(
+            painter = painterResource(id = avatarRes),
+            contentDescription = contentDescription,
+            contentScale = ContentScale.Crop,
+            alignment = Alignment.TopCenter,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    transformOrigin = TransformOrigin(0.5f, 0f)
+                    scaleX = 1.35f
+                    scaleY = 1.35f
+                }
+        )
     }
 }
 

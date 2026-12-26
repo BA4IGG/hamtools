@@ -88,8 +88,7 @@ object AppConfig {
     /** 作者昵称 / 署名。 */
     const val AUTHOR_NAME = "BA4IGG"
 
-    /** 一句话简介，展示在「我的」页的名片里。 */
-    const val AUTHOR_BIO = "业余无线电爱好者，本工具的作者与维护者"
+    /** 一句话简介已迁移至 R.string.author_bio_short，随界面语言切换。 */
 
     /** 联系方式（邮箱或主页），留空则不展示该行。 */
     const val AUTHOR_CONTACT = ""

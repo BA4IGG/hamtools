@@ -29,6 +29,7 @@ import com.ham.tools.ui.components.ToolScaffold
 import com.ham.tools.ui.components.UnitSelector
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.util.Format
+import com.ham.tools.util.AppStrings
 
 /**
  * 业余频段划分速查。

@@ -39,6 +39,7 @@ import com.ham.tools.ui.components.HamTopBar
 import com.ham.tools.ui.components.staggerEnter
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.ThemeMode
+import com.ham.tools.util.AppStrings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -80,7 +81,7 @@ fun HomeScreen(
                 val titleIndex = itemIndex++
                 item(key = "title_${category.name}") {
                     CategoryTitle(
-                        text = category.label,
+                        text = stringResource(category.labelRes),
                         modifier = staggerEnter(titleIndex)
                     )
                 }

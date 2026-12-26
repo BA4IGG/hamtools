@@ -36,6 +36,9 @@ import com.ham.tools.util.CwLesson
 import com.ham.tools.util.MorsePlayer
 import com.ham.tools.util.ToneEngine
 import com.ham.tools.util.Waveform
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * CW 电键：按住大按钮即发声，抬手即停，模拟真实手键。
@@ -60,11 +63,11 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 
-    ToolScaffold(title = "CW 电键", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.cwkeyerscreen_6512affb), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "键控参数")
+            SectionLabel(text = stringResource(R.string.cwkeyerscreen_e786e46e))
             SettingSlider(
-                label = "速度",
+                label = stringResource(R.string.cwkeyerscreen_5d32aa22),
                 valueLabel = "$wpm WPM",
                 value = wpm.toFloat(),
                 valueRange = 5f..40f,
@@ -72,19 +75,19 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 onValueChange = { wpm = it.toInt() }
             )
             SettingSlider(
-                label = "侧音音调",
+                label = stringResource(R.string.cwkeyerscreen_d94fe41f),
                 valueLabel = "$toneHz Hz",
                 value = toneHz.toFloat(),
                 valueRange = 300f..1200f,
                 onValueChange = { toneHz = it.toInt() }
             )
             Text(
-                text = "点 ${CwLesson.unitMs(wpm)} ms · 划 ${CwLesson.unitMs(wpm) * 3} ms · 字符间隔 ${CwLesson.unitMs(wpm) * 3} ms",
+                text = stringResource(R.string.cwkeyerscreen_c75b5aed, CwLesson.unitMs(wpm), CwLesson.unitMs(wpm) * 3, CwLesson.unitMs(wpm) * 3),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            SectionLabel(text = "手动电键")
+            SectionLabel(text = stringResource(R.string.cwkeyerscreen_d1959ccc))
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -109,7 +112,7 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             ) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
-                        text = if (keyDown) "● 正在发报" else "按住此处发报",
+                        text = if (keyDown) stringResource(R.string.cwkeyerscreen_be8b1006) else stringResource(R.string.cwkeyerscreen_9c595e53),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (keyDown) {
                             MaterialTheme.colorScheme.onPrimary
@@ -120,17 +123,17 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
             Text(
-                text = "按住时持续发声，抬手停止；侧音只从本机扬声器输出，不发射射频信号。",
+                text = stringResource(R.string.cwkeyerscreen_e24fd547),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            SectionLabel(text = "自动拍发")
+            SectionLabel(text = stringResource(R.string.cwkeyerscreen_6f22b1b8))
             OutlinedTextField(
                 value = autoText,
                 onValueChange = { autoText = it.uppercase() },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "待发文本") },
+                label = { Text(text = stringResource(R.string.cwkeyerscreen_ec5857d5)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -139,7 +142,7 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 ActionButton(
-                    text = "播放",
+                    text = stringResource(R.string.cwkeyerscreen_401de14f),
                     onClick = {
                         player.play(MorseTable.toSymbols(autoText, wpm))
                     },
@@ -147,7 +150,7 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     enabled = autoText.isNotBlank()
                 )
                 ActionButton(
-                    text = "停止",
+                    text = stringResource(R.string.cwkeyerscreen_6d7c9681),
                     onClick = { player.stop() },
                     modifier = Modifier.weight(1f),
                     tonal = true
@@ -155,7 +158,7 @@ fun CwKeyerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             NoteCard(
-                text = "电键练习只产生音频侧音，不涉及无线电发射。实际发报请遵守所在国家/地区的法规与执照要求，并接入合规的发信设备。"
+                text = stringResource(R.string.cwkeyerscreen_07f578b4)
             )
         }
     }

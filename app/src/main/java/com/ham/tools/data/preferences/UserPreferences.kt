@@ -85,14 +85,14 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { preferences -> preferences[Keys.ACCENT_SEED] = seed }
     }
 
-    /** 配色方案变体在 [M3Variant] 中的序号。 */
+    /** 配色方案变体在 [M3Variant] 中的序号；默认 TONAL_SPOT 保证所选种子色所见即所得。 */
     val accentVariant: Flow<M3Variant> = dataStore.data
         .catch { error ->
             if (error is IOException) emit(emptyPreferences()) else throw error
         }
         .map { preferences ->
-            M3Variant.entries.getOrNull(preferences[Keys.ACCENT_VARIANT] ?: M3Variant.EXPRESSIVE.ordinal)
-                ?: M3Variant.EXPRESSIVE
+            M3Variant.entries.getOrNull(preferences[Keys.ACCENT_VARIANT] ?: M3Variant.TONAL_SPOT.ordinal)
+                ?: M3Variant.TONAL_SPOT
         }
 
     suspend fun setAccentVariant(variant: M3Variant) {
@@ -223,4 +223,15 @@ class UserPreferences(private val dataStore: DataStore<Preferences>) {
     suspend fun setUpdateChannel(channel: UpdateChannel) {
         dataStore.edit { preferences -> preferences[Keys.UPDATE_CHANNEL] = channel.key }
     }
+
+    /**
+     * 本地是否已有历史偏好。
+     * 用于区分「首次安装」与「老用户覆盖升级」：全新安装时 DataStore 为空，
+     * 老用户只要用过任意设置、登录或更新检测就至少有一个键。
+     */
+    val hasAnyPreferences: Flow<Boolean> = dataStore.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences()) else throw error
+        }
+        .map { preferences -> preferences.asMap().isNotEmpty() }
 }

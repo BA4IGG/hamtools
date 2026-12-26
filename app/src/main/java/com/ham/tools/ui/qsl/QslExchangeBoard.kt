@@ -42,6 +42,9 @@ import com.ham.tools.ui.theme.AppShapes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 「发起交换」子页：填写一次通联，向对方发出卡片交换申请。 */
 @Composable
@@ -93,7 +96,7 @@ fun QslNewExchange(
                 color = MaterialTheme.colorScheme.tertiaryContainer
             ) {
                 Text(
-                    text = "建议先在「我的资料」填好名片信息并保存，对方接受交换后才能看到你的邮寄地址 / 卡片。",
+                    text = stringResource(R.string.qslexchangeboard_9e3a9291),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
@@ -102,21 +105,21 @@ fun QslNewExchange(
         }
 
         QslSectionCard(
-            title = "发起${mode.label}交换",
-            subtitle = "填写与对方的那次通联，申请会以你的登录呼号发出"
+            title = stringResource(R.string.qslexchangeboard_a3cefe88, mode.label),
+            subtitle = stringResource(R.string.qslexchangeboard_80e17525)
         ) {
             QslField(
                 value = peer,
                 onValueChange = { peer = it.uppercase() },
-                label = "对方呼号 *",
-                placeholder = "例如 JA1ABC / W1AW",
+                label = stringResource(R.string.qslexchangeboard_c0ec3765),
+                placeholder = stringResource(R.string.qslexchangeboard_749106ee),
                 maxLength = 16
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 QslField(
                     value = qsoDate,
                     onValueChange = { qsoDate = it },
-                    label = "通联日期",
+                    label = stringResource(R.string.qslexchangeboard_6cf0c5a0),
                     placeholder = "YYYY-MM-DD",
                     maxLength = 16,
                     modifier = Modifier.weight(1f)
@@ -124,7 +127,7 @@ fun QslNewExchange(
                 QslField(
                     value = band,
                     onValueChange = { band = it },
-                    label = "波段",
+                    label = stringResource(R.string.qslexchangeboard_1004ec96),
                     placeholder = "20m",
                     maxLength = 16,
                     modifier = Modifier.weight(1f)
@@ -134,7 +137,7 @@ fun QslNewExchange(
                 QslField(
                     value = radioMode,
                     onValueChange = { radioMode = it },
-                    label = "模式",
+                    label = stringResource(R.string.qslexchangeboard_6fee5876),
                     placeholder = "FT8 / SSB / CW",
                     maxLength = 16,
                     modifier = Modifier.weight(1f)
@@ -142,14 +145,14 @@ fun QslNewExchange(
                 QslField(
                     value = rstSent,
                     onValueChange = { rstSent = it },
-                    label = "RST 发出",
+                    label = stringResource(R.string.qslexchangeboard_8e52e4bd),
                     maxLength = 8,
                     modifier = Modifier.weight(1f)
                 )
                 QslField(
                     value = rstRcvd,
                     onValueChange = { rstRcvd = it },
-                    label = "RST 收到",
+                    label = stringResource(R.string.qslexchangeboard_a816e5d9),
                     maxLength = 8,
                     modifier = Modifier.weight(1f)
                 )
@@ -157,16 +160,16 @@ fun QslNewExchange(
             QslField(
                 value = note,
                 onValueChange = { note = it },
-                label = "给对方的附言",
-                placeholder = "例如：确认通联，期待你的卡片！73",
+                label = stringResource(R.string.qslexchangeboard_94bb3b9d),
+                placeholder = stringResource(R.string.qslexchangeboard_b78fbc19),
                 singleLine = false,
                 minLines = 2,
                 maxLength = 255,
                 imeAction = ImeAction.Done
             )
             QslToggle(
-                label = "仅记录到我的交换历史",
-                description = "对方还没注册本服务、或只想自己留档时勾选；不会向对方发送申请，也不产生通知",
+                label = stringResource(R.string.qslexchangeboard_1a447344),
+                description = stringResource(R.string.qslexchangeboard_68dc4df7),
                 checked = recordOnly,
                 onCheckedChange = { recordOnly = it }
             )
@@ -180,7 +183,7 @@ fun QslNewExchange(
             Button(
                 onClick = {
                     if (peer.trim().isEmpty()) {
-                        localError = "请填写对方呼号"
+                        localError = AppStrings.get(R.string.qslexchangeboard_07709783)
                         return@Button
                     }
                     localError = null
@@ -209,24 +212,24 @@ fun QslNewExchange(
                 modifier = Modifier.fillMaxWidth(),
                 shape = AppShapes.medium
             ) {
-                Text(text = if (recordOnly) "仅记录到历史" else "发送交换申请")
+                Text(text = if (recordOnly) stringResource(R.string.qslexchangeboard_e76eb71e) else stringResource(R.string.qslexchangeboard_87e22711))
             }
         }
 
-        QslSectionCard(title = "交换流程说明") {
+        QslSectionCard(title = stringResource(R.string.qslexchangeboard_c0686d09)) {
             Text(
                 text = if (mode == QslMode.PAPER) {
-                    "① 你发出申请 → ② 对方接受（此后双方才能互看邮寄地址）→ ③ 标记已寄出 → ④ 双方确认收到后完成。" +
-                        "纸质卡片需要邮寄，请只在愿意公开收件地址时使用本功能。"
+                    stringResource(R.string.qslexchangeboard_63c7a8bc) +
+                        stringResource(R.string.qslexchangeboard_6518e0e1)
                 } else {
-                    "① 你发出申请 → ② 对方接受后立即完成，双方互换已上传的电子卡片图。" +
-                        "eQSL 不需要邮寄地址，全程在 App 内完成。"
+                    stringResource(R.string.qslexchangeboard_860b67d7) +
+                        stringResource(R.string.qslexchangeboard_1efdab7d)
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "对方如果开启通知权限且 App 在前台轮询或后台周期检查时在线，会收到一条本机生成的提醒；这不是服务器主动推送。",
+                text = stringResource(R.string.qslexchangeboard_bb2f48d8),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -269,7 +272,7 @@ fun QslExchangeList(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            listOf("进行中", "待我处理", "全部历史").forEachIndexed { index, label ->
+            listOf(stringResource(R.string.qslexchangeboard_7422cf9a), stringResource(R.string.qslexchangeboard_414d8fde), stringResource(R.string.qslexchangeboard_8af721f4)).forEachIndexed { index, label ->
                 FilledTonalButton(
                     onClick = { filter = index },
                     modifier = Modifier.weight(1f),
@@ -288,16 +291,16 @@ fun QslExchangeList(
             }
         }
         Text(
-            text = "共 ${shown.size} 条${mode.label}记录${if (viewModel.state.demo) "（演示）" else ""}",
+            text = stringResource(R.string.qslexchangeboard_a85efb2e, shown.size, mode.label, if (viewModel.state.demo) stringResource(R.string.qslexchangeboard_b3302ead) else ""),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         if (shown.isEmpty()) {
             QslEmptyHint(
                 text = when (filter) {
-                    0 -> "当前没有进行中的交换，去「发起交换」试一试"
-                    1 -> "没有待处理的申请"
-                    else -> "还没有交换记录"
+                    0 -> stringResource(R.string.qslexchangeboard_d9377863)
+                    1 -> stringResource(R.string.qslexchangeboard_22a06fcd)
+                    else -> stringResource(R.string.qslexchangeboard_7348e382)
                 }
             )
         } else {
@@ -316,20 +319,20 @@ fun QslExchangeList(
     if (target != null) {
         AlertDialog(
             onDismissRequest = { contactTarget = null },
-            title = { Text(text = "对方的联系信息") },
+            title = { Text(text = stringResource(R.string.qslexchangeboard_cbde4144)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     when {
                         contact != null -> {
                             val c = contact!!
-                            ContactLine("呼号", c.callsign)
-                            if (c.displayName.isNotBlank()) ContactLine("名称", c.displayName)
-                            if (c.address.isNotBlank()) ContactLine("邮寄地址", c.address)
-                            if (c.email.isNotBlank()) ContactLine("邮箱", c.email)
+                            ContactLine(stringResource(R.string.qslexchangeboard_02ef40f8), c.callsign)
+                            if (c.displayName.isNotBlank()) ContactLine(stringResource(R.string.qslexchangeboard_468d15f8), c.displayName)
+                            if (c.address.isNotBlank()) ContactLine(stringResource(R.string.qslexchangeboard_871da7ea), c.address)
+                            if (c.email.isNotBlank()) ContactLine(stringResource(R.string.qslexchangeboard_7d6b020b), c.email)
                             if (c.qth.isNotBlank()) ContactLine("QTH", c.qth)
-                            if (c.grid.isNotBlank()) ContactLine("网格", c.grid)
+                            if (c.grid.isNotBlank()) ContactLine(stringResource(R.string.qslexchangeboard_1705e2ba), c.grid)
                             Text(
-                                text = "这些信息只在你接受交换后可见，请勿对外转发。",
+                                text = stringResource(R.string.qslexchangeboard_548ca415),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(top = 4.dp)
@@ -340,12 +343,12 @@ fun QslExchangeList(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.error
                         )
-                        else -> Text(text = "正在读取…", style = MaterialTheme.typography.bodyMedium)
+                        else -> Text(text = stringResource(R.string.qslexchangeboard_f98985ca), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = { contactTarget = null }) { Text(text = "关闭") }
+                TextButton(onClick = { contactTarget = null }) { Text(text = stringResource(R.string.qslexchangeboard_afb01535)) }
             }
         )
     }
@@ -354,7 +357,7 @@ fun QslExchangeList(
     if (cardId != null) {
         AlertDialog(
             onDismissRequest = { viewingCardId = null },
-            title = { Text(text = "对方上传的 QSL 卡片") },
+            title = { Text(text = stringResource(R.string.qslexchangeboard_77e58a64)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     QslCardImage(
@@ -362,20 +365,20 @@ fun QslExchangeList(
                         load = { id -> viewModel.cardImage(id) },
                         imageHeight = 220.dp,
                         emptyText = if (viewModel.state.demo) {
-                            "演示模式没有真实卡片文件，可在「我的资料」上传一张体验"
+                            stringResource(R.string.qslexchangeboard_2941e6ab)
                         } else {
-                            "图片暂时无法显示，请稍后重试"
+                            stringResource(R.string.qslexchangeboard_dbfba07a)
                         }
                     )
                     Text(
-                        text = "卡片图片只对本人与本次交换的对方可见，请勿对外转发。",
+                        text = stringResource(R.string.qslexchangeboard_1919c21d),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             },
             confirmButton = {
-                TextButton(onClick = { viewingCardId = null }) { Text(text = "关闭") }
+                TextButton(onClick = { viewingCardId = null }) { Text(text = stringResource(R.string.qslexchangeboard_afb01535)) }
             }
         )
     }
@@ -474,20 +477,20 @@ private fun QslExchangeCard(
                 ) {
                     if (peerCardId != null) {
                         TextButton(onClick = { onViewCard(peerCardId) }) {
-                            Text(text = "查看卡片")
+                            Text(text = stringResource(R.string.qslexchangeboard_36430e14))
                         }
                     }
-                    TextButton(onClick = onContact) { Text(text = "查看邮寄信息") }
+                    TextButton(onClick = onContact) { Text(text = stringResource(R.string.qslexchangeboard_7e317021)) }
                 }
             }
             Text(
-                text = "更新于 ${exchange.updatedAt.take(16).replace('T', ' ')}",
+                text = stringResource(R.string.qslexchangeboard_0dd78be8, exchange.updatedAt.take(16).replace('T', ' ')),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (!exchange.registeredPeer) {
                 Text(
-                    text = "对方未注册，本条仅作为你自己的通联留档",
+                    text = stringResource(R.string.qslexchangeboard_492860da),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -511,8 +514,8 @@ fun QslDirectory(
 
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         QslSectionCard(
-            title = "查找台站",
-            subtitle = "只显示已登记 QSL 名片、且开放${mode.label}交换的账号"
+            title = stringResource(R.string.qslexchangeboard_fa751e4d),
+            subtitle = stringResource(R.string.qslexchangeboard_9349def6, mode.label)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -522,8 +525,8 @@ fun QslDirectory(
                 QslField(
                     value = query,
                     onValueChange = { query = it.uppercase() },
-                    label = "呼号",
-                    placeholder = "留空显示全部",
+                    label = stringResource(R.string.qslexchangeboard_02ef40f8),
+                    placeholder = stringResource(R.string.qslexchangeboard_81562c99),
                     maxLength = 16,
                     imeAction = ImeAction.Search,
                     modifier = Modifier.weight(1f)
@@ -534,19 +537,19 @@ fun QslDirectory(
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Search,
-                        contentDescription = "搜索"
+                        contentDescription = stringResource(R.string.qslexchangeboard_0d6da4b6)
                     )
                 }
             }
             Text(
-                text = "名录已脱敏：不含邮寄地址与邮箱，也不含任何位置轨迹。",
+                text = stringResource(R.string.qslexchangeboard_4974d7e3),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
         if (users.isEmpty()) {
-            QslEmptyHint(text = "没有找到符合条件的台站${if (viewModel.state.demo) "（当前为演示名录）" else ""}")
+            QslEmptyHint(text = stringResource(R.string.qslexchangeboard_da060b96, if (viewModel.state.demo) stringResource(R.string.qslexchangeboard_8406be03) else ""))
         } else {
             users.forEach { user ->
                 Surface(
@@ -565,14 +568,14 @@ fun QslDirectory(
                                     text = listOf(user.displayName, user.grid, user.qth)
                                         .filter { it.isNotBlank() }
                                         .joinToString(" · ")
-                                        .ifBlank { "未填写 QTH" },
+                                        .ifBlank { stringResource(R.string.qslexchangeboard_d1e9ebfb) },
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             }
                             if (user.hasCard) {
                                 Text(
-                                    text = "有卡片",
+                                    text = stringResource(R.string.qslexchangeboard_1289d929),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -586,16 +589,16 @@ fun QslDirectory(
                             )
                         }
                         Text(
-                            text = "开放：${listOfNotNull(
-                                if (user.paperEnabled) "纸质" else null,
+                            text = stringResource(R.string.qslexchangeboard_54166c71, listOfNotNull(
+                                if (user.paperEnabled) stringResource(R.string.qslexchangeboard_19362e62) else null,
                                 if (user.eqslEnabled) "eQSL" else null
-                            ).joinToString(" / ").ifBlank { "暂未开放" }}",
+                            ).joinToString(" / ").ifBlank { stringResource(R.string.qslexchangeboard_aaf15037) }),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 6.dp)
                         )
                         TextButton(onClick = { onPeerSelected(user.callsign) }) {
-                            Text(text = "向 TA 发起交换")
+                            Text(text = stringResource(R.string.qslexchangeboard_f64498e1))
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,

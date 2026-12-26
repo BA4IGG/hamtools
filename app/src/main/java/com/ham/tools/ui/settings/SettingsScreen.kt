@@ -41,15 +41,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ham.tools.BuildConfig
 import com.ham.tools.R
+import com.ham.tools.data.onboarding.matchSystemLanguage
+import com.ham.tools.data.onboarding.systemLanguageTags
+import com.ham.tools.ui.components.LanguageOptionList
 import com.ham.tools.ui.components.rememberDebouncedCallback
 import com.ham.tools.ui.theme.HamToolsTheme
 import com.ham.tools.ui.theme.M3Variant
 import com.ham.tools.ui.theme.ThemeMode
+import com.ham.tools.util.AppStrings
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,12 +63,16 @@ fun SettingsScreen(
     dynamicColor: Boolean,
     accentSeed: Int,
     accentVariant: M3Variant,
+    languageCode: String,
+    onLanguageChange: (String) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onDynamicColorChange: (Boolean) -> Unit,
     onAccentChange: (Int, M3Variant) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val detectedLanguageName = matchSystemLanguage(systemLanguageTags(context)).displayName
     val supportsDynamicColor = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val dynamicColorActive = dynamicColor && supportsDynamicColor
     // 主题相关改动会让整棵树重新着色，连点时只应用最后一次，避免掉帧堆积
@@ -101,6 +110,32 @@ fun SettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(vertical = 8.dp)
         ) {
+            SectionTitle(text = stringResource(R.string.settings_section_language))
+
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_language),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+                Text(
+                    text = stringResource(R.string.settings_language_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LanguageOptionList(
+                    selectedCode = languageCode,
+                    detectedLanguageName = detectedLanguageName,
+                    onSelect = onLanguageChange,
+                    largeCards = false,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+
             SectionTitle(text = stringResource(R.string.settings_section_appearance))
 
             Column(
@@ -339,6 +374,8 @@ private fun SettingsScreenPreview() {
             dynamicColor = false,
             accentSeed = 0xFF66CCFF.toInt(),
             accentVariant = M3Variant.TONAL_SPOT,
+            languageCode = "zh_cn",
+            onLanguageChange = {},
             onThemeModeChange = {},
             onDynamicColorChange = {},
             onAccentChange = { _, _ -> },

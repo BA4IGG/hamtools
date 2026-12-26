@@ -59,6 +59,7 @@ import com.ham.tools.ui.theme.DEFAULT_ACCENT_SEED
 import com.ham.tools.ui.theme.M3PresetSeeds
 import com.ham.tools.ui.theme.M3Variant
 import com.ham.tools.ui.theme.m3PreviewRoles
+import com.ham.tools.util.AppStrings
 
 /**
  * MD3 风格取色器。

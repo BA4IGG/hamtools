@@ -2,6 +2,8 @@ package com.ham.tools.data.exam
 
 import kotlin.math.max
 import kotlin.random.Random
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 顺序练习的全量计划：题目、起始序号、类别总题数、是否已开启新一轮。 */
 data class SequentialPlan(
@@ -101,8 +103,8 @@ object ExamEngine {
         val pool = bank.filter { it.belongsTo(level) }
         val singles = pool.filter { !it.multi }
         val multis = pool.filter { it.multi }
-        require(singles.size >= level.singleCount) { "${level.label} 单选题不足" }
-        require(multis.size >= level.multiCount) { "${level.label} 多选题不足" }
+        require(singles.size >= level.singleCount) { AppStrings.get(R.string.examengine_e88d4487, level.label) }
+        require(multis.size >= level.multiCount) { AppStrings.get(R.string.examengine_dd2ccfbd, level.label) }
         val random = Random(seed)
         val picked = stratified(singles, level.singleCount, random) +
             stratified(multis, level.multiCount, random)

@@ -57,6 +57,9 @@ import com.ham.tools.ui.components.SectionLabel
 import com.ham.tools.ui.components.StatusBanner
 import com.ham.tools.ui.components.ToolScaffold
 import java.nio.charset.StandardCharsets
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 通联日志的子页面。
@@ -126,9 +129,9 @@ fun LogbookScreen(
                 it.write(text.toByteArray(StandardCharsets.UTF_8))
             }
         }.onSuccess {
-            viewModel.showMessage("已导出 ADIF：${state.data.liveCount} 条记录")
+            viewModel.showMessage(AppStrings.get(R.string.logbookscreen_b481db9c, state.data.liveCount))
         }.onFailure {
-            viewModel.showMessage("导出失败：${it.message ?: "无法写入所选文件"}")
+            viewModel.showMessage(AppStrings.get(R.string.logbookscreen_6fcd67d7, it.message ?: AppStrings.get(R.string.logbookscreen_08709bcf)))
         }
     }
 
@@ -142,9 +145,9 @@ fun LogbookScreen(
                 it.write(text.toByteArray(StandardCharsets.UTF_8))
             }
         }.onSuccess {
-            viewModel.showMessage("已导出 CSV：${state.data.liveCount} 条记录")
+            viewModel.showMessage(AppStrings.get(R.string.logbookscreen_cd8dffe1, state.data.liveCount))
         }.onFailure {
-            viewModel.showMessage("导出失败：${it.message ?: "无法写入所选文件"}")
+            viewModel.showMessage(AppStrings.get(R.string.logbookscreen_6fcd67d7, it.message ?: AppStrings.get(R.string.logbookscreen_08709bcf)))
         }
     }
 
@@ -157,7 +160,7 @@ fun LogbookScreen(
                 it.readText()
             }.orEmpty()
         }.onSuccess { viewModel.importText(it, adif = true) }
-            .onFailure { viewModel.showMessage("读取失败：${it.message ?: "无法打开所选文件"}") }
+            .onFailure { viewModel.showMessage(AppStrings.get(R.string.logbookscreen_72e71862, it.message ?: AppStrings.get(R.string.logbookscreen_2d4debca))) }
     }
 
     val openCsv = rememberLauncherForActivityResult(
@@ -169,15 +172,15 @@ fun LogbookScreen(
                 it.readText()
             }.orEmpty()
         }.onSuccess { viewModel.importText(it, adif = false) }
-            .onFailure { viewModel.showMessage("读取失败：${it.message ?: "无法打开所选文件"}") }
+            .onFailure { viewModel.showMessage(AppStrings.get(R.string.logbookscreen_72e71862, it.message ?: AppStrings.get(R.string.logbookscreen_2d4debca))) }
     }
 
     val title = when (page) {
-        LogbookPage.List -> "通联日志"
-        LogbookPage.Editor -> if (editing?.call.isNullOrBlank()) "新增通联" else "编辑通联"
-        LogbookPage.Detail -> "通联详情"
-        LogbookPage.Stats -> "日志统计"
-        LogbookPage.Data -> "导入与备份"
+        LogbookPage.List -> stringResource(R.string.logbookscreen_2b63edba)
+        LogbookPage.Editor -> if (editing?.call.isNullOrBlank()) stringResource(R.string.logbookscreen_7286dee6) else stringResource(R.string.logbookscreen_ac8ebeed)
+        LogbookPage.Detail -> stringResource(R.string.logbookscreen_28837374)
+        LogbookPage.Stats -> stringResource(R.string.logbookscreen_1306d5a3)
+        LogbookPage.Data -> stringResource(R.string.logbookscreen_6c2fda32)
     }
 
     ToolScaffold(title = title, onBack = goBack, modifier = modifier) { padding ->
@@ -350,18 +353,18 @@ private fun LogbookList(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ActionButton(
-                    text = "新增",
+                    text = stringResource(R.string.logbookscreen_ba21fc91),
                     onClick = onAdd,
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(
-                    text = "统计",
+                    text = stringResource(R.string.logbookscreen_49549922),
                     onClick = onStats,
                     tonal = true,
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(
-                    text = "导入导出",
+                    text = stringResource(R.string.logbookscreen_f9be741b),
                     onClick = onData,
                     tonal = true,
                     modifier = Modifier.weight(1f)
@@ -384,9 +387,9 @@ private fun LogbookList(
                 text = if (state.query.isBlank() && state.bandFilter == null &&
                     state.modeFilter == null && state.yearFilter == null
                 ) {
-                    "共 ${filtered.size} 条，最近的在最上面。所有时间均为 UTC。"
+                    stringResource(R.string.logbookscreen_7258fe63, filtered.size)
                 } else {
-                    "筛选结果 ${filtered.size} 条 / 全部 ${stats.total} 条。"
+                    stringResource(R.string.logbookscreen_9dd5fa04, filtered.size, stats.total)
                 },
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -430,34 +433,34 @@ private fun LogbookDetail(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        InfoSurface(title = "通联信息") {
-            KeyValueRow("波段", record.bandLabel)
-            if (record.freqMhz.isNotBlank()) KeyValueRow("频率", "${record.freqMhz} MHz")
-            KeyValueRow("模式", record.mode)
+        InfoSurface(title = stringResource(R.string.logbookscreen_11b93999)) {
+            KeyValueRow(stringResource(R.string.logbookscreen_1004ec96), record.bandLabel)
+            if (record.freqMhz.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_1965b1c8), "${record.freqMhz} MHz")
+            KeyValueRow(stringResource(R.string.logbookscreen_6fee5876), record.mode)
             KeyValueRow("RST", "${record.rstSent} / ${record.rstRcvd}")
-            if (record.myCall.isNotBlank()) KeyValueRow("我的呼号", record.myCall)
-            if (record.myGrid.isNotBlank()) KeyValueRow("我的网格", record.myGrid)
-            if (record.theirGrid.isNotBlank()) KeyValueRow("对方网格", record.theirGrid)
+            if (record.myCall.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_0b65571c), record.myCall)
+            if (record.myGrid.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_dcd45893), record.myGrid)
+            if (record.theirGrid.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_59d2b53b), record.theirGrid)
             if (record.qth.isNotBlank()) KeyValueRow("QTH", record.qth)
-            if (record.name.isNotBlank()) KeyValueRow("姓名", record.name)
-            if (record.txPower.isNotBlank()) KeyValueRow("功率", record.txPower)
-            if (record.rig.isNotBlank()) KeyValueRow("设备", record.rig)
-            if (record.antenna.isNotBlank()) KeyValueRow("天线", record.antenna)
+            if (record.name.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_e589354f), record.name)
+            if (record.txPower.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_77c328d9), record.txPower)
+            if (record.rig.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_e824b247), record.rig)
+            if (record.antenna.isNotBlank()) KeyValueRow(stringResource(R.string.logbookscreen_636dc887), record.antenna)
         }
 
         if (record.comment.isNotBlank()) {
-            InfoSurface(title = "备注") {
+            InfoSurface(title = stringResource(R.string.logbookscreen_ffb1277d)) {
                 Text(text = record.comment, style = MaterialTheme.typography.bodyMedium)
             }
         }
 
-        SectionLabel(text = "QSL 发送")
+        SectionLabel(text = stringResource(R.string.logbookscreen_5dd9792b))
         FlagSelector(selected = record.qslSent, onSelect = onQslSent)
-        SectionLabel(text = "QSL 接收")
+        SectionLabel(text = stringResource(R.string.logbookscreen_5fb11021))
         FlagSelector(selected = record.qslRcvd, onSelect = onQslRcvd)
 
         if (record.qslExchangeId != null) {
-            StatusBanner(text = "已关联 QSL 交换 #${record.qslExchangeId}，状态可在 QSL 板块查看。")
+            StatusBanner(text = stringResource(R.string.logbookscreen_902f16c4, record.qslExchangeId))
         }
 
         Row(
@@ -465,25 +468,25 @@ private fun LogbookDetail(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             ActionButton(
-                text = "发起 QSL",
+                text = stringResource(R.string.logbookscreen_24fdd399),
                 onClick = onOpenQsl,
                 modifier = Modifier.weight(1.2f)
             )
             ActionButton(
-                text = "编辑",
+                text = stringResource(R.string.logbookscreen_c77fe120),
                 onClick = onEdit,
                 tonal = true,
                 modifier = Modifier.weight(1f)
             )
         }
         ActionButton(
-            text = "删除这条记录",
+            text = stringResource(R.string.logbookscreen_577f14a9),
             onClick = { confirmDelete = true },
             tonal = true,
             modifier = Modifier.fillMaxWidth()
         )
         Text(
-            text = "删除只打墓碑，登录账号时同步到云端；可在「导入与备份」里恢复。",
+            text = stringResource(R.string.logbookscreen_d569f0ad),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -492,16 +495,16 @@ private fun LogbookDetail(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text(text = "删除这条通联记录？") },
-            text = { Text(text = "${record.call} ${record.qsoDate} ${record.timeOn}Z\n删除后可在「导入与备份」的回收站里恢复。") },
+            title = { Text(text = stringResource(R.string.logbookscreen_5df6041e)) },
+            text = { Text(text = stringResource(R.string.logbookscreen_b2aacc67, record.call, record.qsoDate, record.timeOn)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
                     onDelete()
-                }) { Text(text = "删除") }
+                }) { Text(text = stringResource(R.string.logbookscreen_0a62047b)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text(text = "取消") }
+                TextButton(onClick = { confirmDelete = false }) { Text(text = stringResource(R.string.logbookscreen_a206a893)) }
             }
         )
     }
@@ -550,53 +553,53 @@ private fun LogbookDataPage(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        SectionLabel(text = "云同步")
-        InfoSurface(title = if (state.sync.signedIn) "账号同步" else "未登录") {
+        SectionLabel(text = stringResource(R.string.logbookscreen_c7a27183))
+        InfoSurface(title = if (state.sync.signedIn) stringResource(R.string.logbookscreen_9457f9a2) else stringResource(R.string.logbookscreen_b2aff0d6)) {
             Text(text = state.sync.detail, style = MaterialTheme.typography.bodySmall)
             Text(
-                text = "本机日志始终是工作副本；服务端不可用时不会阻塞新增、检索与导出。",
+                text = stringResource(R.string.logbookscreen_19d38489),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             if (state.sync.signedIn) {
                 TextButton(onClick = onSync, enabled = state.sync.phase != LogbookSyncPhase.SYNCING) {
-                    Text(text = "立即同步")
+                    Text(text = stringResource(R.string.logbookscreen_35634698))
                 }
             }
         }
 
-        SectionLabel(text = "导出")
+        SectionLabel(text = stringResource(R.string.logbookscreen_24cc7e31))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ActionButton(text = "导出 ADIF", onClick = onExportAdif, modifier = Modifier.weight(1f))
-            ActionButton(text = "导出 CSV", onClick = onExportCsv, tonal = true, modifier = Modifier.weight(1f))
+            ActionButton(text = stringResource(R.string.logbookscreen_4d15f5dc), onClick = onExportAdif, modifier = Modifier.weight(1f))
+            ActionButton(text = stringResource(R.string.logbookscreen_d14702cb), onClick = onExportCsv, tonal = true, modifier = Modifier.weight(1f))
         }
         Text(
-            text = "ADIF 可与 N1MM、Log4OM、QRZ 等日志软件互导；CSV 便于 Excel 查看。导出不含已删除记录。",
+            text = stringResource(R.string.logbookscreen_069760b5),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        SectionLabel(text = "导入")
+        SectionLabel(text = stringResource(R.string.logbookscreen_dff733bd))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ActionButton(text = "导入 ADIF", onClick = onImportAdif, tonal = true, modifier = Modifier.weight(1f))
-            ActionButton(text = "导入 CSV", onClick = onImportCsv, tonal = true, modifier = Modifier.weight(1f))
+            ActionButton(text = stringResource(R.string.logbookscreen_55d18691), onClick = onImportAdif, tonal = true, modifier = Modifier.weight(1f))
+            ActionButton(text = stringResource(R.string.logbookscreen_f30fa749), onClick = onImportCsv, tonal = true, modifier = Modifier.weight(1f))
         }
         Text(
-            text = "同一条记录（呼号 + 日期 + 时间 + 波段 + 模式）重复导入会覆盖而不是新增；没有 id 的 ADIF 会推导稳定 id。",
+            text = stringResource(R.string.logbookscreen_b3ed1db8),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        SectionLabel(text = "回收站（${deleted.size}）")
+        SectionLabel(text = stringResource(R.string.logbookscreen_fcdd1795, deleted.size))
         if (deleted.isEmpty()) {
             Text(
-                text = "没有已删除的记录。",
+                text = stringResource(R.string.logbookscreen_1a93a0cd),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -617,22 +620,22 @@ private fun LogbookDataPage(
                             )
                         }
                         TextButton(onClick = { onRestore(record.id) }) {
-                            Text(text = "恢复")
+                            Text(text = stringResource(R.string.logbookscreen_4a8c958c))
                         }
                     }
                 }
             }
         }
 
-        SectionLabel(text = "清空")
+        SectionLabel(text = stringResource(R.string.logbookscreen_448563c5))
         ActionButton(
-            text = "清空本机日志（可选同时清云端）",
+            text = stringResource(R.string.logbookscreen_f93f10b9),
             onClick = { confirmClear = true },
             tonal = true,
             modifier = Modifier.fillMaxWidth()
         )
         Text(
-            text = "清空不可撤销，建议先导出 ADIF 备份。",
+            text = stringResource(R.string.logbookscreen_5a036a31),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.error
         )
@@ -641,16 +644,16 @@ private fun LogbookDataPage(
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            title = { Text(text = "清空全部日志？") },
-            text = { Text(text = "本机 ${state.data.liveCount} 条记录将被删除；登录状态下也会尝试清空云端。此操作不可撤销。") },
+            title = { Text(text = stringResource(R.string.logbookscreen_e6df0477)) },
+            text = { Text(text = stringResource(R.string.logbookscreen_0980906c, state.data.liveCount)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmClear = false
                     onClear()
-                }) { Text(text = "清空") }
+                }) { Text(text = stringResource(R.string.logbookscreen_448563c5)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text(text = "取消") }
+                TextButton(onClick = { confirmClear = false }) { Text(text = stringResource(R.string.logbookscreen_a206a893)) }
             }
         )
     }

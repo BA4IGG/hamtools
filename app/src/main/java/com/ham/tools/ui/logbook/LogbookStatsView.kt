@@ -28,6 +28,9 @@ import com.ham.tools.data.logbook.CountItem
 import com.ham.tools.data.logbook.LogbookStats
 import com.ham.tools.ui.components.SectionLabel
 import com.ham.tools.ui.theme.AppShapes
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 日志统计：按波段 / 模式 / 年份的数量分布 + 呼号前缀 Top 8。
@@ -51,7 +54,7 @@ fun LogbookStatsView(
     ) {
         if (stats.total == 0) {
             Text(
-                text = "还没有可统计的通联记录。",
+                text = stringResource(R.string.logbookstatsview_49287e6b),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -68,31 +71,31 @@ fun LogbookStatsView(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
-                    text = "${stats.total} 次通联",
+                    text = stringResource(R.string.logbookstatsview_f054a9aa, stats.total),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "${stats.firstDate} → ${stats.lastDate} · 覆盖 ${stats.byBand.size} 个波段 / ${stats.byMode.size} 种模式",
+                    text = stringResource(R.string.logbookstatsview_08116a5a, stats.firstDate, stats.lastDate, stats.byBand.size, stats.byMode.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "QSL 已确认 ${stats.qslConfirmed} 条，待处理 ${stats.qslPending} 条",
+                    text = stringResource(R.string.logbookstatsview_8786a1ff, stats.qslConfirmed, stats.qslPending),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
 
-        BarSection("按波段", stats.byBand)
-        BarSection("按模式", stats.byMode)
-        BarSection("按年份", stats.byYear)
-        BarSection("呼号前缀 Top 8", stats.topPrefixes)
+        BarSection(stringResource(R.string.logbookstatsview_aef6472e), stats.byBand)
+        BarSection(stringResource(R.string.logbookstatsview_eea4c46f), stats.byMode)
+        BarSection(stringResource(R.string.logbookstatsview_70f9a5ee), stats.byYear)
+        BarSection(stringResource(R.string.logbookstatsview_da46c7d7), stats.topPrefixes)
 
         Text(
-            text = "前缀按呼号字面粗略归类（如 BA4IGG → BA），仅用于观察分布，不是官方 DXCC 计数。",
+            text = stringResource(R.string.logbookstatsview_394c0044),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

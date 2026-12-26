@@ -30,6 +30,9 @@ import com.ham.tools.util.PathResult
 import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 网格与方位：梅登海德网格互转、大圆距离与双向方位。
@@ -57,14 +60,14 @@ fun GridSquareScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         } else "—"
     }
 
-    ToolScaffold(title = "网格与方位", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.gridsquarescreen_0534055c), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "两点网格")
+            SectionLabel(text = stringResource(R.string.gridsquarescreen_16d091df))
             OutlinedTextField(
                 value = fromGrid,
                 onValueChange = { fromGrid = it.uppercase() },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "本台网格（2/4/6/8 字符）") },
+                label = { Text(text = stringResource(R.string.gridsquarescreen_730afef5)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -72,43 +75,43 @@ fun GridSquareScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 value = toGrid,
                 onValueChange = { toGrid = it.uppercase() },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "目标网格") },
+                label = { Text(text = stringResource(R.string.gridsquarescreen_c2e260e7)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
 
             if (fromPoint == null || toPoint == null) {
                 StatusBanner(
-                    text = "网格格式不正确。示例：OM89（4 字符）、OM89ab（6 字符）",
+                    text = stringResource(R.string.gridsquarescreen_54fb0659),
                     warning = true
                 )
             } else {
-                InfoSurface(title = "解析结果") {
-                    KeyValueRow(label = "本台中心", value = formatPoint(fromPoint))
-                    KeyValueRow(label = "目标中心", value = formatPoint(toPoint))
+                InfoSurface(title = stringResource(R.string.gridsquarescreen_11771d86)) {
+                    KeyValueRow(label = stringResource(R.string.gridsquarescreen_1a719d07), value = formatPoint(fromPoint))
+                    KeyValueRow(label = stringResource(R.string.gridsquarescreen_615e6936), value = formatPoint(toPoint))
                 }
 
-                SectionLabel(text = "大圆路径")
+                SectionLabel(text = stringResource(R.string.gridsquarescreen_22116404))
                 InfoSurface {
-                    KeyValueRow(label = "距离", value = "%.1f km".format(path!!.distanceKm))
+                    KeyValueRow(label = stringResource(R.string.gridsquarescreen_f905f9a8), value = "%.1f km".format(path!!.distanceKm))
                     KeyValueRow(
-                        label = "去程方位",
+                        label = stringResource(R.string.gridsquarescreen_480d0b6d),
                         value = "%.1f° · %s".format(path!!.bearingDeg, GridMath.compass(path!!.bearingDeg))
                     )
                     KeyValueRow(
-                        label = "回程方位",
+                        label = stringResource(R.string.gridsquarescreen_f75e42bb),
                         value = "%.1f° · %s".format(path!!.backBearingDeg, GridMath.compass(path!!.backBearingDeg))
                     )
                 }
                 CompassDial(bearingDeg = path!!.bearingDeg)
             }
 
-            SectionLabel(text = "经纬度 → 网格")
+            SectionLabel(text = stringResource(R.string.gridsquarescreen_76a71471))
             OutlinedTextField(
                 value = latInput,
                 onValueChange = { latInput = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "纬度（-90 ~ 90）") },
+                label = { Text(text = stringResource(R.string.gridsquarescreen_80786618)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -116,16 +119,16 @@ fun GridSquareScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 value = lonInput,
                 onValueChange = { lonInput = it },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "经度（-180 ~ 180）") },
+                label = { Text(text = stringResource(R.string.gridsquarescreen_b43d2fba)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
-            InfoSurface(title = "6 字符网格") {
+            InfoSurface(title = stringResource(R.string.gridsquarescreen_9f284437)) {
                 Text(text = converted, style = MaterialTheme.typography.titleLarge)
             }
 
             NoteCard(
-                text = "网格按「经度字符、纬度字符」交替编码，decode 返回格子中心点。距离用 Haversine 大圆公式，方位为初始大圆方位角；回程方位独立计算，不是简单加 180°。本页不依赖任何地图服务。"
+                text = stringResource(R.string.gridsquarescreen_edd9bdaf)
             )
         }
     }

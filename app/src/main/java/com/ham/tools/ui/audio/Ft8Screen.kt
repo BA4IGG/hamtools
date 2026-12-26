@@ -35,6 +35,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * FT8 编解码工具页。
@@ -53,7 +56,7 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
     var message by rememberSaveable { mutableStateOf("CQ BA4IGG OM89") }
     var baseHz by rememberSaveable { mutableStateOf("1500") }
-    var status by rememberSaveable { mutableStateOf("尚未生成信号") }
+    var status by rememberSaveable { mutableStateOf(AppStrings.get(R.string.ft8screen_8e6f059d)) }
     var results by remember { mutableStateOf(emptyList<Ft8Decode>()) }
     var busy by remember { mutableStateOf(false) }
     var pendingWav by remember { mutableStateOf<ByteArray?>(null) }
@@ -67,7 +70,7 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val hz = baseHz.toDoubleOrNull()?.coerceIn(500.0, 3000.0) ?: Ft8Codec.BASE_HZ
         val pcm = Ft8Codec.encode(message, hz, Ft8Codec.SAMPLE_RATE)
         if (pcm == null) {
-            status = "消息格式不支持：可用「CQ 呼号 网格」「呼号 呼号 报告」或 13 字符内自由文本"
+            status = AppStrings.get(R.string.ft8screen_702e954f)
         }
         return pcm
     }
@@ -75,17 +78,17 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     fun decode(data: ShortArray, rate: Int) {
         if (busy) return
         busy = true
-        status = "正在解码 ${"%.1f".format(data.size.toDouble() / rate)} 秒音频…"
+        status = AppStrings.get(R.string.ft8screen_d25b7614, "%.1f".format(data.size.toDouble() / rate))
         scope.launch {
             val decoded = withContext(Dispatchers.Default) {
                 runCatching { Ft8Codec.decode(data, rate) }.getOrDefault(emptyList())
             }
             results = decoded
             status = if (decoded.isEmpty()) {
-                "未解出信号。请确认处在 15 秒时隙内、信号较强且频率在 200–3000 Hz；" +
-                    "本机自测可用来验证解码器本身。"
+                AppStrings.get(R.string.ft8screen_c0b8bda6) +
+                    AppStrings.get(R.string.ft8screen_1bb77e38)
             } else {
-                "解出 ${decoded.size} 条消息（轻量化解码，无深搜）"
+                AppStrings.get(R.string.ft8screen_2a7435de, decoded.size)
             }
             busy = false
         }
@@ -96,7 +99,7 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) { uri: Uri? ->
         val bytes = pendingWav
         if (uri != null && bytes != null) {
-            status = if (writeBytesToUri(context, uri, bytes)) "WAV 已保存到所选位置" else "保存失败：无法写入所选位置"
+            status = if (writeBytesToUri(context, uri, bytes)) AppStrings.get(R.string.ft8screen_1d9f0baa) else AppStrings.get(R.string.ft8screen_04d9a2bc)
         }
         pendingWav = null
     }
@@ -109,9 +112,9 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             context.contentResolver.openInputStream(uri)?.use { WavIo.decode(it.readBytes()) }
         }.getOrNull()
         if (wav == null) {
-            status = "导入失败：只支持 16bit PCM 单声道/立体声 WAV"
+            status = AppStrings.get(R.string.ft8screen_ab9d89f7)
         } else {
-            status = "已导入 WAV：${"%.1f".format(wav.pcm.size.toDouble() / wav.sampleRate)} 秒 / ${wav.sampleRate} Hz"
+            status = AppStrings.get(R.string.ft8screen_79c5144f, "%.1f".format(wav.pcm.size.toDouble() / wav.sampleRate), wav.sampleRate)
             decode(wav.pcm, wav.sampleRate)
         }
     }
@@ -129,35 +132,35 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 
-    ToolScaffold(title = "FT8 编解码", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.ft8screen_6d513330), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "消息编码")
+            SectionLabel(text = stringResource(R.string.ft8screen_c9b2af11))
             OutlinedTextField(
                 value = message,
                 onValueChange = { message = it.uppercase() },
-                label = { Text(text = "消息文本") },
-                supportingText = { Text(text = "例：CQ BA4IGG OM89 ／ BA4IGG K1ABC -07 ／ HELLO WORLD?") },
+                label = { Text(text = stringResource(R.string.ft8screen_7918f0eb)) },
+                supportingText = { Text(text = stringResource(R.string.ft8screen_d8fd0274)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
             OutlinedTextField(
                 value = baseHz,
                 onValueChange = { baseHz = it.filter { ch -> ch.isDigit() } },
-                label = { Text(text = "基带起始频率（Hz）") },
-                supportingText = { Text(text = "8 个音调依次为 起始频率 + 0…7 × 6.25 Hz，默认 1500 Hz") },
+                label = { Text(text = stringResource(R.string.ft8screen_eb8e00b9)) },
+                supportingText = { Text(text = stringResource(R.string.ft8screen_b3f0f425)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             )
             CodecActionRow(
-                primary = "生成并播放",
+                primary = stringResource(R.string.ft8screen_96ddc8f2),
                 onPrimary = {
                     val pcm = buildPcm()
                     if (pcm != null) {
                         engine.play(pcm)
-                        status = "已生成 12.64 秒 FT8 音频（79 符号 / 6.25 Hz 间隔）并播放"
+                        status = AppStrings.get(R.string.ft8screen_abe12531)
                     }
                 },
-                secondary = "保存 WAV",
+                secondary = stringResource(R.string.ft8screen_3c3944e7),
                 onSecondary = {
                     val pcm = buildPcm()
                     if (pcm != null) {
@@ -166,12 +169,12 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     }
                 }
             )
-            InfoSurface(title = "编码状态") {
-                KeyValueRow(label = "状态", value = status)
-                KeyValueRow(label = "时长 / 采样率", value = "12.64 s / ${Ft8Codec.SAMPLE_RATE} Hz")
+            InfoSurface(title = stringResource(R.string.ft8screen_41ab4b98)) {
+                KeyValueRow(label = stringResource(R.string.ft8screen_da3ac488), value = status)
+                KeyValueRow(label = stringResource(R.string.ft8screen_7fd649bc), value = "12.64 s / ${Ft8Codec.SAMPLE_RATE} Hz")
             }
             CodecActionRow(
-                primary = "本机自测解码",
+                primary = stringResource(R.string.ft8screen_b93842cd),
                 onPrimary = {
                     val pcm = buildPcm()
                     if (pcm != null) {
@@ -180,11 +183,11 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         decode(window, Ft8Codec.SAMPLE_RATE)
                     }
                 },
-                secondary = "导入 WAV 解码",
+                secondary = stringResource(R.string.ft8screen_22dcbf4b),
                 onSecondary = { openWav.launch("audio/*") }
             )
 
-            SectionLabel(text = "麦克风解码")
+            SectionLabel(text = stringResource(R.string.ft8screen_6ce071e8))
             MicPermissionCard(state = permission)
             LevelMeter(
                 level = level,
@@ -201,36 +204,36 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
             CodecActionRow(
-                primary = if (recording) "停止并解码" else "开始监听 15 秒",
+                primary = if (recording) stringResource(R.string.ft8screen_950eb5b5) else stringResource(R.string.ft8screen_f8561023),
                 onPrimary = {
                     if (recording) {
                         val captured = mic.stop()
                         decode(captured, MicCapture.SAMPLE_RATE)
                     } else {
                         mic.clearError()
-                        if (!mic.start()) status = mic.error.value ?: "无法启动麦克风"
+                        if (!mic.start()) status = mic.error.value ?: AppStrings.get(R.string.ft8screen_ddc8c3dc)
                     }
                 },
                 primaryEnabled = permission.granted && !busy,
-                secondary = "清空结果",
+                secondary = stringResource(R.string.ft8screen_359885e7),
                 onSecondary = {
                     results = emptyList()
-                    status = "结果已清空"
+                    status = AppStrings.get(R.string.ft8screen_20a08bac)
                 },
                 secondaryEnabled = results.isNotEmpty()
             )
-            InfoSurface(title = "解码结果") {
+            InfoSurface(title = stringResource(R.string.ft8screen_7b23270f)) {
                 if (results.isEmpty()) {
                     Text(
-                        text = "（暂无结果）",
+                        text = stringResource(R.string.ft8screen_e9cdd0ae),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 } else {
                     results.forEachIndexed { index, item ->
-                        KeyValueRow(label = "#${index + 1} 消息", value = item.text)
+                        KeyValueRow(label = stringResource(R.string.ft8screen_42ff553c, index + 1), value = item.text)
                         KeyValueRow(
-                            label = "基频 / 起点 / 同步得分",
+                            label = stringResource(R.string.ft8screen_ebff62b8),
                             value = "${"%.1f".format(item.frequencyHz)} Hz · ${item.offsetMs} ms · " +
                                 "%.1f".format(item.score)
                         )
@@ -239,8 +242,8 @@ fun Ft8Screen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             CodecDisclaimer(
-                extra = "FT8 采用 LDPC(174,91) + CRC14 + Costas 同步的完整编解码，但不含 OSD 深搜、" +
-                    "多信号消除与高斯成形，调制为简化连续相位 FSK；只适合信号较强时研究与自测。"
+                extra = stringResource(R.string.ft8screen_1fb9311c) +
+                    stringResource(R.string.ft8screen_6776b64b)
             )
         }
     }

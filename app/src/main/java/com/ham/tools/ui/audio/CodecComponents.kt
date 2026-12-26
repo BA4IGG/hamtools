@@ -37,6 +37,9 @@ import com.ham.tools.ui.components.ActionButton
 import com.ham.tools.ui.components.InfoSurface
 import com.ham.tools.ui.components.KeyValueRow
 import com.ham.tools.ui.components.NoteCard
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 麦克风权限的当前状态与两个动作。 */
 data class MicPermissionState(
@@ -63,22 +66,22 @@ fun rememberMicPermission(): MicPermissionState {
     if (showRationale) {
         AlertDialog(
             onDismissRequest = { showRationale = false },
-            title = { Text(text = "需要麦克风权限") },
+            title = { Text(text = stringResource(R.string.codeccomponents_94f3e0b0)) },
             text = {
                 Text(
-                    text = "解码 FT8 / SSTV 信号时需要实时读取麦克风。音频只在手机内存里做本机信号处理：" +
-                        "不保存录音文件、不上传、不联网，也不会用于其它用途。" +
-                        "拒绝后仍可使用编码、播放、本机自测和导入 WAV 解码。"
+                    text = stringResource(R.string.codeccomponents_bc115f08) +
+                        stringResource(R.string.codeccomponents_1205137a) +
+                        stringResource(R.string.codeccomponents_6cf2961e)
                 )
             },
             confirmButton = {
                 TextButton(onClick = {
                     showRationale = false
                     launcher.launch(Manifest.permission.RECORD_AUDIO)
-                }) { Text(text = "继续申请") }
+                }) { Text(text = stringResource(R.string.codeccomponents_b8dad9b0)) }
             },
             dismissButton = {
-                TextButton(onClick = { showRationale = false }) { Text(text = "暂不") }
+                TextButton(onClick = { showRationale = false }) { Text(text = stringResource(R.string.codeccomponents_9170f74d)) }
             }
         )
     }
@@ -99,14 +102,14 @@ fun rememberMicPermission(): MicPermissionState {
 
 @Composable
 fun MicPermissionCard(state: MicPermissionState, modifier: Modifier = Modifier) {
-    InfoSurface(title = "麦克风权限（仅解码需要）", modifier = modifier) {
+    InfoSurface(title = stringResource(R.string.codeccomponents_105cbf52), modifier = modifier) {
         KeyValueRow(
-            label = "当前状态",
-            value = if (state.granted) "已授予，可开始监听" else "未授予，实时监听不可用"
+            label = stringResource(R.string.codeccomponents_a23bf35e),
+            value = if (state.granted) stringResource(R.string.codeccomponents_16b540e4) else stringResource(R.string.codeccomponents_e474fb77)
         )
         Text(
-            text = "采集到的声音只在内存里做本机解码，不保存录音、不上传、不联网。" +
-                "离开页面即释放麦克风。编码、播放与本机自测不需要此权限。",
+            text = stringResource(R.string.codeccomponents_af30a7ae) +
+                stringResource(R.string.codeccomponents_4c684287),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 8.dp, bottom = 10.dp)
@@ -114,10 +117,10 @@ fun MicPermissionCard(state: MicPermissionState, modifier: Modifier = Modifier) 
         if (!state.granted) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = state.request, modifier = Modifier.weight(1f)) {
-                    Text(text = "申请权限")
+                    Text(text = stringResource(R.string.codeccomponents_02a5a520))
                 }
                 OutlinedButton(onClick = state.openSettings, modifier = Modifier.weight(1f)) {
-                    Text(text = "系统设置")
+                    Text(text = stringResource(R.string.codeccomponents_1c80587b))
                 }
             }
         }
@@ -128,8 +131,8 @@ fun MicPermissionCard(state: MicPermissionState, modifier: Modifier = Modifier) 
 @Composable
 fun LevelMeter(level: Float, seconds: Double, running: Boolean, targetSeconds: Int) {
     val scaled = (level * 4f).coerceIn(0f, 1f)
-    InfoSurface(title = if (running) "正在监听" else "监听已停止") {
-        KeyValueRow(label = "输入电平", value = if (running) "${(scaled * 100).toInt()}%" else "—")
+    InfoSurface(title = if (running) stringResource(R.string.codeccomponents_1297a2bb) else stringResource(R.string.codeccomponents_2ad18880)) {
+        KeyValueRow(label = stringResource(R.string.codeccomponents_a2d26c11), value = if (running) "${(scaled * 100).toInt()}%" else "—")
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -146,8 +149,8 @@ fun LevelMeter(level: Float, seconds: Double, running: Boolean, targetSeconds: I
             )
         }
         KeyValueRow(
-            label = "已采集",
-            value = "%.1f 秒 / 建议 %d 秒".format(seconds, targetSeconds)
+            label = stringResource(R.string.codeccomponents_f4bf16b4),
+            value = stringResource(R.string.codeccomponents_1b4497da).format(seconds, targetSeconds)
         )
     }
 }
@@ -156,9 +159,9 @@ fun LevelMeter(level: Float, seconds: Double, running: Boolean, targetSeconds: I
 @Composable
 fun CodecDisclaimer(extra: String) {
     NoteCard(
-        text = "本工具生成/解析的是音频基带信号，不是射频发射。实际通联需要电台、合法执照并遵守" +
-            "《中华人民共和国无线电管理条例》等规定，且应把音频接到电台的音频输入、按合规频率发射。" +
-            "解码为轻量化实现，不含深搜与多信号消除，弱信号灵敏度低于 WSJT-X / 专业 SSTV 软件。" + extra
+        text = stringResource(R.string.codeccomponents_59e66c7d) +
+            stringResource(R.string.codeccomponents_8f764d18) +
+            stringResource(R.string.codeccomponents_222bce8b) + extra
     )
 }
 
@@ -167,7 +170,7 @@ fun writeBytesToUri(context: Context, uri: Uri, bytes: ByteArray): Boolean = run
     context.contentResolver.openOutputStream(uri)?.use { stream ->
         stream.write(bytes)
         stream.flush()
-    } ?: error("无法写入所选位置")
+    } ?: error(AppStrings.get(R.string.codeccomponents_a63d0df2))
     true
 }.getOrElse { false }
 

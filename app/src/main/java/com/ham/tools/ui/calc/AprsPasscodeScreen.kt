@@ -39,6 +39,7 @@ import com.ham.tools.ui.components.ToolScrollColumn
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.AprsPasscode
 import kotlinx.coroutines.delay
+import com.ham.tools.util.AppStrings
 
 /**
  * APRS 验证码：由呼号算出 APRS-IS 登录用的 passcode。

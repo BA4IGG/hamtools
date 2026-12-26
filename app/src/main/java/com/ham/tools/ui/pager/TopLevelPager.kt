@@ -1,6 +1,7 @@
 package com.ham.tools.ui.pager
 
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
@@ -38,6 +39,7 @@ import com.ham.tools.ui.profile.ProfileScreen
 import com.ham.tools.ui.qsl.QslScreen
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import com.ham.tools.util.AppStrings
 
 /**
  * 底部 Dock 对应的五个顶层页面，顺序即 Dock 从左到右的顺序：
@@ -67,6 +69,8 @@ fun TopLevelPager(
     onToolClick: (String) -> Unit,
     onSettingsClick: () -> Unit,
     onAuthorClick: () -> Unit,
+    onAcknowledgementsClick: () -> Unit,
+    onReplayOnboarding: () -> Unit = {},
     onLoginClick: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
@@ -75,6 +79,7 @@ fun TopLevelPager(
     qslBadge: Int = 0,
     qslPrefill: QsoRecord? = null,
     onQslPrefillConsumed: () -> Unit = {},
+    effectiveLanguageCode: String = "zh_cn",
     pagerState: PagerState = rememberPagerState(pageCount = { TOP_LEVEL_PAGE_COUNT })
 ) {
     val scope = rememberCoroutineScope()
@@ -119,6 +124,10 @@ fun TopLevelPager(
     Scaffold(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface,
+        // 各顶层页自带的 Scaffold/HamTopBar 会各自消费一次状态栏留白；
+        // 这里必须清零，否则顶部会叠加出一条多余的空白带（真机长屏尤其明显）。
+        // 底部手势区由 HamDock 自己用 NavigationBarDefaults.windowInsets 处理。
+        contentWindowInsets = WindowInsets(0),
         bottomBar = {
             // 模拟考试期间彻底隐藏 Dock：不给任何「点一下就离开考试」的入口
             if (!examLocked) {
@@ -182,11 +191,14 @@ fun TopLevelPager(
                 PAGE_EXAM -> ExamPracticeScreen(
                     session = session,
                     onLoginClick = onLoginClick,
+                    active = pagerState.currentPage == page,
+                    effectiveLanguageCode = effectiveLanguageCode,
                     modifier = pageModifier
                 )
                 PAGE_ABOUT -> AboutScreen(
-                    onSettingsClick = onSettingsClick,
                     onAuthorClick = onAuthorClick,
+                    onAcknowledgementsClick = onAcknowledgementsClick,
+                    onReplayOnboarding = onReplayOnboarding,
                     modifier = pageModifier
                 )
                 PAGE_QSL -> QslScreen(

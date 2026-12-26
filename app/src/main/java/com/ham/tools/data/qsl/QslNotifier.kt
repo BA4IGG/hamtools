@@ -13,6 +13,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.ham.tools.MainActivity
 import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * QSL 交换申请的本地通知。
@@ -37,10 +38,10 @@ object QslNotifier {
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "QSL 交换申请",
+            AppStrings.get(R.string.qslnotifier_11f4be6c),
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "其他用户向你发起 QSL 卡片交换申请时提醒"
+            description = AppStrings.get(R.string.qslnotifier_85dd5a37)
             setShowBadge(true)
         }
         manager.createNotificationChannel(channel)
@@ -80,14 +81,14 @@ object QslNotifier {
         if (!canNotify(context)) return
         ensureChannel(context)
         val builder = baseBuilder(context)
-            .setContentTitle("收到 QSL 卡片交换申请")
+            .setContentTitle(AppStrings.get(R.string.qslnotifier_2935ff17))
             .setContentText(
-                if (count > 1) "有 $count 条交换申请等你处理，点开查看" else "有 1 条交换申请等你处理，点开查看"
+                if (count > 1) AppStrings.get(R.string.qslnotifier_f3341eef, count) else AppStrings.get(R.string.qslnotifier_ca4ebc23)
             )
             .setStyle(
                 NotificationCompat.BigTextStyle().bigText(
-                    "有人向你发起了 QSL 卡片交换申请。打开「QSL 交换」即可接受或婉拒；" +
-                        "对方接受后才能看到你的邮寄地址。"
+                    AppStrings.get(R.string.qslnotifier_3efe5d8e) +
+                        AppStrings.get(R.string.qslnotifier_c46cf4a6)
                 )
             )
         try {
@@ -102,8 +103,8 @@ object QslNotifier {
         if (!canNotify(context)) return
         ensureChannel(context)
         val builder = baseBuilder(context)
-            .setContentTitle("【演示】通知已就绪")
-            .setContentText("这是一条测试通知，不是真实的交换申请")
+            .setContentTitle(AppStrings.get(R.string.qslnotifier_0bd9baae))
+            .setContentText(AppStrings.get(R.string.qslnotifier_8a25747a))
         try {
             NotificationManagerCompat.from(context).notify(DEMO_NOTIFICATION_ID, builder.build())
         } catch (_: SecurityException) {

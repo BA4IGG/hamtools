@@ -36,6 +36,9 @@ import com.ham.tools.ui.theme.AppShapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * DMR ID 查询：7 位 ID 与呼号双向查询，数据来自 RadioID.net 官方公共接口。
@@ -49,7 +52,7 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val repository = remember(context) { DmrIdRepository(context) }
     var input by rememberSaveable { mutableStateOf("3101234") }
     var result by remember { mutableStateOf<DmrLookup?>(null) }
-    var status by rememberSaveable { mutableStateOf("尚未查询。输入 DMR ID 或呼号，工具会自动识别类型。") }
+    var status by rememberSaveable { mutableStateOf(AppStrings.get(R.string.dmridscreen_d2470235)) }
     var loading by remember { mutableStateOf(false) }
     var history by remember { mutableStateOf(repository.cached()) }
     val scope = rememberCoroutineScope()
@@ -58,7 +61,7 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 
     LaunchedEffect(input) {
         result = null
-        status = "尚未查询。输入 DMR ID 或呼号，工具会自动识别类型。"
+        status = AppStrings.get(R.string.dmridscreen_d2470235)
     }
 
     fun lookup(force: Boolean = false) {
@@ -66,7 +69,7 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val query = input
         loading = true
         result = null
-        status = if (force) "正在重新查询 RadioID.net…" else "正在查询 RadioID.net…"
+        status = if (force) AppStrings.get(R.string.dmridscreen_4848ba35) else AppStrings.get(R.string.dmridscreen_df0f2cb4)
         scope.launch {
             val found = withContext(Dispatchers.IO) { repository.lookup(query, force) }
             if (input != query) {
@@ -77,14 +80,14 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             history = repository.cached()
             status = when (found) {
                 is DmrLookup.Found -> if (found.fromCache) {
-                    "已显示本地缓存 · ${found.source}"
+                    AppStrings.get(R.string.dmridscreen_f2c6017a, found.source)
                 } else {
-                    "在线查询成功 · ${found.source}"
+                    AppStrings.get(R.string.dmridscreen_352769c4, found.source)
                 }
-                is DmrLookup.NotFound -> "官方库中未查到「${found.query}」，可能是新号尚未登记或已从名录移除"
+                is DmrLookup.NotFound -> AppStrings.get(R.string.dmridscreen_69534e7d, found.query)
                 is DmrLookup.Failed -> when (found.reason) {
                     DmrFailure.INVALID_INPUT -> found.detail
-                    DmrFailure.NETWORK -> "${found.detail}。若下方有此前查过的资料，仅为本地缓存。"
+                    DmrFailure.NETWORK -> AppStrings.get(R.string.dmridscreen_422fae0f, found.detail)
                     DmrFailure.UPSTREAM, DmrFailure.PARSE -> found.detail
                 }
             }
@@ -92,19 +95,19 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 
-    ToolScaffold(title = "DMR ID 查询", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.dmridscreen_ef599e33), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "输入 DMR ID 或呼号")
+            SectionLabel(text = stringResource(R.string.dmridscreen_62cf3dac))
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it.uppercase() },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "7 位数字 ID，或业余无线电呼号") },
+                label = { Text(text = stringResource(R.string.dmridscreen_1689c51b)) },
                 supportingText = {
                     Text(
                         text = when (detected) {
-                            null -> "未识别：请输入 1–7 位数字或含字母的呼号"
-                            else -> "已识别为${if (detected.first == com.ham.tools.data.dmrid.DmrQueryKind.ID) " DMR ID " else " 呼号 "}：${detected.second}"
+                            null -> stringResource(R.string.dmridscreen_f808f696)
+                            else -> stringResource(R.string.dmridscreen_5f045ee9, if (detected.first == com.ham.tools.data.dmrid.DmrQueryKind.ID) " DMR ID " else stringResource(R.string.dmridscreen_37f9ee5a), detected.second)
                         },
                         style = MaterialTheme.typography.labelSmall
                     )
@@ -126,23 +129,23 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            StatusBanner(text = status, warning = status.contains("未查到") ||
-                status.contains("网络") || status.contains("失败") ||
-                status.contains("404") || status.contains("未识别") || status.contains("请输入"))
+            StatusBanner(text = status, warning = status.contains(stringResource(R.string.dmridscreen_ad8b972e)) ||
+                status.contains(stringResource(R.string.dmridscreen_8254c302)) || status.contains(stringResource(R.string.dmridscreen_5f749971)) ||
+                status.contains("404") || status.contains(stringResource(R.string.dmridscreen_7648e8c9)) || status.contains(stringResource(R.string.dmridscreen_4b400e89)))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 ActionButton(
-                    text = if (loading) "查询中…" else "查询",
+                    text = if (loading) stringResource(R.string.dmridscreen_6c728d85) else stringResource(R.string.dmridscreen_2728f8cd),
                     onClick = { lookup(false) },
                     modifier = Modifier.weight(1f),
                     enabled = !loading && detected != null,
                     tonal = false
                 )
                 ActionButton(
-                    text = "刷新",
+                    text = stringResource(R.string.dmridscreen_50d016c0),
                     onClick = { lookup(true) },
                     modifier = Modifier.weight(1f),
                     enabled = !loading && detected != null,
@@ -153,20 +156,20 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             (result as? DmrLookup.Found)?.let { found ->
                 InfoSurface(title = found.user.callsign) {
                     KeyValueRow(label = "DMR ID", value = found.user.id)
-                    KeyValueRow(label = "登记姓名", value = found.user.fullName)
-                    KeyValueRow(label = "国家 / 地区", value = found.user.region)
-                    KeyValueRow(label = "备注", value = found.user.remarks ?: "—")
-                    KeyValueRow(label = "数据来源", value = found.source)
+                    KeyValueRow(label = stringResource(R.string.dmridscreen_3b321502), value = found.user.fullName)
+                    KeyValueRow(label = stringResource(R.string.dmridscreen_c01a4622), value = found.user.region)
+                    KeyValueRow(label = stringResource(R.string.dmridscreen_ffb1277d), value = found.user.remarks ?: "—")
+                    KeyValueRow(label = stringResource(R.string.dmridscreen_478e09a6), value = found.source)
                 }
                 StatusBanner(
-                    text = "这是 RadioID.net 的登记资料，不是电台的实时位置，也不代表对方当前在线。",
+                    text = stringResource(R.string.dmridscreen_bbe59f8a),
                     warning = false
                 )
             }
 
-            SectionLabel(text = "最近查询（本机缓存 ${history.size} 条）")
+            SectionLabel(text = stringResource(R.string.dmridscreen_62a594ee, history.size))
             if (history.isEmpty()) {
-                StatusBanner(text = "尚无缓存。查询过的 ID / 呼号会保存在本机，离线时也能回看。")
+                StatusBanner(text = stringResource(R.string.dmridscreen_0b12fd93))
             } else {
                 history.take(8).forEach { user ->
                     Row(
@@ -185,20 +188,20 @@ fun DmrIdScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     onClick = {
                         repository.clear()
                         history = emptyList()
-                        status = "已清空本机 DMR ID 缓存"
+                        status = AppStrings.get(R.string.dmridscreen_3139bfd4)
                     },
                     modifier = Modifier.padding(top = 4.dp)
                 ) {
-                    Text(text = "清空缓存")
+                    Text(text = stringResource(R.string.dmridscreen_92be3cb1))
                 }
             }
 
             NoteCard(
-                text = "数据来自 RadioID.net 官方公共数据库（radioid.net/api），按需单条查询，不会批量下载或再发布名录；" +
-                    "本机仅保留最近 50 条查过的映射，用于离线回看，7 天后视为可能过期。" +
-                    "优先直连官方接口，失败时尝试自部署服务端代理，两者都不可用才回退本地缓存并如实标注。" +
-                    "登记资料可能缺失、滞后或已被注销，不能作为竞赛计分或身份核验依据；" +
-                    "以 RadioID.net 官方最新记录为准。"
+                text = stringResource(R.string.dmridscreen_08afa325) +
+                    stringResource(R.string.dmridscreen_8f54047f) +
+                    stringResource(R.string.dmridscreen_a6524b52) +
+                    stringResource(R.string.dmridscreen_806ae13f) +
+                    stringResource(R.string.dmridscreen_18ed4c03)
             )
         }
     }

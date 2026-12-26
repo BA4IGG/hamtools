@@ -3,6 +3,8 @@ package com.ham.tools.data.exam
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 可打印的模拟试卷。组卷规则与 App 内模拟考试完全一致（同一份 [ExamEngine.buildPaper]），
@@ -18,16 +20,16 @@ data class ExamPaper(
     val questions: List<ExamQuestion>
 ) {
     val serial: String = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.getDefault()).format(Date(createdAt))
-    val title: String = "业余无线电操作证书考试 · ${level.label}模拟试卷"
+    val title: String = AppStrings.get(R.string.exampaperbuilder_71664882, level.label)
     val answers: List<String> = questions.map { it.answer }
     val singleCount: Int get() = questions.count { !it.multi }
     val multiCount: Int get() = questions.count { it.multi }
 
     val intro: List<String> = listOf(
-        "试卷编号 $serial · 题库版本 v20250728 · 本卷由 HAM 工具合集按官方配额随机生成",
-        "共 ${questions.size} 题（单选 $singleCount 题、多选 $multiCount 题）｜建议用时 ${level.minutes} 分钟｜答对 ${level.passScore} 题合格",
-        "多选题漏选、少选、多选均不得分；题目按估算难度由易到难排列，该难度不代表官方分级。",
-        "答案与评分说明见本卷最后一页。"
+        AppStrings.get(R.string.exampaperbuilder_02dee49b, serial),
+        AppStrings.get(R.string.exampaperbuilder_b645b5cc, questions.size, singleCount, multiCount, level.minutes, level.passScore),
+        AppStrings.get(R.string.exampaperbuilder_6668e943),
+        AppStrings.get(R.string.exampaperbuilder_dfc3ee5b)
     )
 }
 

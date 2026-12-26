@@ -33,6 +33,9 @@ import com.ham.tools.ui.theme.AppShapes
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 private fun formatDuration(millis: Long): String {
     val totalSeconds = millis / 1_000L
@@ -93,16 +96,16 @@ fun ExamResultView(
                     )
                     Text(
                         text = when {
-                            result.mode != ExamMode.EXAM -> "本轮练习完成"
-                            result.timedOut -> "考试时间到 · ${if (result.passed) "合格" else "未合格"}"
-                            result.passed -> "恭喜，达到 ${result.level.passScore} 题合格线"
-                            else -> "未达到 ${result.level.passScore} 题合格线"
+                            result.mode != ExamMode.EXAM -> stringResource(R.string.examresultandstats_51af86a7)
+                            result.timedOut -> stringResource(R.string.examresultandstats_8847f399, if (result.passed) stringResource(R.string.examresultandstats_88bf9121) else stringResource(R.string.examresultandstats_843b6a2a))
+                            result.passed -> stringResource(R.string.examresultandstats_e8caf67f, result.level.passScore)
+                            else -> stringResource(R.string.examresultandstats_130e7b9a, result.level.passScore)
                         },
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(top = 4.dp)
                     )
                     Text(
-                        text = "用时 ${formatDuration(result.elapsedMillis)}　·　${result.level.label} ${result.mode.label}",
+                        text = stringResource(R.string.examresultandstats_80d5912f, formatDuration(result.elapsedMillis), result.level.label, result.mode.label),
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 6.dp)
                     )
@@ -111,15 +114,15 @@ fun ExamResultView(
         }
 
         item {
-            ExamSectionCard(title = "成绩明细") {
-                ExamInfoLine("单选题", "$singleCorrect / $singleTotal")
-                ExamInfoLine("多选题", "$multiCorrect / $multiTotal")
-                ExamInfoLine("错题", "${wrongQuestions.size} 题")
+            ExamSectionCard(title = stringResource(R.string.examresultandstats_28f13a87)) {
+                ExamInfoLine(stringResource(R.string.examresultandstats_ff66e21a), "$singleCorrect / $singleTotal")
+                ExamInfoLine(stringResource(R.string.examresultandstats_3c0d7cd1), "$multiCorrect / $multiTotal")
+                ExamInfoLine(stringResource(R.string.examresultandstats_7117567b), stringResource(R.string.examresultandstats_e6324ddc, wrongQuestions.size))
                 if (result.mode == ExamMode.EXAM) {
-                    ExamInfoLine("合格线", "答对 ${result.level.passScore} 题（限时 ${result.level.minutes} 分钟）")
+                    ExamInfoLine(stringResource(R.string.examresultandstats_4e2c997c), stringResource(R.string.examresultandstats_a8e7a4ed, result.level.passScore, result.level.minutes))
                 }
                 Text(
-                    text = "多选题必须与答案完全一致，漏选、少选、多选均不计分。",
+                    text = stringResource(R.string.examresultandstats_661324f1),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp)
@@ -138,13 +141,13 @@ fun ExamResultView(
                     shape = AppShapes.small
                 ) {
                     Icon(imageVector = Icons.Filled.Refresh, contentDescription = null)
-                    Text(text = "再来一轮", modifier = Modifier.padding(start = 4.dp))
+                    Text(text = stringResource(R.string.examresultandstats_07b31d3c), modifier = Modifier.padding(start = 4.dp))
                 }
                 FilledTonalButton(
                     onClick = onWrong,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "重练错题") }
+                ) { Text(text = stringResource(R.string.examresultandstats_049b847d)) }
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -154,19 +157,19 @@ fun ExamResultView(
                     onClick = onHistory,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "历史成绩图表") }
+                ) { Text(text = stringResource(R.string.examresultandstats_9c35d14f)) }
                 FilledTonalButton(
                     onClick = onHome,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "返回练习首页") }
+                ) { Text(text = stringResource(R.string.examresultandstats_42e2aaad)) }
             }
         }
 
         if (wrongQuestions.isNotEmpty()) {
             item {
                 Text(
-                    text = "本轮错题（${wrongQuestions.size}）",
+                    text = stringResource(R.string.examresultandstats_59a9f5b8, wrongQuestions.size),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
@@ -199,7 +202,7 @@ fun ExamWrongBook(
     ) {
         item {
             Text(
-                text = "共 ${wrong.size} 题曾答错。答对后会留在记忆曲线里继续复习，不再自动移出。",
+                text = stringResource(R.string.examresultandstats_89030d53, wrong.size),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -211,18 +214,18 @@ fun ExamWrongBook(
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small,
                     enabled = wrong.isNotEmpty()
-                ) { Text(text = "重练错题") }
+                ) { Text(text = stringResource(R.string.examresultandstats_049b847d)) }
                 FilledTonalButton(
                     onClick = onHome,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "返回首页") }
+                ) { Text(text = stringResource(R.string.examresultandstats_fa9b2c8f)) }
             }
         }
         if (wrong.isEmpty()) {
             item {
                 Text(
-                    text = "还没有错题，先去做一轮练习或模拟考试吧。",
+                    text = stringResource(R.string.examresultandstats_15f45ef4),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp)
@@ -259,7 +262,7 @@ private fun ExamWrongCard(
                 )
                 if (progress != null) {
                     Text(
-                        text = "答错 ${progress.wrongCount} 次",
+                        text = stringResource(R.string.examresultandstats_12db2c09, progress.wrongCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.error,
                         modifier = Modifier.padding(start = 8.dp)
@@ -272,7 +275,7 @@ private fun ExamWrongCard(
                 modifier = Modifier.padding(top = 6.dp)
             )
             Text(
-                text = "正确答案 ${question.answer}（${if (question.multi) "多选" else "单选"}）· ${question.levels} 类 · 章节 ${question.chapter}",
+                text = stringResource(R.string.examresultandstats_955b8a64, question.answer, if (question.multi) stringResource(R.string.examresultandstats_2863cbba) else stringResource(R.string.examresultandstats_e48c3f02), question.levels, question.chapter),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 6.dp)
@@ -298,36 +301,36 @@ fun ExamStats(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            ExamSectionCard(title = "总体") {
+            ExamSectionCard(title = stringResource(R.string.examresultandstats_7b52ab7d)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    ExamStatChip("已学题", "${state.overview.learned}", Modifier.weight(1f))
-                    ExamStatChip("待复习", "${state.overview.due}", Modifier.weight(1f), state.overview.due > 0)
-                    ExamStatChip("已掌握", "${state.overview.mastered}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examresultandstats_09c54465), "${state.overview.learned}", Modifier.weight(1f))
+                    ExamStatChip(stringResource(R.string.examresultandstats_3cd7a56e), "${state.overview.due}", Modifier.weight(1f), state.overview.due > 0)
+                    ExamStatChip(stringResource(R.string.examresultandstats_38981d07), "${state.overview.mastered}", Modifier.weight(1f))
                 }
-                ExamInfoLine("累计作答", "${state.overview.totalAnswered} 次")
-                ExamInfoLine("累计答对", "${state.overview.totalCorrect} 次")
-                ExamInfoLine("正确率", "${(state.overview.accuracy * 100).toInt()}%")
-                ExamInfoLine("模拟考试合格", "${state.overview.examPassed} 次")
+                ExamInfoLine(stringResource(R.string.examresultandstats_ffcc7c60), stringResource(R.string.examresultandstats_eb3b178d, state.overview.totalAnswered))
+                ExamInfoLine(stringResource(R.string.examresultandstats_2bd67de7), stringResource(R.string.examresultandstats_eb3b178d, state.overview.totalCorrect))
+                ExamInfoLine(stringResource(R.string.examresultandstats_f1029a42), "${(state.overview.accuracy * 100).toInt()}%")
+                ExamInfoLine(stringResource(R.string.examresultandstats_e964caa6), stringResource(R.string.examresultandstats_eb3b178d, state.overview.examPassed))
             }
         }
         item {
-            ExamSectionCard(title = "记忆曲线分布", subtitle = "答对晋级，答错回到第 1 档重新巩固") {
+            ExamSectionCard(title = stringResource(R.string.examresultandstats_aa1d0d61), subtitle = stringResource(R.string.examresultandstats_d01964c6)) {
                 stageCount.forEach { (stage, count) ->
                     ExamInfoLine(
-                        label = "第 ${stage + 1} 档 · ${formatInterval(Ebbinghaus.intervalMinutes(stage))} 后复习",
-                        value = "$count 题"
+                        label = stringResource(R.string.examresultandstats_01e04dc9, stage + 1, formatInterval(Ebbinghaus.intervalMinutes(stage))),
+                        value = stringResource(R.string.examresultandstats_e6324ddc, count)
                     )
                 }
             }
         }
         item {
             ExamSectionCard(
-                title = "最近记录",
-                subtitle = "最多保留最近 ${ExamProgressMerge.MAX_HISTORY} 次，只存摘要与错题题号，不存逐题答案"
+                title = stringResource(R.string.examresultandstats_9ab3d851),
+                subtitle = stringResource(R.string.examresultandstats_320a6880, ExamProgressMerge.MAX_HISTORY)
             ) {
                 if (data.history.isEmpty()) {
                     Text(
-                        text = "还没有考试或练习记录。",
+                        text = stringResource(R.string.examresultandstats_1bef9d5d),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -336,7 +339,7 @@ fun ExamStats(
                         val mode = runCatching { ExamMode.valueOf(record.mode) }
                             .getOrDefault(ExamMode.PRACTICE)
                         ExamInfoLine(
-                            label = "${formatTime(record.at)} · ${record.level} 类 ${mode.label}",
+                            label = stringResource(R.string.examresultandstats_5587d6dd, formatTime(record.at), record.level, mode.label),
                             value = "${record.score}/${record.total}${if (record.passed) " ✓" else ""}"
                         )
                     }
@@ -352,19 +355,19 @@ fun ExamStats(
                     onClick = onHistory,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "考试历史与图表") }
+                ) { Text(text = stringResource(R.string.examresultandstats_e3925c41)) }
                 FilledTonalButton(
                     onClick = onHome,
                     modifier = Modifier.weight(1f),
                     shape = AppShapes.small
-                ) { Text(text = "返回首页") }
+                ) { Text(text = stringResource(R.string.examresultandstats_fa9b2c8f)) }
             }
         }
     }
 }
 
 private fun formatInterval(minutes: Long): String = when {
-    minutes < 60 -> "${minutes} 分钟"
-    minutes < 1_440 -> "${minutes / 60} 小时"
-    else -> "${minutes / 1_440} 天"
+    minutes < 60 -> AppStrings.get(R.string.examresultandstats_1cc07d27, minutes)
+    minutes < 1_440 -> AppStrings.get(R.string.examresultandstats_f947ffc0, minutes / 60)
+    else -> AppStrings.get(R.string.examresultandstats_c172a05d, minutes / 1_440)
 }

@@ -1,14 +1,15 @@
 package com.ham.tools.model
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
 
-/** 工具分组。 */
-enum class ToolCategory(val label: String) {
-    CALCULATOR("计算工具"),
-    REFERENCE("查询手册"),
-    AUDIO("音频与硬件"),
-    NETWORK("联网与地图"),
-    LOG("通联与日志")
+/** 工具分组；[labelRes] 让分组标题随界面语言切换。 */
+enum class ToolCategory(val label: String, @StringRes val labelRes: Int) {
+    CALCULATOR("计算工具", com.ham.tools.R.string.tool_category_calculator),
+    REFERENCE("查询手册", com.ham.tools.R.string.tool_category_reference),
+    AUDIO("音频与硬件", com.ham.tools.R.string.tool_category_audio),
+    NETWORK("联网与地图", com.ham.tools.R.string.tool_category_network),
+    LOG("通联与日志", com.ham.tools.R.string.tool_category_log)
 }
 
 /**
@@ -21,6 +22,8 @@ data class ToolMeta(
     val id: String,
     val name: String,
     val description: String,
+    @StringRes val nameRes: Int,
+    @StringRes val descriptionRes: Int,
     val category: ToolCategory,
     val icon: ImageVector,
     val implemented: Boolean = false

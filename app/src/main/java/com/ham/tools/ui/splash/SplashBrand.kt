@@ -40,6 +40,7 @@ import com.ham.tools.R
 import com.ham.tools.ui.components.Motion
 import kotlinx.coroutines.delay
 import kotlin.math.min
+import com.ham.tools.util.AppStrings
 
 /** 启动动画总时长。 */
 const val SPLASH_DURATION_MS = 1500L

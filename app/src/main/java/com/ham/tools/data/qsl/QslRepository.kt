@@ -4,6 +4,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /**
  * 服务端未部署 QSL 接口时的本地演示数据。
@@ -66,7 +68,7 @@ object QslDemoStore {
         qsoMode = radioMode,
         rstSent = "59",
         rstRcvd = "57",
-        note = "演示记录 · 非真实通联",
+        note = AppStrings.get(R.string.qslrepository_db7e2eea),
         status = status,
         registeredPeer = status != QslStatus.RECORDED,
         fromCardId = if (status == QslStatus.COMPLETED && mode == QslMode.EQSL) 901L else null,
@@ -119,9 +121,9 @@ object QslDemoStore {
 
     @Synchronized
     fun directory(query: String): List<QslDirectoryUser> = listOf(
-        QslDirectoryUser("EXAMPLE1", "演示台站 · 华北", "OM89", "演示 QTH", "仅用于体验界面", true, true, false),
-        QslDirectoryUser("EXAMPLE2", "演示台站 · 华东", "PM01", "演示 QTH", "仅用于体验界面", false, true, false),
-        QslDirectoryUser("EXAMPLE3", "演示台站 · 华南", "OL72", "演示 QTH", "仅用于体验界面", true, false, false)
+        QslDirectoryUser("EXAMPLE1", AppStrings.get(R.string.qslrepository_cf254865), "OM89", AppStrings.get(R.string.qslrepository_39aae171), AppStrings.get(R.string.qslrepository_e25f7fe2), true, true, false),
+        QslDirectoryUser("EXAMPLE2", AppStrings.get(R.string.qslrepository_2126ec67), "PM01", AppStrings.get(R.string.qslrepository_39aae171), AppStrings.get(R.string.qslrepository_e25f7fe2), false, true, false),
+        QslDirectoryUser("EXAMPLE3", AppStrings.get(R.string.qslrepository_1746eb92), "OL72", AppStrings.get(R.string.qslrepository_39aae171), AppStrings.get(R.string.qslrepository_e25f7fe2), true, false, false)
     ).filter { query.isBlank() || it.callsign.contains(query.trim().uppercase(), ignoreCase = true) }
 
     @Synchronized
@@ -131,7 +133,7 @@ object QslDemoStore {
     fun createExchange(draft: QslExchangeDraft): QslResult<QslExchange> {
         val peer = draft.peerCallsign.trim().uppercase()
         if (peer.isBlank()) {
-            return QslResult.Failure(QslErrorCode.INVALID_CALLSIGN, "请填写对方呼号")
+            return QslResult.Failure(QslErrorCode.INVALID_CALLSIGN, AppStrings.get(R.string.qslrepository_07709783))
         }
         val duplicate = exchanges.any {
             it.peerCallsign == peer && it.mode == draft.mode &&
@@ -139,7 +141,7 @@ object QslDemoStore {
                 (it.status.isOpen || it.status.isDone)
         }
         if (duplicate) {
-            return QslResult.Failure(QslErrorCode.DUPLICATE_EXCHANGE, "这次通联已有一条交换记录")
+            return QslResult.Failure(QslErrorCode.DUPLICATE_EXCHANGE, AppStrings.get(R.string.qslrepository_9b57facb))
         }
         val status = if (draft.recordOnly) QslStatus.RECORDED else QslStatus.PENDING
         val created = QslExchange(
@@ -152,7 +154,7 @@ object QslDemoStore {
             qsoMode = draft.qsoMode,
             rstSent = draft.rstSent,
             rstRcvd = draft.rstRcvd,
-            note = if (draft.note.isBlank()) "演示记录 · 非真实通联" else draft.note,
+            note = if (draft.note.isBlank()) AppStrings.get(R.string.qslrepository_db7e2eea) else draft.note,
             status = status,
             registeredPeer = !draft.recordOnly,
             createdAt = now(),
@@ -165,15 +167,15 @@ object QslDemoStore {
     @Synchronized
     fun act(id: Long, action: String): QslResult<QslExchange> {
         val current = exchanges.firstOrNull { it.id == id }
-            ?: return QslResult.Failure(QslErrorCode.NOT_FOUND, "交换记录不存在")
+            ?: return QslResult.Failure(QslErrorCode.NOT_FOUND, AppStrings.get(R.string.qslrepository_90d1b990))
         if (action == "accept" && current.direction != QslDirection.INCOMING) {
-            return QslResult.Failure(QslErrorCode.FORBIDDEN, "只有接收方能处理申请")
+            return QslResult.Failure(QslErrorCode.FORBIDDEN, AppStrings.get(R.string.qslrepository_0ccf7f25))
         }
         if (action == "cancel" && current.direction != QslDirection.OUTGOING) {
-            return QslResult.Failure(QslErrorCode.FORBIDDEN, "只有发起方能取消申请")
+            return QslResult.Failure(QslErrorCode.FORBIDDEN, AppStrings.get(R.string.qslrepository_c085e0b9))
         }
         val next = QslStateMachine.next(action, current.mode, current.status)
-            ?: return QslResult.Failure(QslErrorCode.INVALID_TRANSITION, "当前状态不支持该操作")
+            ?: return QslResult.Failure(QslErrorCode.INVALID_TRANSITION, AppStrings.get(R.string.qslrepository_df2ef5f4))
         val updated = current.copy(
             status = next,
             updatedAt = now(),
@@ -187,17 +189,17 @@ object QslDemoStore {
     @Synchronized
     fun contact(id: Long): QslResult<QslContact> {
         val current = exchanges.firstOrNull { it.id == id }
-            ?: return QslResult.Failure(QslErrorCode.NOT_FOUND, "交换记录不存在")
+            ?: return QslResult.Failure(QslErrorCode.NOT_FOUND, AppStrings.get(R.string.qslrepository_90d1b990))
         if (current.status !in listOf(QslStatus.ACCEPTED, QslStatus.SENT, QslStatus.COMPLETED)) {
-            return QslResult.Failure(QslErrorCode.NOT_ACCEPTED, "对方接受交换后才能查看邮寄信息")
+            return QslResult.Failure(QslErrorCode.NOT_ACCEPTED, AppStrings.get(R.string.qslrepository_eee27acf))
         }
         return QslResult.Success(
             QslContact(
                 callsign = current.peerCallsign,
-                displayName = "演示台站",
-                address = "【演示数据】这里不会展示真实邮寄地址",
-                email = "【演示数据】",
-                qth = "演示 QTH",
+                displayName = AppStrings.get(R.string.qslrepository_94e27433),
+                address = AppStrings.get(R.string.qslrepository_ab5e7963),
+                email = AppStrings.get(R.string.qslrepository_dbf27630),
+                qth = AppStrings.get(R.string.qslrepository_39aae171),
                 grid = "OM89"
             ),
             demo = true

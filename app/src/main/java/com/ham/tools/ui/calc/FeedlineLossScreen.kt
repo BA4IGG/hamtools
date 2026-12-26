@@ -21,6 +21,7 @@ import com.ham.tools.ui.components.UnitSelector
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.util.Format
 import com.ham.tools.util.HamMath
+import com.ham.tools.util.AppStrings
 
 private val FREQUENCY_UNITS = listOf("MHz" to 1.0, "kHz" to 0.001)
 private val LENGTH_UNITS = listOf("m" to 1.0, "ft" to HamMath.METERS_PER_FOOT)

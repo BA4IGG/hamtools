@@ -27,6 +27,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.max
+import com.ham.tools.util.AppStrings
+import com.ham.tools.R
 
 /** 一次答题会话。考试模式有倒计时；顺序练习额外记录全量题库里的断点。 */
 data class ExamSession(
@@ -123,7 +125,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                 bank = bank,
                 progressData = data,
                 overview = buildOverview(data),
-                message = if (bank == null) "本地题库读取失败，请重新安装 App" else null
+                message = if (bank == null) AppStrings.get(R.string.examviewmodel_594e87a1) else null
             )
             // 登录态可能在题库加载完成前就到达，这里补一次同步
             if (cloudApi != null) startSync()
@@ -161,13 +163,13 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
 
     /** 考试界面里的「确认退出」：丢弃本次会话，不记成绩、不写复习计划。 */
     fun abandonSession() {
-        _state.value = _state.value.copy(screen = ExamScreenState.Home, message = "已退出，本次作答未计入成绩")
+        _state.value = _state.value.copy(screen = ExamScreenState.Home, message = AppStrings.get(R.string.examviewmodel_19f5b8ea))
     }
 
     fun resetSequentialCursor(level: ExamLevel = _state.value.level) {
         val data = repo.resetCursor(_state.value.progressData, level)
         persist(data)
-        _state.value = _state.value.copy(message = "${level.label}顺序练习已回到第 1 题")
+        _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_43d9b6cd, level.label))
     }
 
     // ------------------------------------------------------------------ 开始答题
@@ -187,7 +189,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                 startIndex = plan.startIndex
                 totalInLevel = plan.totalInLevel
                 if (plan.restarted) {
-                    _state.value = _state.value.copy(message = "上一轮已做完，本轮从第 1 题重新开始")
+                    _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_b9a7fa44))
                 }
                 plan.questions
             }
@@ -218,10 +220,10 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun emptyHint(mode: ExamMode): String = when (mode) {
-        ExamMode.REVIEW -> "当前没有到期需要复习的题目，先做一轮顺序练习吧"
-        ExamMode.WRONG -> "错题本还是空的，先去练习或模拟考试"
-        ExamMode.PRACTICE -> "该类别题库暂时不可用"
-        else -> "题库暂时不可用"
+        ExamMode.REVIEW -> AppStrings.get(R.string.examviewmodel_8c8be08b)
+        ExamMode.WRONG -> AppStrings.get(R.string.examviewmodel_4de63f9c)
+        ExamMode.PRACTICE -> AppStrings.get(R.string.examviewmodel_c484e016)
+        else -> AppStrings.get(R.string.examviewmodel_6b452318)
     }
 
     fun toggleOption(optionIndex: Int) {
@@ -254,7 +256,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         if (question.id in quiz.revealed) return
         val selected = quiz.session.answers[question.id].orEmpty()
         if (selected.isEmpty()) {
-            _state.value = _state.value.copy(message = "请先选择答案")
+            _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_67d9c13b))
             return
         }
         val correct = ExamEngine.isCorrect(question, selected)
@@ -291,7 +293,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         val session = quiz.session
         if (session.index == session.questions.lastIndex) {
             if (session.mode == ExamMode.EXAM) {
-                _state.value = _state.value.copy(message = "已经是最后一题，点「交卷」查看成绩")
+                _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_dba5a82a))
             } else {
                 finish(false)
             }
@@ -381,7 +383,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
             level, bank, _state.value.progressData.progress, Int.MAX_VALUE
         )
         if (questions.isEmpty()) {
-            _state.value = _state.value.copy(message = "错题本还是空的")
+            _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_faff934d))
             return
         }
         _state.value = _state.value.copy(
@@ -417,12 +419,12 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                     paperGenerating = false,
                     paperFileName = name,
                     paperBytes = bytes,
-                    message = "试卷已生成（${level.totalCount} 题 + 答案页），请选择保存位置"
+                    message = AppStrings.get(R.string.examviewmodel_98742854, level.totalCount)
                 )
             }.onFailure {
                 _state.value = _state.value.copy(
                     paperGenerating = false,
-                    message = "试卷生成失败：${it.message.orEmpty()}"
+                    message = AppStrings.get(R.string.examviewmodel_30f87d32, it.message.orEmpty())
                 )
             }
         }
@@ -437,7 +439,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         _state.value = _state.value.copy(
             paperBytes = null,
             paperFileName = null,
-            message = if (saved) "试卷已保存，可在「下载」中查看或打印" else "已取消保存"
+            message = if (saved) AppStrings.get(R.string.examviewmodel_2d42a6e0) else AppStrings.get(R.string.examviewmodel_073b86a6)
         )
     }
 
@@ -451,9 +453,9 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         syncReady = false
         cloudApi = token?.takeIf { it.isNotBlank() }?.let { ExamCloudApi(it) }
         val sync = if (cloudApi == null) {
-            ExamSyncUi(ExamSyncPhase.LOCAL_ONLY, signedIn = false, detail = "未登录 · 记录仅保存在本机")
+            ExamSyncUi(ExamSyncPhase.LOCAL_ONLY, signedIn = false, detail = AppStrings.get(R.string.examviewmodel_69d74db4))
         } else {
-            ExamSyncUi(ExamSyncPhase.CHECKING, signedIn = true, detail = "正在连接账号…")
+            ExamSyncUi(ExamSyncPhase.CHECKING, signedIn = true, detail = AppStrings.get(R.string.examviewmodel_68675e2f))
         }
         _state.value = _state.value.copy(sync = sync)
         if (cloudApi != null && initialized) startSync()
@@ -462,7 +464,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
     /** 手动「立即同步」：重新探测 + 拉取 + 合并 + 回写。 */
     fun syncNow() {
         if (cloudApi == null) {
-            _state.value = _state.value.copy(message = "请先登录账号")
+            _state.value = _state.value.copy(message = AppStrings.get(R.string.examviewmodel_b757a6fd))
             return
         }
         startSync()
@@ -472,7 +474,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         val api = cloudApi ?: return
         syncJob?.cancel()
         syncJob = viewModelScope.launch {
-            setSync(ExamSyncPhase.SYNCING, "正在与账号同步…")
+            setSync(ExamSyncPhase.SYNCING, AppStrings.get(R.string.examviewmodel_d18bc178))
             when (val ping = api.ping()) {
                 is ExamCloudResult.Success -> Unit
                 is ExamCloudResult.Failure -> {
@@ -502,7 +504,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                             syncReady = true
                             setSync(
                                 ExamSyncPhase.SYNCED,
-                                "已与账号同步 · 复习进度 / 错题 / 考试历史",
+                                AppStrings.get(R.string.examviewmodel_8bcb5d44),
                                 System.currentTimeMillis()
                             )
                         }
@@ -523,11 +525,11 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun syncDetail(code: ExamSyncError, message: String): String = when (code) {
-        ExamSyncError.NOT_DEPLOYED -> "服务端尚未部署学习记录接口 · 当前仅保存在本机"
-        ExamSyncError.NETWORK -> "网络不通，记录仍保存在本机，稍后可重试"
-        ExamSyncError.AUTH -> "登录状态已失效，请重新登录"
-        ExamSyncError.BAD_RESPONSE -> "服务器返回内容异常，记录仍保存在本机"
-        ExamSyncError.SERVER -> message.ifBlank { "服务器暂时不可用，记录仍保存在本机" }
+        ExamSyncError.NOT_DEPLOYED -> AppStrings.get(R.string.examviewmodel_3a84dd3f)
+        ExamSyncError.NETWORK -> AppStrings.get(R.string.examviewmodel_2c7adad5)
+        ExamSyncError.AUTH -> AppStrings.get(R.string.examviewmodel_a272626a)
+        ExamSyncError.BAD_RESPONSE -> AppStrings.get(R.string.examviewmodel_54d43b00)
+        ExamSyncError.SERVER -> message.ifBlank { AppStrings.get(R.string.examviewmodel_6de936af) }
     }
 
     private fun setSync(phase: ExamSyncPhase, detail: String, at: Long = _state.value.sync.lastSyncedAt) {
@@ -546,7 +548,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
             when (val result = api.push(_state.value.progressData)) {
                 is ExamCloudResult.Success -> setSync(
                     ExamSyncPhase.SYNCED,
-                    "已与账号同步 · 复习进度 / 错题 / 考试历史",
+                    AppStrings.get(R.string.examviewmodel_8bcb5d44),
                     System.currentTimeMillis()
                 )
                 is ExamCloudResult.Failure -> {
@@ -566,7 +568,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
                     is ExamCloudResult.Success -> Unit
                     is ExamCloudResult.Failure -> {
                         _state.value = _state.value.copy(
-                            message = "本机记录已清空，但云端删除失败，下次同步可能恢复旧记录"
+                            message = AppStrings.get(R.string.examviewmodel_a3464c91)
                         )
                     }
                 }
@@ -574,7 +576,7 @@ class ExamViewModel(application: Application) : AndroidViewModel(application) {
         }
         _state.value = _state.value.copy(
             screen = ExamScreenState.Home,
-            message = "学习记录已清空"
+            message = AppStrings.get(R.string.examviewmodel_76bf7f3b)
         )
     }
 

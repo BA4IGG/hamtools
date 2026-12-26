@@ -30,6 +30,9 @@ import com.ham.tools.ui.components.ToolScaffold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * DX 集群：spots 列表 + 频段筛选 + 在线同步。
@@ -41,11 +44,11 @@ import kotlinx.coroutines.withContext
 @Composable
 fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     var query by rememberSaveable { mutableStateOf("") }
-    var band by rememberSaveable { mutableStateOf("全部") }
+    var band by rememberSaveable { mutableStateOf(AppStrings.get(R.string.dxclusterscreen_41f1e30e)) }
     var spots by remember { mutableStateOf(DxSpotTable.spots) }
     var loading by remember { mutableStateOf(false) }
     var source by rememberSaveable {
-        mutableStateOf("内置示例数据，非实时通联信息")
+        mutableStateOf(AppStrings.get(R.string.dxclusterscreen_248f1932))
     }
     val scope = rememberCoroutineScope()
     val client = remember { HamDataClient() }
@@ -57,9 +60,9 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             val feed = withContext(Dispatchers.IO) { client.fetchSpots() }
             if (feed != null && feed.live && feed.spots.isNotEmpty()) {
                 spots = feed.spots
-                source = "实时数据 · ${feed.source}"
+                source = AppStrings.get(R.string.dxclusterscreen_d6e8a9df, feed.source)
             } else {
-                source = "在线源不可用，当前仍为内置 EXAMPLE 样例（非实时）"
+                source = AppStrings.get(R.string.dxclusterscreen_37c6a8fe)
             }
             loading = false
         }
@@ -68,7 +71,7 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val keyword = query.trim().uppercase()
     val filtered = remember(spots, keyword, band) {
         spots.filter { spot ->
-            val matchesBand = band == "全部" || spot.bandLabel == band
+            val matchesBand = band == AppStrings.get(R.string.dxclusterscreen_41f1e30e) || spot.bandLabel == band
             val matchesKeyword = keyword.isEmpty() ||
                 spot.dxCallsign.contains(keyword) ||
                 spot.spotter.contains(keyword) ||
@@ -76,17 +79,17 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             matchesBand && matchesKeyword
         }
     }
-    val bands = listOf("全部", "160m", "80m", "40m", "30m", "20m", "17m", "15m", "12m", "10m")
+    val bands = listOf(stringResource(R.string.dxclusterscreen_41f1e30e), "160m", "80m", "40m", "30m", "20m", "17m", "15m", "12m", "10m")
 
-    ToolScaffold(title = "DX 集群", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.dxclusterscreen_3466fe7f), onBack = onBack, modifier = modifier) { padding ->
         ReferenceListScaffold(
             innerPadding = padding,
-            countLabel = "共 ${filtered.size} 条 spot",
+            countLabel = stringResource(R.string.dxclusterscreen_ea0b682e, filtered.size),
             header = {
                 SearchField(
                     value = query,
                     onValueChange = { query = it },
-                    label = "搜索呼号 / spotter / 备注"
+                    label = stringResource(R.string.dxclusterscreen_f03465ef)
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -130,9 +133,9 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                         }
                     }
                 }
-                StatusBanner(text = "数据来源：$source", warning = source.contains("不可用"))
+                StatusBanner(text = stringResource(R.string.dxclusterscreen_06fcff2c, source), warning = source.contains(stringResource(R.string.dxclusterscreen_781ff572)))
                 ActionButton(
-                    text = if (loading) "获取实时 spots…" else "刷新实时 spots",
+                    text = if (loading) stringResource(R.string.dxclusterscreen_46947c12) else stringResource(R.string.dxclusterscreen_186d2939),
                     onClick = { refresh() },
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !loading,
@@ -141,7 +144,7 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             },
             listContent = {
                 if (filtered.isEmpty()) {
-                    item { EmptyResultHint(text = "没有匹配的 spot，换个频段或关键词试试") }
+                    item { EmptyResultHint(text = stringResource(R.string.dxclusterscreen_1b802524)) }
                 } else {
                     itemsIndexed(filtered) { index, spot ->
                         SpotCard(index = index, spot = spot)
@@ -155,10 +158,10 @@ fun DxClusterScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 private fun SpotCard(index: Int, spot: DxSpot) {
     EntryCard(index = index) {
-        InfoRow(label = "时间", value = spot.time, emphasize = true)
-        InfoRow(label = "DX 呼号", value = spot.dxCallsign, emphasize = true)
-        InfoRow(label = "频率", value = "%.1f kHz · %s".format(spot.freqKHz, spot.bandLabel))
+        InfoRow(label = stringResource(R.string.dxclusterscreen_14d0fa0c), value = spot.time, emphasize = true)
+        InfoRow(label = stringResource(R.string.dxclusterscreen_e2066a86), value = spot.dxCallsign, emphasize = true)
+        InfoRow(label = stringResource(R.string.dxclusterscreen_1965b1c8), value = "%.1f kHz · %s".format(spot.freqKHz, spot.bandLabel))
         InfoRow(label = "Spotter", value = spot.spotter)
-        InfoRow(label = "备注", value = spot.comment)
+        InfoRow(label = stringResource(R.string.dxclusterscreen_ffb1277d), value = spot.comment)
     }
 }

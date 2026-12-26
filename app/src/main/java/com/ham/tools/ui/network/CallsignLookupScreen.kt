@@ -33,6 +33,9 @@ import com.ham.tools.util.Format
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 呼号查询：离线前缀表解析 + HamDB 在线执照资料。
@@ -47,7 +50,7 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val profile = remember(input) { CallsignLookup.parse(input) }
 
     var online by remember { mutableStateOf<OnlineCallsign?>(null) }
-    var onlineStatus by rememberSaveable { mutableStateOf("尚未发起在线查询，下方为内置离线前缀表结果") }
+    var onlineStatus by rememberSaveable { mutableStateOf(AppStrings.get(R.string.callsignlookupscreen_9a3dc733)) }
     var onlineLoading by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val client = remember { HamDataClient() }
@@ -55,7 +58,7 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     // 输入变化时清掉上一次的在线结果，避免把旧呼号的资料显示在新呼号下面
     LaunchedEffect(input) {
         online = null
-        onlineStatus = "尚未发起在线查询，下方为内置离线前缀表结果"
+        onlineStatus = AppStrings.get(R.string.callsignlookupscreen_9a3dc733)
     }
 
     fun lookupOnline() {
@@ -63,7 +66,7 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         val requested = input
         onlineLoading = true
         online = null
-        onlineStatus = "正在查询 HamDB 在线呼号库…"
+        onlineStatus = AppStrings.get(R.string.callsignlookupscreen_72bcd9be)
         scope.launch {
             val result = withContext(Dispatchers.IO) { client.fetchCallsign(requested) }
             // 查询期间用户改了呼号，就丢弃这次结果
@@ -73,22 +76,22 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
             online = result
             onlineStatus = if (result != null) {
-                "在线查询成功 · ${result.source}"
+                AppStrings.get(R.string.callsignlookupscreen_352769c4, result.source)
             } else {
-                "在线源不可用或该呼号无记录，下方仍为内置离线前缀表结果"
+                AppStrings.get(R.string.callsignlookupscreen_6ec3d828)
             }
             onlineLoading = false
         }
     }
 
-    ToolScaffold(title = "呼号查询", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.callsignlookupscreen_be3eda7d), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "输入呼号")
+            SectionLabel(text = stringResource(R.string.callsignlookupscreen_8e7377d8))
             OutlinedTextField(
                 value = input,
                 onValueChange = { input = it.uppercase() },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = "呼号，可带 /P、/M、/KH6 等后缀") },
+                label = { Text(text = stringResource(R.string.callsignlookupscreen_8fa45b6a)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -107,16 +110,16 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
 
             if (!profile.isValid) {
-                StatusBanner(text = "未能识别该呼号的前缀，请检查拼写或换一个呼号", warning = true)
+                StatusBanner(text = stringResource(R.string.callsignlookupscreen_cb4ce287), warning = true)
             }
 
-            SectionLabel(text = "在线呼号资料（HamDB）")
+            SectionLabel(text = stringResource(R.string.callsignlookupscreen_e412fdc8))
             StatusBanner(
                 text = onlineStatus,
-                warning = onlineStatus.contains("不可用")
+                warning = onlineStatus.contains(stringResource(R.string.callsignlookupscreen_781ff572))
             )
             ActionButton(
-                text = if (onlineLoading) "查询中…" else "在线查询呼号资料",
+                text = if (onlineLoading) stringResource(R.string.callsignlookupscreen_6c728d85) else stringResource(R.string.callsignlookupscreen_8e5b91b3),
                 onClick = { lookupOnline() },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !onlineLoading,
@@ -124,34 +127,34 @@ fun CallsignLookupScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             )
             online?.let { info ->
                 InfoSurface(title = info.callsign) {
-                    KeyValueRow(label = "登记名称", value = info.name ?: "—")
-                    KeyValueRow(label = "国家", value = info.country ?: "—")
-                    KeyValueRow(label = "执照网格", value = info.grid ?: "—")
-                    KeyValueRow(label = "执照等级", value = info.licenseClass ?: "—")
-                    KeyValueRow(label = "数据来源", value = info.source)
+                    KeyValueRow(label = stringResource(R.string.callsignlookupscreen_2ae7c3e1), value = info.name ?: "—")
+                    KeyValueRow(label = stringResource(R.string.callsignlookupscreen_bc23c029), value = info.country ?: "—")
+                    KeyValueRow(label = stringResource(R.string.callsignlookupscreen_2a7e82b7), value = info.grid ?: "—")
+                    KeyValueRow(label = stringResource(R.string.callsignlookupscreen_c8ca8d1b), value = info.licenseClass ?: "—")
+                    KeyValueRow(label = stringResource(R.string.callsignlookupscreen_478e09a6), value = info.source)
                 }
-                StatusBanner(text = "在线资料是执照登记信息，不是电台的实时位置。")
+                StatusBanner(text = stringResource(R.string.callsignlookupscreen_2c667760))
             }
 
-            SectionLabel(text = "归属信息（离线前缀表）")
+            SectionLabel(text = stringResource(R.string.callsignlookupscreen_2cf2bf71))
             InfoSurface(title = profile.normalized.ifEmpty { "—" }) {
-                KeyValueRow(label = "国家 / 实体", value = profile.entity)
-                KeyValueRow(label = "英文名称", value = profile.entityEn)
-                KeyValueRow(label = "大洲", value = profile.continent)
-                KeyValueRow(label = "CQ 分区", value = profile.cqZone?.toString() ?: Format.PLACEHOLDER)
-                KeyValueRow(label = "ITU 分区", value = profile.ituZone?.toString() ?: Format.PLACEHOLDER)
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_47ac70f6), value = profile.entity)
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_6a1df39f), value = profile.entityEn)
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_4cdde700), value = profile.continent)
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_316d8c49), value = profile.cqZone?.toString() ?: Format.PLACEHOLDER)
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_b3f95d97), value = profile.ituZone?.toString() ?: Format.PLACEHOLDER)
             }
 
-            SectionLabel(text = "后缀与中国分区")
+            SectionLabel(text = stringResource(R.string.callsignlookupscreen_736771da))
             InfoSurface {
-                KeyValueRow(label = "斜杠后缀", value = profile.suffix ?: "无")
-                KeyValueRow(label = "后缀含义", value = profile.suffixMeaning ?: "—")
-                KeyValueRow(label = "中国呼号分区", value = profile.chinaRegion ?: "非中国呼号或不适用")
-                KeyValueRow(label = "备注", value = profile.prefixNote ?: "—")
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_5f42aba3), value = profile.suffix ?: stringResource(R.string.callsignlookupscreen_27055417))
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_0254e0e5), value = profile.suffixMeaning ?: "—")
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_7bca9515), value = profile.chinaRegion ?: stringResource(R.string.callsignlookupscreen_b1ce87a8))
+                KeyValueRow(label = stringResource(R.string.callsignlookupscreen_ffb1277d), value = profile.prefixNote ?: "—")
             }
 
             NoteCard(
-                text = "归属信息来自内置离线前缀表（ITU 呼号序列划分与常用 DXCC 列表），按最长前缀优先匹配，因此 W1AW/KH6 会落到夏威夷而不是美国本土，断网也能用。在线资料来自 HamDB 免费公开 API，属执照登记信息，可能缺失或过期（对美国 FCC 执照覆盖最好），不能作为竞赛计分或奖状申请依据；这类用途请以 DXCC 官方最新列表为准。"
+                text = stringResource(R.string.callsignlookupscreen_36c6f807)
             )
         }
     }

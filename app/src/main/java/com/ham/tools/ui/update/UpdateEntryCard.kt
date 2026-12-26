@@ -33,6 +33,7 @@ import com.ham.tools.data.update.UpdateStatus
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.ham.tools.util.AppStrings
 
 /**
  * 关于页的「检测更新」入口，也是检测结果的展示位与发布通道切换处。

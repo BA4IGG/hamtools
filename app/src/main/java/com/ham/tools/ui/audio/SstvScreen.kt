@@ -47,6 +47,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import kotlin.math.ceil
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * SSTV 编解码工具页：选图 → 生成基带音频 → 播放/保存 WAV；
@@ -65,9 +68,9 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val mode = SstvMode.fromLabel(modeLabel)
     val targetSeconds = ceil(mode.imageMs / 1000.0).toInt() + 3
 
-    var imageName by rememberSaveable { mutableStateOf("内置测试图") }
+    var imageName by rememberSaveable { mutableStateOf(AppStrings.get(R.string.sstvscreen_ec97ce9a)) }
     var pixels by remember { mutableStateOf<IntArray?>(null) }
-    var status by rememberSaveable { mutableStateOf("尚未生成信号") }
+    var status by rememberSaveable { mutableStateOf(AppStrings.get(R.string.sstvscreen_8e6f059d)) }
     var busy by remember { mutableStateOf(false) }
     var decodedImage by remember { mutableStateOf<SstvImage?>(null) }
     var pendingWav by remember { mutableStateOf<ByteArray?>(null) }
@@ -83,15 +86,15 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     fun decode(data: ShortArray, rate: Int) {
         if (busy) return
         busy = true
-        status = "正在解码 ${"%.1f".format(data.size.toDouble() / rate)} 秒音频…"
+        status = AppStrings.get(R.string.sstvscreen_d25b7614, "%.1f".format(data.size.toDouble() / rate))
         scope.launch {
             val image = withContext(Dispatchers.Default) {
                 runCatching { SstvCodec.decode(data, rate) }.getOrNull()
             }
             decodedImage = image
             status = if (image == null) {
-                "未识别到支持的 SSTV 信号。请确认 VIS 头完整、信号较强、无明显噪声；" +
-                    "仅支持 Robot36 / Martin M1 / Scottie S1。"
+                AppStrings.get(R.string.sstvscreen_624131b7) +
+                    AppStrings.get(R.string.sstvscreen_da0f6292)
             } else image.note
             busy = false
         }
@@ -101,7 +104,7 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     fun generate(onReady: (ShortArray) -> Unit) {
         if (busy) return
         busy = true
-        status = "正在生成 ${mode.label} 音频…"
+        status = AppStrings.get(R.string.sstvscreen_b6a685e3, mode.label)
         // 在主线程取一次快照，避免后台协程里读 Compose 状态
         val source = sourcePixels()
         val selectedMode = mode
@@ -112,8 +115,8 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     selectedMode, SstvCodec.SAMPLE_RATE
                 )
             }
-            status = "已生成 ${"%.1f".format(pcm.size.toDouble() / SstvCodec.SAMPLE_RATE)} 秒 " +
-                "${selectedMode.label} 音频（VIS ${selectedMode.visCode}）"
+            status = AppStrings.get(R.string.sstvscreen_fdfab080, "%.1f".format(pcm.size.toDouble() / SstvCodec.SAMPLE_RATE)) +
+                AppStrings.get(R.string.sstvscreen_ecd4a4c6, selectedMode.label, selectedMode.visCode)
             busy = false
             onReady(pcm)
         }
@@ -124,7 +127,7 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) { uri: Uri? ->
         val bytes = pendingWav
         if (uri != null && bytes != null) {
-            status = if (writeBytesToUri(context, uri, bytes)) "WAV 已保存到所选位置" else "保存失败：无法写入所选位置"
+            status = if (writeBytesToUri(context, uri, bytes)) AppStrings.get(R.string.sstvscreen_1d9f0baa) else AppStrings.get(R.string.sstvscreen_04d9a2bc)
         }
         pendingWav = null
     }
@@ -134,7 +137,7 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     ) { uri: Uri? ->
         val bytes = pendingPng
         if (uri != null && bytes != null) {
-            status = if (writeBytesToUri(context, uri, bytes)) "PNG 已保存到所选位置" else "保存失败：无法写入所选位置"
+            status = if (writeBytesToUri(context, uri, bytes)) AppStrings.get(R.string.sstvscreen_fa03fc50) else AppStrings.get(R.string.sstvscreen_04d9a2bc)
         }
         pendingPng = null
     }
@@ -147,9 +150,9 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             context.contentResolver.openInputStream(uri)?.use { WavIo.decode(it.readBytes()) }
         }.getOrNull()
         if (wav == null) {
-            status = "导入失败：只支持 16bit PCM 单声道/立体声 WAV"
+            status = AppStrings.get(R.string.sstvscreen_ab9d89f7)
         } else {
-            status = "已导入 WAV：${"%.1f".format(wav.pcm.size.toDouble() / wav.sampleRate)} 秒"
+            status = AppStrings.get(R.string.sstvscreen_397efdc1, "%.1f".format(wav.pcm.size.toDouble() / wav.sampleRate))
             decode(wav.pcm, wav.sampleRate)
         }
     }
@@ -176,11 +179,11 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }.getOrNull()
             }
             if (loaded == null) {
-                status = "读取图片失败，仍可使用内置测试图"
+                status = AppStrings.get(R.string.sstvscreen_2ce6abb1)
             } else {
                 pixels = loaded
-                imageName = "所选图片（已缩放到 ${selectedMode.width}×${selectedMode.height}）"
-                status = "已载入图片，可生成 ${selectedMode.label} 音频"
+                imageName = AppStrings.get(R.string.sstvscreen_f6d9260b, selectedMode.width, selectedMode.height)
+                status = AppStrings.get(R.string.sstvscreen_276cba8d, selectedMode.label)
             }
         }
     }
@@ -196,7 +199,7 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             }
         }.getOrNull()
         if (bytes == null) {
-            status = "生成 PNG 失败"
+            status = AppStrings.get(R.string.sstvscreen_9e2103a0)
         } else {
             pendingPng = bytes
             savePng.launch("SSTV_${System.currentTimeMillis()}.png")
@@ -215,9 +218,9 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         }
     }
 
-    ToolScaffold(title = "SSTV 编解码", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.sstvscreen_b5866e42), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "编码模式")
+            SectionLabel(text = stringResource(R.string.sstvscreen_e9bdc78a))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -234,28 +237,28 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     }
                 }
             }
-            InfoSurface(title = "模式参数") {
-                KeyValueRow(label = "VIS 码 / 分辨率", value = "${mode.visCode} / ${mode.width}×${mode.height}")
-                KeyValueRow(label = "每行时长", value = "%.3f ms".format(mode.lineMs))
-                KeyValueRow(label = "整幅音频", value = "%.1f 秒".format(mode.imageMs / 1000.0))
-                KeyValueRow(label = "待编码图像", value = imageName)
+            InfoSurface(title = stringResource(R.string.sstvscreen_e8f0cf1c)) {
+                KeyValueRow(label = stringResource(R.string.sstvscreen_be7262f8), value = "${mode.visCode} / ${mode.width}×${mode.height}")
+                KeyValueRow(label = stringResource(R.string.sstvscreen_857aa1cd), value = "%.3f ms".format(mode.lineMs))
+                KeyValueRow(label = stringResource(R.string.sstvscreen_7594cf94), value = stringResource(R.string.sstvscreen_856ab190).format(mode.imageMs / 1000.0))
+                KeyValueRow(label = stringResource(R.string.sstvscreen_dc56317f), value = imageName)
             }
             CodecActionRow(
-                primary = "选择图片",
+                primary = stringResource(R.string.sstvscreen_847d1a38),
                 onPrimary = { pickImage.launch("image/*") },
-                secondary = "内置测试图",
+                secondary = stringResource(R.string.sstvscreen_ec97ce9a),
                 onSecondary = {
                     pixels = null
-                    imageName = "内置测试图"
-                    status = "已切换为内置测试图"
+                    imageName = AppStrings.get(R.string.sstvscreen_ec97ce9a)
+                    status = AppStrings.get(R.string.sstvscreen_6d8b3511)
                 }
             )
 
-            SectionLabel(text = "生成与播放")
+            SectionLabel(text = stringResource(R.string.sstvscreen_8e7cc59a))
             CodecActionRow(
-                primary = "生成并播放",
+                primary = stringResource(R.string.sstvscreen_96ddc8f2),
                 onPrimary = { generate { pcm -> engine.play(pcm) } },
-                secondary = "保存 WAV",
+                secondary = stringResource(R.string.sstvscreen_3c3944e7),
                 onSecondary = {
                     generate { pcm ->
                         pendingWav = WavIo.encode(pcm, SstvCodec.SAMPLE_RATE)
@@ -266,18 +269,18 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 secondaryEnabled = !busy
             )
             CodecActionRow(
-                primary = "本机自测解码",
+                primary = stringResource(R.string.sstvscreen_b93842cd),
                 onPrimary = { generate { pcm -> decode(pcm, SstvCodec.SAMPLE_RATE) } },
-                secondary = "导入 WAV 解码",
+                secondary = stringResource(R.string.sstvscreen_22dcbf4b),
                 onSecondary = { openWav.launch("audio/*") },
                 primaryEnabled = !busy
             )
-            InfoSurface(title = "编码状态") {
-                KeyValueRow(label = "状态", value = status)
-                KeyValueRow(label = "频率", value = "同步 1200 Hz · 黑 1500 Hz · 白 2300 Hz")
+            InfoSurface(title = stringResource(R.string.sstvscreen_41ab4b98)) {
+                KeyValueRow(label = stringResource(R.string.sstvscreen_da3ac488), value = status)
+                KeyValueRow(label = stringResource(R.string.sstvscreen_1965b1c8), value = stringResource(R.string.sstvscreen_4699f650))
             }
 
-            SectionLabel(text = "麦克风解码")
+            SectionLabel(text = stringResource(R.string.sstvscreen_6ce071e8))
             MicPermissionCard(state = permission)
             LevelMeter(
                 level = level,
@@ -294,24 +297,24 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
             CodecActionRow(
-                primary = if (recording) "停止并解码" else "开始监听（约 $targetSeconds 秒）",
+                primary = if (recording) stringResource(R.string.sstvscreen_950eb5b5) else stringResource(R.string.sstvscreen_bbaf67e7, targetSeconds),
                 onPrimary = {
                     if (recording) {
                         val captured = mic.stop()
                         decode(captured, MicCapture.SAMPLE_RATE)
                     } else {
                         mic.clearError()
-                        if (!mic.start()) status = mic.error.value ?: "无法启动麦克风"
+                        if (!mic.start()) status = mic.error.value ?: AppStrings.get(R.string.sstvscreen_ddc8c3dc)
                     }
                 },
                 primaryEnabled = permission.granted && !busy,
-                secondary = "清空图像",
+                secondary = stringResource(R.string.sstvscreen_112b1678),
                 onSecondary = { decodedImage = null },
                 secondaryEnabled = decodedImage != null
             )
 
             decodedImage?.let { image ->
-                SectionLabel(text = "解码图像")
+                SectionLabel(text = stringResource(R.string.sstvscreen_5b476d67))
                 val bitmap = remember(image) {
                     Bitmap.createBitmap(
                         image.argb, image.width, image.height, Bitmap.Config.ARGB_8888
@@ -319,25 +322,25 @@ fun SstvScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
                 Image(
                     bitmap = bitmap,
-                    contentDescription = "解码得到的 SSTV 图像",
+                    contentDescription = stringResource(R.string.sstvscreen_0aafd6bd),
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(image.width.toFloat() / image.height)
                         .padding(vertical = 8.dp)
                 )
-                InfoSurface(title = "识别信息") {
-                    KeyValueRow(label = "结果", value = image.note)
+                InfoSurface(title = stringResource(R.string.sstvscreen_9a98aedf)) {
+                    KeyValueRow(label = stringResource(R.string.sstvscreen_764652ac), value = image.note)
                 }
                 ActionButton(
-                    text = "保存 PNG",
+                    text = stringResource(R.string.sstvscreen_3aea679e),
                     onClick = { exportPng(image) },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
             CodecDisclaimer(
-                extra = "SSTV 只支持 Robot36 / Martin M1 / Scottie S1，解码用 I/Q 鉴频 + VIS 识别 + 行同步，" +
-                    "不做斜率与倾斜校正、自动增益，弱信号或有频偏时效果不如专业软件。"
+                extra = stringResource(R.string.sstvscreen_2604c4cb) +
+                    stringResource(R.string.sstvscreen_bf351cf5)
             )
         }
     }

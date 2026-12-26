@@ -20,6 +20,7 @@ import com.ham.tools.ui.components.UnitSelector
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.util.Format
 import com.ham.tools.util.HamMath
+import com.ham.tools.util.AppStrings
 
 private const val END_EFFECT_FACTOR = 0.95
 private const val INVERTED_V_SHORTENING = 0.96

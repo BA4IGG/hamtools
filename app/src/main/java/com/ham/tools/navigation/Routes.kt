@@ -6,6 +6,7 @@ object Routes {
     const val ABOUT = "about"
     const val SETTINGS = "settings"
     const val AUTHOR = "author"
+    const val ACKNOWLEDGEMENTS = "acknowledgements"
     const val LOGIN = "login"
     const val TOOL = "tool/{toolId}"
     const val ARG_TOOL_ID = "toolId"

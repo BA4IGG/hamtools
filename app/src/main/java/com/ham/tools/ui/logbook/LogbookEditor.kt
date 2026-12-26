@@ -43,6 +43,9 @@ import com.ham.tools.ui.components.ActionButton
 import com.ham.tools.ui.components.SectionLabel
 import com.ham.tools.ui.theme.AppShapes
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * 新增 / 编辑通联记录。
@@ -133,19 +136,19 @@ fun LogbookEditor(
             if (timeOff.isNotBlank()) timeOff = ""
         }
 
-        SectionLabel(text = "通联对象")
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_28550cd9))
         OutlinedTextField(
             value = call,
             onValueChange = { call = it.uppercase() },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(text = "对方呼号 *") },
-            placeholder = { Text(text = "例如 BA4IGG / K1ABC/P") },
+            label = { Text(text = AppStrings.get(R.string.logbookeditor_c0ec3765)) },
+            placeholder = { Text(text = AppStrings.get(R.string.logbookeditor_f0c3e597)) },
             singleLine = true,
             shape = AppShapes.small,
             isError = call.isNotBlank() && !LogbookValidation.isValidCallsign(call),
             supportingText = {
                 if (call.isNotBlank() && !LogbookValidation.isValidCallsign(call)) {
-                    Text(text = "呼号格式看起来不正确")
+                    Text(text = AppStrings.get(R.string.logbookeditor_92f390c0))
                 }
             },
             keyboardOptions = KeyboardOptions(
@@ -158,7 +161,7 @@ fun LogbookEditor(
                 value = date,
                 onValueChange = { date = it },
                 modifier = Modifier.weight(1.5f),
-                label = { Text(text = "UTC 日期") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_1e1cc7a1)) },
                 singleLine = true,
                 shape = AppShapes.small,
                 isError = !LogbookTime.isValidDate(date),
@@ -168,7 +171,7 @@ fun LogbookEditor(
                 value = timeOn,
                 onValueChange = { timeOn = it.filter(Char::isDigit).take(4) },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "开始") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_790e28d0)) },
                 singleLine = true,
                 shape = AppShapes.small,
                 isError = !LogbookTime.isValidTime(timeOn),
@@ -178,7 +181,7 @@ fun LogbookEditor(
                 value = timeOff,
                 onValueChange = { timeOff = it.filter(Char::isDigit).take(4) },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "结束") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_bf8b5e9f)) },
                 singleLine = true,
                 shape = AppShapes.small,
                 isError = timeOff.isNotBlank() && !LogbookTime.isValidTime(timeOff),
@@ -186,13 +189,13 @@ fun LogbookEditor(
             )
         }
 
-        SectionLabel(text = "波段与模式")
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_8fd63912))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = freq,
                 onValueChange = { freq = it.filter { ch -> ch.isDigit() || ch == '.' } },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "频率 MHz") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_e34b95a1)) },
                 placeholder = { Text(text = "14.074") },
                 singleLine = true,
                 shape = AppShapes.small,
@@ -202,7 +205,7 @@ fun LogbookEditor(
                 value = band,
                 onValueChange = { band = it },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "波段") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_1004ec96)) },
                 placeholder = { Text(text = "20m") },
                 singleLine = true,
                 shape = AppShapes.small
@@ -223,7 +226,7 @@ fun LogbookEditor(
             }
         }
         Text(
-            text = "常用波段（左起）：160m…10m；VHF/UHF 可直接输入 2m、70cm",
+            text = AppStrings.get(R.string.logbookeditor_34b5150f),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -248,13 +251,13 @@ fun LogbookEditor(
             }
         }
 
-        SectionLabel(text = "信号报告")
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_621e8433))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = rstSent,
                 onValueChange = { rstSent = it.uppercase().take(4) },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "RST 发送") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_d75f241e)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -262,19 +265,19 @@ fun LogbookEditor(
                 value = rstRcvd,
                 onValueChange = { rstRcvd = it.uppercase().take(4) },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "RST 接收") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_816ee00e)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
         }
 
-        SectionLabel(text = "台站与位置")
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_17293b2f))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = myCall,
                 onValueChange = { myCall = it.uppercase() },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "我的呼号") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_0b65571c)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -282,7 +285,7 @@ fun LogbookEditor(
                 value = myGrid,
                 onValueChange = { myGrid = it.uppercase() },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "我的网格") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_dcd45893)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -292,7 +295,7 @@ fun LogbookEditor(
                 value = theirGrid,
                 onValueChange = { theirGrid = it.uppercase() },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "对方网格") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_59d2b53b)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -300,7 +303,7 @@ fun LogbookEditor(
                 value = qth,
                 onValueChange = { qth = it },
                 modifier = Modifier.weight(1.4f),
-                label = { Text(text = "对方 QTH") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_7be73381)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -310,7 +313,7 @@ fun LogbookEditor(
                 value = name,
                 onValueChange = { name = it },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "对方姓名") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_4ecb47aa)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -318,20 +321,20 @@ fun LogbookEditor(
                 value = power,
                 onValueChange = { power = it },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "功率") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_77c328d9)) },
                 placeholder = { Text(text = "100W") },
                 singleLine = true,
                 shape = AppShapes.small
             )
         }
 
-        SectionLabel(text = "设备与备注")
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_37dc996a))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = rig,
                 onValueChange = { rig = it },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "设备") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_e824b247)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -339,7 +342,7 @@ fun LogbookEditor(
                 value = antenna,
                 onValueChange = { antenna = it },
                 modifier = Modifier.weight(1f),
-                label = { Text(text = "天线") },
+                label = { Text(text = AppStrings.get(R.string.logbookeditor_636dc887)) },
                 singleLine = true,
                 shape = AppShapes.small
             )
@@ -348,15 +351,15 @@ fun LogbookEditor(
             value = comment,
             onValueChange = { comment = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text(text = "备注") },
+            label = { Text(text = AppStrings.get(R.string.logbookeditor_ffb1277d)) },
             minLines = 2,
             maxLines = 4,
             shape = AppShapes.small
         )
 
-        SectionLabel(text = "QSL 状态")
-        FlagRow(label = "发送", selected = qslSent, onSelect = { qslSent = it })
-        FlagRow(label = "接收", selected = qslRcvd, onSelect = { qslRcvd = it })
+        SectionLabel(text = AppStrings.get(R.string.logbookeditor_2d236f06))
+        FlagRow(label = AppStrings.get(R.string.logbookeditor_68af87ce), selected = qslSent, onSelect = { qslSent = it })
+        FlagRow(label = AppStrings.get(R.string.logbookeditor_19c33b42), selected = qslRcvd, onSelect = { qslRcvd = it })
 
         if (error.isNotBlank()) {
             Text(
@@ -371,13 +374,13 @@ fun LogbookEditor(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             ActionButton(
-                text = "取消",
+                text = AppStrings.get(R.string.logbookeditor_a206a893),
                 onClick = onCancel,
                 tonal = true,
                 modifier = Modifier.weight(1f)
             )
             ActionButton(
-                text = "保存",
+                text = AppStrings.get(R.string.logbookeditor_ba88d786),
                 onClick = {
                     val record = build()
                     val message = LogbookValidation.validate(record)
@@ -391,7 +394,7 @@ fun LogbookEditor(
             )
         }
         Text(
-            text = "保存后会自动写入本机日志；登录账号时再同步到服务器，离线不影响任何操作。",
+            text = AppStrings.get(R.string.logbookeditor_044c1dad),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -427,13 +430,13 @@ private fun UtcClockCard(now: Long, onUseNow: () -> Unit) {
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
                 Text(
-                    text = "本机 ${LogbookTime.utcOffsetLabel(now)} · ${LogbookTime.utcClock(now)} 本地",
+                    text = stringResource(R.string.logbookeditor_00e142d1, LogbookTime.utcOffsetLabel(now), LogbookTime.utcClock(now)),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             }
             TextButton(onClick = onUseNow) {
-                Text(text = "用当前时间")
+                Text(text = stringResource(R.string.logbookeditor_72030fae))
             }
         }
     }

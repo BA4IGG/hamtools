@@ -1,5 +1,6 @@
 package com.ham.tools
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,6 +12,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.ham.tools.data.onboarding.OnboardingLocale
+import com.ham.tools.data.onboarding.OnboardingSession
+import com.ham.tools.data.onboarding.systemLanguageTags
 import com.ham.tools.data.preferences.UserPreferences
 import com.ham.tools.data.qsl.QslNotifier
 import com.ham.tools.data.preferences.settingsDataStore
@@ -26,6 +30,15 @@ class MainActivity : ComponentActivity() {
     private val viewModel: MainViewModel by viewModels()
     private val preferences by lazy { UserPreferences(settingsDataStore) }
     private val boost by lazy { FrameRateBoost(this) }
+
+    /** 上次套用界面语言时的系统首选语言，用于感知系统语言切换。 */
+    private var appliedSystemLanguageTag: String? = null
+
+    /** 冷启动第一帧就套用用户选好的界面语言，避免先闪一下默认简体中文。 */
+    override fun attachBaseContext(newBase: Context) {
+        appliedSystemLanguageTag = systemLanguageTags(newBase).firstOrNull()
+        super.attachBaseContext(OnboardingLocale.attachBase(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,6 +57,29 @@ class MainActivity : ComponentActivity() {
             val session by viewModel.session.collectAsStateWithLifecycle()
             val authState by viewModel.authState.collectAsStateWithLifecycle()
             val openQsl by viewModel.openQsl.collectAsStateWithLifecycle()
+            val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
+            val onboardingStep by viewModel.onboardingStep.collectAsStateWithLifecycle()
+            val onboardingLanguage by viewModel.onboardingLanguage.collectAsStateWithLifecycle()
+            val languageSelectionCode by viewModel.languageSelectionCode.collectAsStateWithLifecycle()
+            val effectiveLanguageCode = onboardingLanguage.code
+
+            val changeLanguage: (String) -> Unit = { code ->
+                viewModel.setOnboardingLanguage(code)
+                // 传 Activity 而非 Application：API 33 以下需要 recreate 才能套用新语言
+                OnboardingLocale.select(this@MainActivity, code)
+            }
+
+            val onboarding = if (onboardingCompleted) null else OnboardingSession(
+                step = onboardingStep,
+                language = onboardingLanguage,
+                selectedLanguageCode = languageSelectionCode,
+                agreementAccepted = viewModel.hasAcceptedOnboardingAgreement(),
+                onStepChange = viewModel::setOnboardingStep,
+                onLanguageChange = changeLanguage,
+                onAgreementChange = viewModel::setOnboardingAgreement,
+                onAccentSelect = viewModel::setOnboardingAccent,
+                onEnterApp = viewModel::completeOnboarding
+            )
 
             HamToolsTheme(
                 themeMode = themeMode,
@@ -56,6 +92,9 @@ class MainActivity : ComponentActivity() {
                     dynamicColor = dynamicColor,
                     accentSeed = accentSeed,
                     accentVariant = accentVariant,
+                    languageCode = languageSelectionCode,
+                    effectiveLanguageCode = effectiveLanguageCode,
+                    onLanguageChange = changeLanguage,
                     onThemeModeChange = viewModel::setThemeMode,
                     onDynamicColorChange = viewModel::setDynamicColor,
                     onAccentChange = viewModel::setAccent,
@@ -66,8 +105,10 @@ class MainActivity : ComponentActivity() {
                     onLogout = viewModel::logout,
                     onClearAuthError = viewModel::clearAuthError,
                     onSessionRefresh = viewModel::refreshSession,
+                    onReplayOnboarding = viewModel::replayOnboarding,
                     openQsl = openQsl,
-                    onOpenQslConsumed = viewModel::consumeOpenQsl
+                    onOpenQslConsumed = viewModel::consumeOpenQsl,
+                    onboarding = onboarding
                 )
             }
         }
@@ -96,6 +137,13 @@ class MainActivity : ComponentActivity() {
         // 回到前台时重申一次偏好，防止系统在切后台期间把刷新率收回去
         FrameRateController.apply(this)
         boost.onForeground()
+        // 部分 ROM 修改系统语言后不重建 Activity：在这里补一次同步与重建
+        val currentTag = systemLanguageTags(this).firstOrNull()
+        viewModel.syncSystemLanguage()
+        if (currentTag != appliedSystemLanguageTag && viewModel.followsSystemLanguage()) {
+            appliedSystemLanguageTag = currentTag
+            recreate()
+        }
     }
 
     /**

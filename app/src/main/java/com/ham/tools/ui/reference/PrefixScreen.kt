@@ -46,6 +46,7 @@ import com.ham.tools.ui.components.contentEnter
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.Format
+import com.ham.tools.util.AppStrings
 
 /** 呼号输入框允许的最大长度，够放下最长呼号加斜杠后缀。 */
 private const val MAX_CALLSIGN_LENGTH = 14

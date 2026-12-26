@@ -30,6 +30,9 @@ import com.ham.tools.ui.components.ToolScrollColumn
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.CwLesson
 import com.ham.tools.util.MorsePlayer
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /**
  * CW 听抄训练（科赫法）。
@@ -59,24 +62,24 @@ fun CwTrainerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         player.play(MorseTable.toSymbols(group, wpm))
     }
 
-    ToolScaffold(title = "CW 听抄训练", onBack = onBack, modifier = modifier) { padding ->
+    ToolScaffold(title = stringResource(R.string.cwtrainerscreen_30129023), onBack = onBack, modifier = modifier) { padding ->
         ToolScrollColumn(padding) {
-            SectionLabel(text = "课程设置")
+            SectionLabel(text = stringResource(R.string.cwtrainerscreen_a05931e6))
             SettingSlider(
-                label = "科赫等级",
-                valueLabel = "第 $level 级 / ${CwLesson.MAX_LEVEL}",
+                label = stringResource(R.string.cwtrainerscreen_d4b26566),
+                valueLabel = stringResource(R.string.cwtrainerscreen_ab3797ba, level, CwLesson.MAX_LEVEL),
                 value = level.toFloat(),
                 valueRange = CwLesson.MIN_LEVEL.toFloat()..CwLesson.MAX_LEVEL.toFloat(),
                 steps = CwLesson.MAX_LEVEL - CwLesson.MIN_LEVEL - 1,
                 onValueChange = { level = it.toInt() }
             )
             Text(
-                text = "本课新增字符：${CwLesson.newCharOf(level)}　已学字符集：${CwLesson.charsForLevel(level).joinToString("")}",
+                text = stringResource(R.string.cwtrainerscreen_05af926d, CwLesson.newCharOf(level), CwLesson.charsForLevel(level).joinToString("")),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             SettingSlider(
-                label = "码速",
+                label = stringResource(R.string.cwtrainerscreen_bb509841),
                 valueLabel = "$wpm WPM",
                 value = wpm.toFloat(),
                 valueRange = 5f..40f,
@@ -84,15 +87,15 @@ fun CwTrainerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 onValueChange = { wpm = it.toInt() }
             )
             SettingSlider(
-                label = "每组字符数",
-                valueLabel = "$groupSize 个",
+                label = stringResource(R.string.cwtrainerscreen_2871681f),
+                valueLabel = stringResource(R.string.cwtrainerscreen_344219bf, groupSize),
                 value = groupSize.toFloat(),
                 valueRange = 3f..12f,
                 steps = 8,
                 onValueChange = { groupSize = it.toInt() }
             )
 
-            SectionLabel(text = "听抄")
+            SectionLabel(text = stringResource(R.string.cwtrainerscreen_33aecc43))
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = AppShapes.large,
@@ -100,7 +103,7 @@ fun CwTrainerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             ) {
                 Text(
                     text = when {
-                        group.isEmpty() -> "点击下方按钮开始第一组"
+                        group.isEmpty() -> stringResource(R.string.cwtrainerscreen_d42979f4)
                         revealed -> group
                         else -> "● ● ● ● ●"
                     },
@@ -119,12 +122,12 @@ fun CwTrainerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 ActionButton(
-                    text = "下一组",
+                    text = stringResource(R.string.cwtrainerscreen_c35d3e44),
                     onClick = { playGroup(true) },
                     modifier = Modifier.weight(1f)
                 )
                 ActionButton(
-                    text = "重播",
+                    text = stringResource(R.string.cwtrainerscreen_e4102889),
                     onClick = { playGroup(false) },
                     modifier = Modifier.weight(1f),
                     enabled = group.isNotEmpty(),
@@ -132,21 +135,21 @@ fun CwTrainerScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 )
             }
             ActionButton(
-                text = if (revealed) "隐藏答案" else "显示答案",
+                text = if (revealed) stringResource(R.string.cwtrainerscreen_99e5e517) else stringResource(R.string.cwtrainerscreen_45a21def),
                 onClick = { revealed = !revealed },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = group.isNotEmpty(),
                 tonal = true
             )
 
-            InfoSurface(title = "本轮统计") {
-                KeyValueRow(label = "已播放组数", value = "$playedCount 组")
-                KeyValueRow(label = "当前时长", value = "${MorseTable.totalDurationMs(group, wpm) / 1000.0} 秒")
-                KeyValueRow(label = "点长", value = "${CwLesson.unitMs(wpm)} ms")
+            InfoSurface(title = stringResource(R.string.cwtrainerscreen_626c5378)) {
+                KeyValueRow(label = stringResource(R.string.cwtrainerscreen_2735fc33), value = stringResource(R.string.cwtrainerscreen_a4cd115f, playedCount))
+                KeyValueRow(label = stringResource(R.string.cwtrainerscreen_d278d8b4), value = stringResource(R.string.cwtrainerscreen_6478314c, MorseTable.totalDurationMs(group, wpm) / 1000.0))
+                KeyValueRow(label = stringResource(R.string.cwtrainerscreen_ada4363e), value = "${CwLesson.unitMs(wpm)} ms")
             }
 
             NoteCard(
-                text = "科赫法从 2 个字符起步、始终保持目标码速，逐课加入新字母，比「放慢速度」更容易建立整体听辨能力。建议每级能连续抄对 90% 再升下一级。"
+                text = stringResource(R.string.cwtrainerscreen_458db2bd)
             )
         }
     }

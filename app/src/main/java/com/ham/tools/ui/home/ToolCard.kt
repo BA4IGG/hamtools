@@ -27,6 +27,7 @@ import com.ham.tools.R
 import com.ham.tools.model.ToolMeta
 import com.ham.tools.ui.components.Motion
 import com.ham.tools.ui.components.expressiveMorphShape
+import com.ham.tools.util.AppStrings
 
 /**
  * 首页宫格里的单个工具卡片 —— Material 3 Expressive。
@@ -114,14 +115,14 @@ fun ToolCard(
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = tool.name,
+                    text = stringResource(tool.nameRes),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = tool.description,
+                    text = stringResource(tool.descriptionRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     minLines = 2,

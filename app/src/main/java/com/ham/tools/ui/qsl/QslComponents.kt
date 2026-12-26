@@ -37,6 +37,9 @@ import com.ham.tools.data.qsl.QslStatus
 import com.ham.tools.ui.theme.AppShapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.res.stringResource
+import com.ham.tools.R
+import com.ham.tools.util.AppStrings
 
 /** QSL 板块统一的表单卡片，标题、说明、右侧动作可选。 */
 @Composable
@@ -225,7 +228,7 @@ fun QslCardImage(
     load: suspend (Long) -> ByteArray?,
     modifier: Modifier = Modifier,
     imageHeight: Dp = 180.dp,
-    emptyText: String = "图片暂时无法显示"
+    emptyText: String? = null
 ) {
     var bitmap by remember(cardId) { mutableStateOf<ImageBitmap?>(null) }
     var failed by remember(cardId) { mutableStateOf(false) }
@@ -247,13 +250,16 @@ fun QslCardImage(
     when {
         bitmap != null -> Image(
             bitmap = bitmap!!,
-            contentDescription = "QSL 卡片图片",
+            contentDescription = stringResource(R.string.qslcomponents_ab01a6bf),
             contentScale = ContentScale.Fit,
             modifier = modifier
                 .fillMaxWidth()
                 .height(imageHeight)
         )
-        failed -> QslEmptyHint(text = emptyText, modifier = modifier)
+        failed -> QslEmptyHint(
+            text = emptyText ?: stringResource(R.string.qsl_image_unavailable),
+            modifier = modifier
+        )
         else -> Box(
             modifier = modifier
                 .fillMaxWidth()

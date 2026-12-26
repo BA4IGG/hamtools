@@ -54,6 +54,7 @@ import com.ham.tools.ui.components.contentEnter
 import com.ham.tools.ui.components.rememberDebounced
 import com.ham.tools.ui.theme.AppShapes
 import com.ham.tools.util.MorsePlayer
+import com.ham.tools.util.AppStrings
 
 /** 电码输入框里允许出现的字符，用来过滤掉无法编码的输入。 */
 private val MORSE_INPUT_FILTER = Regex("[^.\\-\\s/]")
